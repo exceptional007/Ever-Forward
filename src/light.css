@@ -1,0 +1,363 @@
+/* Light palette shared by the canvas, dialogs and phone navigation. */
+:root.light {
+  color-scheme: light;
+  --paper: #fafcfb;
+  --forest: #10251f;
+  --slate: #50635c;
+  --emerald: #007452;
+  --pine: #00563e;
+  --mint-wash: #e2f5ed;
+  --rule: #d5e2dc;
+  --color-foreground: var(--forest);
+  --color-ink: var(--forest);
+  --color-canvas: var(--paper);
+  --color-mute: var(--slate);
+  background: var(--paper);
+  color: var(--forest);
+}
+.light body,
+.light #root,
+.light .portfolio-shell {
+  background: var(--paper);
+  color: var(--forest);
+}
+.light .portfolio-shell > .pointer-events-none {
+  background:
+    radial-gradient(ellipse 60% 500px at 78% 270px, #dff6eb, transparent 80%),
+    linear-gradient(#f1faf6, var(--paper) 780px) !important;
+}
+.light ::selection {
+  background: #b5ecd6;
+  color: #083b2c;
+}
+.light .portfolio-shell header {
+  background: rgb(250 253 251 / 94%);
+  color: var(--forest);
+  border-color: var(--rule);
+  backdrop-filter: blur(16px);
+}
+.light header button {
+  color: var(--forest);
+}
+.light header nav button:hover,
+.light header .theme-switch:hover {
+  color: var(--emerald);
+}
+.light header .theme-switch:hover {
+  background: var(--mint-wash);
+}
+.light header .nav-search,
+.light header .nav-resume {
+  border: 1px solid var(--rule);
+  background: white;
+  border-radius: 9px;
+  color: var(--forest);
+}
+.light header .nav-resume {
+  color: var(--pine);
+  background: var(--mint-wash);
+  border-color: #a8d9c4;
+}
+.light header .nav-resume:hover,
+.light header .nav-search:hover {
+  border-color: var(--emerald);
+}
+.light header .brand-dot,
+.light .availability-dot {
+  background: #009568;
+  box-shadow: 0 0 0 4px #079f6819;
+  animation: none;
+}
+.light .editorial-hero,
+.light .editorial-section {
+  --ef-line: var(--rule);
+  color: var(--forest);
+}
+.light .editorial-hero h1 .hero-line-primary {
+  color: var(--forest);
+}
+.light .editorial-hero h1 .hero-line .hero-period,
+.light .contact-editorial h2 span,
+.light .editorial-heading .eyebrow,
+.light .about-layout > div > .eyebrow,
+.light .contact-editorial > .eyebrow,
+.light .outcome-list li:before,
+.light .work-result,
+.light .hero-role,
+.light .proof-strip strong {
+  color: var(--emerald);
+}
+.light .hero-role,
+.light .editorial-heading .eyebrow {
+  font-weight: 600;
+}
+.light
+  :is(
+    .eyebrow,
+    .section-note,
+    .hero-caption,
+    .hero-baseline,
+    .proof-strip span,
+    .work-description,
+    .experience-date,
+    .company-line,
+    .work-stack,
+    .stack-row h3,
+    .award-rank small,
+    .cert-line,
+    .about-copy,
+    .about-note,
+    .education-list p,
+    .education-list small,
+    .contact-bottom,
+    .minimal-footer,
+    .hero-social
+  ) {
+  color: var(--slate);
+}
+.light .portfolio-shell :is(.editorial-hero, .editorial-section, .minimal-footer) a:hover {
+  color: var(--emerald);
+}
+.light .portfolio-shell :is(.editorial-actions .primary-action, #cv .cv-download),
+.light .project-actions button {
+  background: var(--emerald);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 3px 8px #006b491a;
+}
+.light .portfolio-shell .editorial-hero .editorial-actions .primary-action:hover,
+.light #cv .cv-download:hover,
+.light .project-actions button:hover {
+  background: var(--pine);
+  color: white;
+}
+.light
+  :is(.portfolio-shell, .project-dialog, .mobile-menu)
+  :is(button, a, summary, input):focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
+}
+.light .portfolio-shell .project-stage:focus-visible {
+  outline-offset: -4px;
+}
+.light .portrait-wave {
+  color: #008963;
+  opacity: 0.58;
+}
+.light .portrait img {
+  position: relative;
+  outline: 3px solid white;
+  outline-offset: -2px;
+  box-shadow:
+    0 0 0 1px #abdbc5,
+    0 12px 32px #10433019;
+  filter: none;
+}
+.light .stack-row span {
+  color: var(--forest) !important;
+}
+.light .stack-row > div > div {
+  border-color: var(--rule) !important;
+  background: white !important;
+}
+.light .minimal-footer,
+.light .contact-email {
+  border-color: var(--rule);
+}
+.light .cert-line strong {
+  color: var(--forest);
+}
+.light .work-item {
+  box-shadow:
+    0 6px 24px #153f3009,
+    0 1px 3px #153f3006;
+}
+.light .project-filters [aria-pressed="true"],
+.light .project-filters .selected {
+  background: var(--mint-wash);
+  border-color: #8acbb1;
+  color: var(--pine);
+  font-weight: 600;
+}
+.light .project-tech li {
+  color: #2f5145;
+}
+.light .project-stage {
+  background: radial-gradient(ellipse at 80% 0%, #b8f5df, transparent 85%), #398b76;
+}
+.light .project-stage:before {
+  background-image: radial-gradient(#07584238 0.8px, transparent 1px);
+}
+.light .project-more {
+  color: var(--pine);
+  background: white;
+}
+@media (min-width: 48rem) {
+  .light .portrait {
+    align-items: center;
+  }
+  .light .portrait img {
+    width: 90%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .light .portrait-wave {
+    display: block;
+    position: absolute;
+    width: 150%;
+    height: 75%;
+    opacity: 0.36;
+    mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
+  }
+  .light .editorial-actions > a {
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+  .light .editorial-actions .text-action {
+    border: 1px solid #c4d9cf;
+    background: #ffffffbd;
+  }
+  .light .editorial-actions {
+    gap: 14px;
+  }
+  .light .hero-social {
+    display: flex;
+    gap: 6px;
+  }
+  .light .hero-social a {
+    padding: 10px;
+  }
+  .light .hero-caption {
+    font-size: 16px;
+    margin-top: 20px;
+  }
+  .light .hero-role {
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+  .light .hero-baseline {
+    font-size: 13px;
+  }
+  .light .proof-strip span {
+    font-size: 13px;
+  }
+  .light .proof-strip > div:not(:first-child) {
+    padding-left: 12px;
+  }
+}
+@media (width < 48rem) {
+  .light .portfolio-shell > .pointer-events-none {
+    background:
+      radial-gradient(ellipse 85% 235px at 50% 140px, #d8f6e8, transparent 95%), var(--paper) !important;
+  }
+  .light .editorial-actions .text-action {
+    background: white;
+    border-color: #bdd5ca;
+  }
+  .light .proof-strip {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+    box-shadow: 0 5px 18px #173c3006;
+  }
+}
+
+/* Surfaces that also appear outside the main document flow. */
+.light [role="dialog"]:has([cmdk-root]),
+.light [cmdk-root],
+.light .chat-window,
+.light .chat-launcher {
+  background: white;
+  color: var(--forest);
+  border-color: var(--rule);
+  box-shadow: 0 12px 42px #0a42261f;
+}
+.light [cmdk-input-wrapper] {
+  border-color: var(--rule);
+}
+.light [cmdk-group-heading],
+.light [cmdk-input]::placeholder {
+  color: var(--slate);
+}
+.light [cmdk-item][data-selected="true"] {
+  background: var(--mint-wash);
+  color: var(--pine);
+}
+.light .chat-window :is(button, input, [data-chat-scroll] p, .chat-title) {
+  color: var(--forest);
+  border-color: var(--rule);
+}
+.light .chat-window :is(input, .chat-reply, .chat-typing) {
+  color: var(--forest);
+  background: #f1f7f4;
+  border-color: var(--rule);
+}
+.light .chat-window input::placeholder {
+  color: var(--slate);
+}
+.light .chat-window input:focus {
+  border-color: var(--emerald);
+}
+.light .chat-window button[aria-label$="chat"] {
+  background: var(--paper);
+}
+.light .chat-window button[aria-label$="chat"]:hover {
+  background: var(--mint-wash);
+}
+.light .chat-window :is(svg, .chat-prompt:hover) {
+  color: var(--emerald);
+}
+.light .chat-window .chat-typing > span,
+.light .chat-window .chat-status,
+.light .chat-launcher .chat-status {
+  background: var(--emerald);
+  border-color: white;
+}
+.light .chat-window :is(.chat-send, .chat-own, .chat-latest),
+.light .chat-hint {
+  background: var(--emerald);
+  color: white;
+}
+.light .chat-hint > span:last-child {
+  border-left-color: var(--emerald);
+}
+.light .chat-window :is(.chat-send, .chat-latest) svg {
+  color: white;
+}
+.light .chat-window img {
+  filter: none;
+}
+.light #cv .cv-paper {
+  filter: drop-shadow(0 8px 20px #14392812);
+}
+.light #cv article {
+  background: white;
+  color: var(--forest);
+  border-color: var(--rule);
+}
+.light #cv article :is(p, ul, dd, .font-mono) {
+  color: var(--slate);
+}
+.light #cv article :is(h1, h3, dt, .font-semibold) {
+  color: var(--forest);
+}
+.light #cv article :is(.cv-heading, h2, dl, dl > div) {
+  border-color: var(--rule);
+}
+.light #cv article :is(h2, a, .text-subtle),
+.light #cv .text-subtle {
+  color: var(--emerald);
+}
+.light #cv article .cv-project {
+  background: var(--paper);
+  border-color: var(--rule);
+}
+.light #cv article .cv-badge {
+  background: var(--mint-wash);
+  color: var(--pine);
+  border-color: var(--rule);
+}
+.light #cv article button svg {
+  color: var(--emerald);
+}

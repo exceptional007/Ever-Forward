@@ -9,6 +9,7 @@ export function MotionCanvas({ children, view }: { children: ReactNode; view: st
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const scope = root.current!;
+      const phone = window.matchMedia("(width < 48rem)");
       const seen = new WeakSet<Element>();
       const tracked = new Set<Element>();
       const context = gsap.context(() => {}, scope);
@@ -17,7 +18,7 @@ export function MotionCanvas({ children, view }: { children: ReactNode; view: st
           gsap.to(element, {
             opacity: 1,
             y: 0,
-            duration: 0.7,
+            duration: phone.matches ? 0.24 : 0.7,
             ease: "power3.out",
             overwrite: "auto",
             clearProps: "transform,opacity,willChange",
@@ -51,8 +52,8 @@ export function MotionCanvas({ children, view }: { children: ReactNode; view: st
               gsap.to(node, {
                 opacity: 1,
                 y: 0,
-                duration: 0.8,
-                delay: Math.min(inViewIndex++ * 0.055, 0.35),
+                duration: phone.matches ? 0.24 : 0.8,
+                delay: phone.matches ? 0 : Math.min(inViewIndex++ * 0.055, 0.35),
                 ease: "power3.out",
                 clearProps: "transform,opacity,willChange",
               });

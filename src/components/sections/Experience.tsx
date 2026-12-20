@@ -1,3 +1,4 @@
+import { previewImage } from "@/lib/preview-image";
 import { usePortfolio } from "@/data/content";
 
 export function Experience() {
@@ -19,7 +20,7 @@ export function Experience() {
             </div>
             <div>
               <div className="company-line">
-                {job.logo && <img src={job.logo} alt="" width="28" height="28" />}
+                {job.logo && <img src={previewImage(job.logo)} alt="" width="28" height="28" />}
                 <span>{job.company}</span>
               </div>
               <h3>{job.role}</h3>

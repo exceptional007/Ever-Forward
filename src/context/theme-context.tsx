@@ -14,33 +14,45 @@ const ThemeContext = createContext<ThemeContextValue>({ theme: "dark", toggle: (
 const STORAGE_KEY = "portfolio-theme";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
+  const [choice, setChoice] = useState<Theme | null>(() => {
     try {
-      return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved === "light" || saved === "dark" ? saved : null;
     } catch {
-      return "dark";
+      return null;
     }
   });
 
+  const [system, setSystem] = useState<Theme>(() =>
+    window.matchMedia("(prefers-color-scheme:light)").matches ? "light" : "dark",
+  );
+  const theme = choice ?? system;
+  useLayoutEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme:light)");
+    const sync = () => setSystem(media.matches ? "light" : "dark");
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
   useLayoutEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("light", theme === "light");
     root.classList.toggle("dark", theme === "dark");
     root.style.colorScheme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "light" ? "#fafcfb" : "#000000");
+    if (!choice) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {
       /* Private browsing may block storage. */
     }
-  }, [theme]);
+  }, [choice, theme]);
 
   const toggle = useCallback(
     (trigger?: HTMLElement) =>
-      revealTheme(
-        () => flushSync(() => setTheme((t) => (t === "dark" ? "light" : "dark"))),
-        trigger,
-      ),
-    [],
+      revealTheme(() => flushSync(() => setChoice(theme === "dark" ? "light" : "dark")), trigger),
+    [theme],
   );
   const value = useMemo(() => ({ theme, toggle }), [theme, toggle]);
 

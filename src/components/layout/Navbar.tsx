@@ -51,7 +51,7 @@ export const Navbar = memo(function Navbar({
           onClick={() => go("hero")}
           className="font-mono text-sm font-semibold tracking-tight text-[#fcfdff] hover:opacity-80 transition-opacity cursor-pointer flex items-center gap-2"
         >
-          <span className="size-2 rounded-full bg-[#11ff99] inline-block animate-pulse" />
+          <span className="brand-dot size-2 rounded-full bg-[#11ff99] inline-block animate-pulse" />
           <span>{profile.name.toUpperCase()}</span>
         </button>
 
@@ -85,7 +85,7 @@ export const Navbar = memo(function Navbar({
             variant="ghost"
             size="xs"
             onClick={onOpenPalette}
-            className="hidden md:flex gap-1.5 text-xs text-[#a1a4a5] bg-[#101012] border border-white/14 px-3 py-1 hover:text-[#fcfdff]"
+            className="nav-search hidden md:flex gap-1.5 text-xs text-[#a1a4a5] bg-[#101012] border border-white/14 px-3 py-1 hover:text-[#fcfdff]"
           >
             <CommandIcon className="size-3" />
             <span className="font-mono text-2xs">⌘K</span>
@@ -98,7 +98,7 @@ export const Navbar = memo(function Navbar({
             variant="default"
             size="xs"
             onClick={() => go("cv")}
-            className="hidden sm:inline-flex"
+            className="nav-resume hidden sm:inline-flex"
           >
             Resume
           </Button>

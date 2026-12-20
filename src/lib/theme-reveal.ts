@@ -140,7 +140,7 @@ export function revealTheme(change: () => void, trigger?: HTMLElement) {
       if (active !== transition) return;
       tween = gsap.to(state, {
         progress: 1,
-        duration: 0.86,
+        duration: window.matchMedia("(width < 48rem)").matches ? 0.28 : 0.86,
         ease: "power1.inOut",
         onUpdate: () => {
           if (active !== transition) return;

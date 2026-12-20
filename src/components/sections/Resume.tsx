@@ -1,3 +1,4 @@
+import { previewImage } from "@/lib/preview-image";
 import { usePortfolio } from "@/data/content";
 import React, { memo, useRef, useState } from "react";
 import { Download, Scissors, ExternalLink, CheckCircle2 } from "lucide-react";
@@ -268,7 +269,7 @@ export const Resume = memo(function Resume() {
 
   return (
     <section aria-label="Curriculum Vitae" id="cv" className="w-full py-8 md:py-12 relative">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+      <div className="max-w-3xl mx-auto md:px-6">
         {/* Top Header & Primary Action Bar */}
         <div className="flex items-center justify-between gap-4 mb-4">
           <p className="font-mono text-2xs uppercase tracking-label text-subtle">
@@ -279,7 +280,7 @@ export const Resume = memo(function Resume() {
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="inline-flex items-center gap-2 rounded-lg bg-[#fcfdff] px-4 py-2 text-xs font-semibold text-[#000000] shadow-md transition-all duration-150 ease-out hover:bg-white hover:scale-105 active:scale-95"
+            className="cv-download inline-flex items-center gap-2 rounded-lg bg-[#fcfdff] px-4 py-2 text-xs font-semibold text-[#000000] shadow-md transition-all duration-150 ease-out hover:bg-white hover:scale-105 active:scale-95"
           >
             <Download aria-hidden className="h-4 w-4" />
             <span>Download PDF</span>
@@ -295,10 +296,10 @@ export const Resume = memo(function Resume() {
         )}
 
         {/* Paper Sheet Container with Triple Drop Shadow Silhouette */}
-        <div className="[filter:drop-shadow(0_0_0.5px_rgba(255,255,255,0.15))_drop-shadow(0_4px_12px_rgba(0,0,0,0.6))_drop-shadow(0_20px_40px_rgba(0,0,0,0.8))]">
+        <div className="cv-paper [filter:drop-shadow(0_0_0.5px_rgba(255,255,255,0.15))_drop-shadow(0_4px_12px_rgba(0,0,0,0.6))_drop-shadow(0_20px_40px_rgba(0,0,0,0.8))]">
           <article
             style={sheetMask}
-            className="relative bg-[#0c0c0e] border border-white/10 text-[#d1d5db] px-6 pt-10 sm:px-9 sm:pt-12 md:px-12 overflow-hidden"
+            className="relative bg-[#0c0c0e] border border-white/10 text-[#d1d5db] px-4 pt-10 sm:px-9 sm:pt-12 md:px-12 overflow-hidden"
           >
             {/* Paper Texture Overlay */}
             <span
@@ -311,7 +312,7 @@ export const Resume = memo(function Resume() {
             />
 
             {/* Header Block: Name, Role, Contact Metadata & Profile Avatar */}
-            <div className="relative flex items-start justify-between gap-4 sm:gap-6 border-b border-white/10 pb-6">
+            <div className="cv-heading relative flex items-start justify-between gap-4 sm:gap-6 border-b border-white/10 pb-6">
               <div className="min-w-0 flex-1">
                 <h1 className="text-2xl font-bold tracking-tight text-[#fcfdff] sm:text-3xl font-mono uppercase">
                   {profile.name}
@@ -319,8 +320,10 @@ export const Resume = memo(function Resume() {
                 <p className="mt-1 text-sm font-medium text-[#a1a4a5]">{profile.role}</p>
 
                 <div className="mt-3 space-y-1 font-mono text-2xs text-[#8e9194]">
-                  <p>
-                    {profile.location} &nbsp;|&nbsp; {profile.phone} &nbsp;|&nbsp;{" "}
+                  <p className="cv-contact">
+                    {profile.location} <span className="hidden md:inline">&nbsp;|&nbsp;</span>{" "}
+                    <a href={"tel:" + profile.phone.replace(/\s/g, "")}>{profile.phone}</a>{" "}
+                    <span className="hidden md:inline">&nbsp;|&nbsp;</span>{" "}
                     <a
                       href={`mailto:${profile.email}`}
                       className="text-[#d1d5db] hover:text-[#fcfdff] underline underline-offset-2 transition-colors"
@@ -328,7 +331,7 @@ export const Resume = memo(function Resume() {
                       {profile.email}
                     </a>
                   </p>
-                  <p className="flex flex-wrap gap-x-2 gap-y-1">
+                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <a
                       href={profile.socials.github}
                       target="_blank"
@@ -350,12 +353,12 @@ export const Resume = memo(function Resume() {
                 </div>
               </div>
 
-              <div className="relative size-16 sm:size-20 shrink-0 rounded-xl border border-white/15 bg-[#101012] overflow-hidden shadow-md">
+              <div className="hidden md:block relative size-16 sm:size-20 shrink-0 rounded-xl border border-white/15 bg-[#101012] overflow-hidden shadow-md">
                 <div className="absolute inset-0 flex items-center justify-center font-mono text-sm font-bold text-[#fcfdff]">
                   {profile.initials}
                 </div>
                 <img
-                  src={profile.avatar}
+                  src={previewImage(profile.avatar)}
                   alt={profile.name}
                   className="relative z-10 size-full object-cover"
                   onError={(e) => {
@@ -390,18 +393,18 @@ export const Resume = memo(function Resume() {
                           {exp.logo && (
                             <div className="size-6 shrink-0 rounded-md bg-[#121216] overflow-hidden">
                               <img
-                                src={exp.logo}
+                                src={previewImage(exp.logo)}
                                 alt={exp.company}
                                 className="size-full object-cover rounded-md"
                               />
                             </div>
                           )}
-                          <h3 className="text-sm font-semibold tracking-tight text-[#fcfdff] truncate">
+                          <h3 className="text-sm font-semibold tracking-tight text-[#fcfdff] md:truncate">
                             {exp.role} —{" "}
                             <span className="font-normal text-[#a1a4a5]">{exp.company}</span>
                           </h3>
                         </div>
-                        <span className="font-mono text-2xs text-[#8e9194] shrink-0">
+                        <span className="font-mono text-2xs text-[#8e9194] md:shrink-0">
                           {exp.period} | {exp.location}
                         </span>
                       </div>
@@ -429,7 +432,7 @@ export const Resume = memo(function Resume() {
                     .map((proj, idx) => (
                       <div
                         key={idx}
-                        className="rounded-xl border border-white/08 bg-[#121215] p-4 space-y-2"
+                        className="cv-project rounded-xl border border-white/08 bg-[#121215] p-4 space-y-2"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <h3 className="font-semibold text-xs sm:text-sm text-[#fcfdff]">
@@ -454,7 +457,7 @@ export const Resume = memo(function Resume() {
                           {proj.stack.map((st, stIdx) => (
                             <span
                               key={stIdx}
-                              className="font-mono text-2xs px-1.5 py-0.5 rounded bg-white/06 text-[#94a3b8]"
+                              className="cv-badge font-mono text-2xs px-1.5 py-0.5 rounded bg-white/06 text-[#94a3b8]"
                             >
                               {st}
                             </span>
@@ -517,12 +520,15 @@ export const Resume = memo(function Resume() {
                   </h2>
                   <div className="mt-3 space-y-2.5 text-xs">
                     {achievements.map((ach, aIdx) => (
-                      <div key={aIdx} className="flex justify-between items-start gap-2">
+                      <div
+                        key={aIdx}
+                        className="flex flex-col md:flex-row justify-between items-start gap-2"
+                      >
                         <div>
                           <p className="font-semibold text-[#fcfdff]">{ach.title}</p>
                           <p className="text-2xs text-[#8e9194]">{ach.detail}</p>
                         </div>
-                        <span className="font-mono text-2xs font-bold px-1.5 py-0.5 rounded bg-[#11ff99]/15 text-[#11ff99] border border-[#11ff99]/30 shrink-0">
+                        <span className="cv-badge font-mono text-2xs font-bold px-1.5 py-0.5 rounded bg-[#11ff99]/15 text-[#11ff99] border border-[#11ff99]/30 shrink-0">
                           {ach.award}
                         </span>
                       </div>
@@ -544,7 +550,7 @@ export const Resume = memo(function Resume() {
               ref={stubRef}
               href={profile.resume}
               onClick={handlePaperTear}
-              className="group relative -mx-6 mt-8 flex items-center justify-center gap-2 font-mono text-2xs uppercase tracking-label text-subtle transition-colors duration-200 ease-out hover:text-[#fcfdff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/40 sm:-mx-9 md:-mx-12 cursor-pointer z-20"
+              className="group relative -mx-4 mt-8 flex items-center justify-center gap-2 font-mono text-2xs uppercase tracking-label text-subtle transition-colors duration-200 ease-out hover:text-[#fcfdff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/40 sm:-mx-9 md:-mx-12 cursor-pointer z-20"
               style={{
                 height: FOOT,
                 backgroundImage: PERFORATION,

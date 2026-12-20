@@ -22,6 +22,7 @@ export function Achievements() {
           </div>
         ))}
       </div>
+      {certifications.length > 0 && <h3 className="mobile-cert-title md:hidden">Certifications</h3>}
       <div className="cert-line">
         {certifications.map((c, i) => (
           <details key={i}>

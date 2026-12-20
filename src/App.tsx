@@ -1,6 +1,6 @@
 import { usePortfolioNavigation } from "@/hooks/use-portfolio-navigation";
 import { MotionCanvas } from "@/components/animations/MotionCanvas";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { CommandPalette, useCommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -37,7 +37,8 @@ const AkshChatbot = lazy(() =>
 
 import { SectionSkeleton } from "@/components/ui/SectionSkeleton";
 
-function App() {
+function App({ fallback = false }: { fallback?: boolean }) {
+  const [chatOpen, setChatOpen] = useState(false);
   const { open, setOpen } = useCommandPalette();
   const { view, main, navigate: handleNavigate } = usePortfolioNavigation();
 
@@ -45,7 +46,7 @@ function App() {
     <ThemeProvider>
       <TooltipProvider delayDuration={150}>
         <SmoothScrollProvider>
-          <div className="min-h-screen w-full relative bg-black text-[#fcfdff] overflow-x-hidden pt-14 md:pt-0 pb-20 md:pb-0">
+          <div className="portfolio-shell min-h-screen w-full relative bg-black text-[#fcfdff] overflow-x-clip">
             {/* Pearl Mist Background with Top Glow */}
             <div
               className="absolute inset-0 z-0 pointer-events-none"
@@ -70,8 +71,9 @@ function App() {
                 onNavigate={handleNavigate}
               />
 
-              {/* Mobile App Navigation (Fixed Top Header + Fixed Bottom Tab Bar) */}
+              {/* Mobile navigation */}
               <MobileNav
+                onChat={() => setChatOpen(true)}
                 currentView={view}
                 onNavigate={handleNavigate}
                 onOpenPalette={() => setOpen(true)}
@@ -80,8 +82,14 @@ function App() {
               <CommandPalette open={open} onOpenChange={setOpen} />
 
               {/* Editorial Canvas Container */}
-              <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+              <div className="portfolio-page mx-auto w-full max-w-6xl px-5 sm:px-8">
                 <main ref={main} id="main" className="relative z-10 w-full flex flex-col">
+                  {fallback && (
+                    <div role="status" className="portfolio-notice">
+                      Live updates unavailable. Showing the built-in portfolio.{" "}
+                      <button onClick={() => window.location.reload()}>Retry</button>
+                    </div>
+                  )}
                   <MotionCanvas view={view}>
                     {view === "home" ? (
                       <>
@@ -117,7 +125,7 @@ function App() {
 
               {/* Chatbot Widget Lazy Loaded */}
               <Suspense fallback={null}>
-                <AkshChatbot />
+                <AkshChatbot isOpen={chatOpen} setIsOpen={setChatOpen} />
               </Suspense>
             </div>
           </div>

@@ -50,7 +50,8 @@ export default defineConfig(({ mode }) => {
           "favicon.ico",
           "apple-touch-icon.png",
           "site.webmanifest",
-          "*.png",
+          "android-chrome-*.png",
+          "favicon-*.png",
           "*.jpg",
           "*.webp",
         ],
@@ -61,7 +62,7 @@ export default defineConfig(({ mode }) => {
           theme_color: "#000000",
           background_color: "#000000",
           display: "standalone",
-          orientation: "portrait",
+          orientation: "any",
           start_url: "/",
           scope: "/",
           icons: [
@@ -86,7 +87,7 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           navigateFallbackDenylist: [/^\/privacy(?:\/|$)/],
-          globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,jpg,json}"],
+          globPatterns: ["**/*.{js,css,html,ico,svg,webp,jpg,json}"],
         },
       }),
     ],

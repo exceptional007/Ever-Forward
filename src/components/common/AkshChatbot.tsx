@@ -1,6 +1,6 @@
 import { usePortfolio } from "@/data/content";
 import { memo, useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import {
   XIcon,
   SendIcon,
@@ -10,14 +10,7 @@ import {
   ChevronDownIcon,
 } from "lucide-react";
 import { sendMessageToAksh, type Message } from "@/lib/chat-service";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-} from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -37,11 +30,74 @@ const SUGGESTED_PROMPTS = [
 
 const GREETING_TEXTS = ["Got questions? Ask me!", "Hello, Its Aksh!"];
 
-export const AkshChatbot = memo(function AkshChatbot() {
+export const AkshChatbot = memo(function AkshChatbot({
+  isOpen,
+  setIsOpen,
+}: {
+  isOpen: boolean;
+  setIsOpen: (value: boolean) => void;
+}) {
   const portfolio = usePortfolio();
-  const [isOpen, setIsOpen] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    const media = window.matchMedia("(width < 48rem)");
+    const opener = document.activeElement;
+    const dialog = dialogRef.current;
+    const background = Array.from(dialog?.parentElement?.children ?? []).filter(
+      (el): el is HTMLElement => el instanceof HTMLElement && el !== dialog && !el.inert,
+    );
+    const lock = () => {
+      document.documentElement.classList.toggle("chat-active", media.matches);
+      dialog?.setAttribute("aria-modal", String(media.matches));
+      if (media.matches) dialog?.focus({ preventScroll: true });
+      background.forEach((el) => {
+        el.inert = media.matches;
+      });
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    const viewport = window.visualViewport;
+    const adjustHeight = () => {
+      if (!viewport || !dialogRef.current) return;
+      dialogRef.current.style.setProperty("--chat-height", viewport.height + "px");
+      dialogRef.current.style.setProperty("--chat-top", viewport.offsetTop + "px");
+    };
+    viewport?.addEventListener("resize", adjustHeight);
+    viewport?.addEventListener("scroll", adjustHeight);
+    adjustHeight();
+    lock();
+    media.addEventListener("change", lock);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.documentElement.classList.remove("chat-active");
+      background.forEach((el) => {
+        el.inert = false;
+      });
+      if (media.matches && opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+      viewport?.removeEventListener("resize", adjustHeight);
+      viewport?.removeEventListener("scroll", adjustHeight);
+      media.removeEventListener("change", lock);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [isOpen, setIsOpen]);
   const [messages, setMessages] = useState<Message[]>([INITIAL_GREETING]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(() => {
+    try {
+      return sessionStorage.getItem("portfolio-chat-draft") ?? "";
+    } catch {
+      return "";
+    }
+  });
+  useEffect(() => {
+    try {
+      if (input) sessionStorage.setItem("portfolio-chat-draft", input);
+      else sessionStorage.removeItem("portfolio-chat-draft");
+    } catch {
+      /* Keep the draft in memory when storage is unavailable. */
+    }
+  }, [input]);
   const [loading, setLoading] = useState(false);
   const [showGreetingBubble, setShowGreetingBubble] = useState(false);
 
@@ -120,7 +176,7 @@ export const AkshChatbot = memo(function AkshChatbot() {
     const updatedMessages = [...messages, userMessage];
 
     setMessages(updatedMessages);
-    setInput("");
+    setInput((current) => (current.trim() === textToSend.trim() ? "" : current));
     setLoading(true);
 
     try {
@@ -128,6 +184,7 @@ export const AkshChatbot = memo(function AkshChatbot() {
       const replyText = await sendMessageToAksh(historyForApi, portfolio);
       setMessages((prev) => [...prev, { role: "assistant", content: replyText }]);
     } catch {
+      setInput((current) => current || textToSend);
       setMessages((prev) => [
         ...prev,
         {
@@ -146,11 +203,12 @@ export const AkshChatbot = memo(function AkshChatbot() {
   };
 
   const handleClear = () => {
+    setInput("");
     setMessages([INITIAL_GREETING]);
   };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {/* Floating Trigger Launcher Button (Visible ONLY when chatbot is closed) */}
       <AnimatePresence>
         {!isOpen && (
@@ -158,7 +216,7 @@ export const AkshChatbot = memo(function AkshChatbot() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-3"
+            className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-50 hidden md:flex items-center gap-3"
           >
             {/* Rotating Typewriter Greeting Bubble */}
             {showGreetingBubble && (
@@ -168,7 +226,7 @@ export const AkshChatbot = memo(function AkshChatbot() {
                 exit={{ opacity: 0, scale: 0.8, x: 10 }}
                 transition={{ type: "spring", stiffness: 350, damping: 25 }}
                 onClick={() => setIsOpen(true)}
-                className="group relative cursor-pointer rounded-2xl border border-white/14 bg-[#101014]/95 px-3.5 py-2 text-xs font-sans text-[#fcfdff] shadow-xl backdrop-blur-md hover:border-white/30 transition-all hidden sm:flex items-center gap-1.5"
+                className="chat-hint group relative cursor-pointer rounded-2xl border border-white/14 bg-[#101014]/95 px-3.5 py-2 text-xs font-sans text-[#fcfdff] shadow-xl backdrop-blur-md hover:border-white/30 transition-all hidden sm:flex items-center gap-1.5"
               >
                 <span>{typedText}</span>
                 <span className="inline-block size-1.5 rounded-full bg-white animate-pulse" />
@@ -183,7 +241,7 @@ export const AkshChatbot = memo(function AkshChatbot() {
                 type="button"
                 onClick={() => setIsOpen(true)}
                 size="icon"
-                className="relative size-12 sm:size-13 rounded-2xl bg-[#fcfdff] text-[#000000] shadow-2xl hover:bg-white transition-all duration-300 border border-white/20 cursor-pointer flex items-center justify-center"
+                className="chat-launcher relative size-12 sm:size-13 rounded-2xl bg-[#fcfdff] text-[#000000] shadow-2xl hover:bg-white transition-all duration-300 border border-white/20 cursor-pointer flex items-center justify-center"
                 aria-label="Open Aksh Chatbot"
               >
                 <div className="relative flex items-center justify-center">
@@ -193,8 +251,8 @@ export const AkshChatbot = memo(function AkshChatbot() {
                     className="size-6 object-contain"
                   />
                   <span className="absolute -top-1 -right-1 flex size-3">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#11ff99] opacity-75" />
-                    <span className="relative inline-flex size-3 rounded-full bg-[#11ff99] border-2 border-black" />
+                    <span className="absolute inline-flex size-full animate-ping chat-status rounded-full bg-[#11ff99] opacity-75" />
+                    <span className="relative inline-flex size-3 chat-status rounded-full bg-[#11ff99] border-2 border-black" />
                   </span>
                 </div>
               </Button>
@@ -210,8 +268,13 @@ export const AkshChatbot = memo(function AkshChatbot() {
             initial={{ opacity: 0, scale: 0.88, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.88, y: 24 }}
-            transition={{ type: "spring", stiffness: 320, damping: 26 }}
-            className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-50 flex h-[370px] sm:h-[380px] w-[calc(100vw-2rem)] sm:w-[300px] flex-col overflow-hidden rounded-2xl border border-white/14 bg-[#0a0a0c]/95 backdrop-blur-xl shadow-2xl p-0 font-sans text-[#fcfdff]"
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            ref={dialogRef}
+            role="dialog"
+            tabIndex={-1}
+            data-lenis-prevent
+            aria-label="Ask Aksh"
+            className="chat-window fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-50 flex h-[370px] sm:h-[380px] w-[calc(100vw-2rem)] sm:w-[300px] flex-col overflow-hidden rounded-2xl border border-white/14 bg-[#0a0a0c]/95 backdrop-blur-xl shadow-2xl p-0 font-sans text-[#fcfdff]"
           >
             <Card className="flex flex-col h-full rounded-none border-none bg-transparent shadow-none p-0">
               {/* Header with Larger Avatar, Green Online Dot & No Subtitle */}
@@ -227,10 +290,10 @@ export const AkshChatbot = memo(function AkshChatbot() {
                         />
                       </AvatarFallback>
                     </Avatar>
-                    <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-[#11ff99] border-2 border-[#0a0a0c]" />
+                    <span className="absolute -bottom-0.5 -right-0.5 size-2.5 chat-status rounded-full bg-[#11ff99] border-2 border-[#0a0a0c]" />
                   </div>
                   <div className="flex flex-col text-left">
-                    <CardTitle className="font-sans text-xs font-bold text-[#fcfdff]">
+                    <CardTitle className="chat-title font-sans text-xs font-bold text-[#fcfdff]">
                       Aksh
                     </CardTitle>
                   </div>
@@ -285,6 +348,8 @@ export const AkshChatbot = memo(function AkshChatbot() {
               <CardContent className="relative flex-1 p-0 overflow-hidden">
                 <div
                   data-chat-scroll
+                  role="log"
+                  aria-label="Chat messages"
                   ref={scrollContainerRef}
                   onScroll={handleScroll}
                   className="h-full overflow-y-auto p-2.5 pt-1"
@@ -307,10 +372,10 @@ export const AkshChatbot = memo(function AkshChatbot() {
                               type="button"
                               initial={{ opacity: 0, x: -12 }}
                               animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: 0.1 * i + 0.1 }}
+                              transition={{ delay: 0.02 * i, duration: 0.18 }}
                               whileHover={{ x: 3 }}
                               onClick={() => handleSendText(promptText)}
-                              className="group flex items-center gap-1.5 font-sans text-[11px] text-[#d1d5db] hover:text-[#fcfdff] transition-colors cursor-pointer text-left py-0.5"
+                              className="chat-prompt group flex items-center gap-1.5 font-sans text-[11px] text-[#d1d5db] hover:text-[#fcfdff] transition-colors cursor-pointer text-left py-0.5"
                             >
                               <ArrowRightIcon className="size-3 text-[#a1a4a5] group-hover:text-[#fcfdff] transition-colors shrink-0" />
                               <span>{promptText}</span>
@@ -346,8 +411,8 @@ export const AkshChatbot = memo(function AkshChatbot() {
                         <div
                           className={`rounded-2xl px-2.5 py-1.5 max-w-[88%] leading-relaxed ${
                             msg.role === "user"
-                              ? "bg-[#fcfdff] text-[#000000] rounded-tr-xs font-sans font-semibold shadow-sm"
-                              : "bg-[#141418] border border-white/10 text-[#fcfdff] rounded-tl-xs font-sans shadow-sm whitespace-pre-wrap"
+                              ? "chat-own bg-[#fcfdff] text-[#000000] rounded-tr-xs font-sans font-semibold shadow-sm"
+                              : "chat-reply bg-[#141418] border border-white/10 text-[#fcfdff] rounded-tl-xs font-sans shadow-sm whitespace-pre-wrap"
                           }`}
                         >
                           {msg.content}
@@ -379,7 +444,7 @@ export const AkshChatbot = memo(function AkshChatbot() {
                             />
                           </AvatarFallback>
                         </Avatar>
-                        <div className="flex items-center gap-1 rounded-2xl rounded-tl-xs border border-white/10 bg-[#141418] px-2.5 py-1.5">
+                        <div className="chat-typing flex items-center gap-1 rounded-2xl rounded-tl-xs border border-white/10 bg-[#141418] px-2.5 py-1.5">
                           <span className="size-1.5 rounded-full bg-[#fcfdff] animate-bounce" />
                           <span className="size-1.5 rounded-full bg-[#fcfdff] animate-bounce [animation-delay:0.2s]" />
                           <span className="size-1.5 rounded-full bg-[#fcfdff] animate-bounce [animation-delay:0.4s]" />
@@ -399,7 +464,7 @@ export const AkshChatbot = memo(function AkshChatbot() {
                       exit={{ opacity: 0, y: 10 }}
                       aria-label="Scroll to latest message"
                       onClick={scrollToBottom}
-                      className="absolute bottom-2 right-3 z-10 flex items-center gap-1 rounded-full border border-white/14 bg-[#141418]/95 px-2 py-0.5 text-[10px] font-sans text-[#fcfdff] shadow-lg backdrop-blur-md hover:bg-white/10 transition-colors cursor-pointer"
+                      className="chat-latest absolute bottom-2 right-3 z-10 flex items-center gap-1 rounded-full border border-white/14 bg-[#141418]/95 px-2 py-0.5 text-[10px] font-sans text-[#fcfdff] shadow-lg backdrop-blur-md hover:bg-white/10 transition-colors cursor-pointer"
                     >
                       <ChevronDownIcon className="size-3 text-[#fcfdff]" />
                       <span>New messages</span>
@@ -412,6 +477,7 @@ export const AkshChatbot = memo(function AkshChatbot() {
               <CardFooter className="bg-transparent p-2.5 pt-1 flex items-center gap-1.5">
                 <Input
                   type="text"
+                  aria-label="Ask a question"
                   placeholder="Ask a question..."
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -429,7 +495,7 @@ export const AkshChatbot = memo(function AkshChatbot() {
                   onClick={handleSend}
                   size="icon"
                   disabled={!input.trim() || loading}
-                  className="size-7.5 rounded-xl bg-[#fcfdff] text-[#000000] hover:bg-white disabled:opacity-40 shrink-0 cursor-pointer"
+                  className="chat-send size-7.5 rounded-xl bg-[#fcfdff] text-[#000000] hover:bg-white disabled:opacity-40 shrink-0 cursor-pointer"
                 >
                   <SendIcon className="size-3 text-[#000000]" />
                 </Button>
@@ -438,6 +504,6 @@ export const AkshChatbot = memo(function AkshChatbot() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </MotionConfig>
   );
 });

@@ -18,10 +18,25 @@ export function scrollToSection(id: string, immediate = false) {
     return;
   }
   const instant = immediate || prefersReducedMotion();
-  if (scroller) scroller.scrollTo(target, { offset: -88, immediate: instant, duration: 0.85 });
-  else
+  const phone = window.matchMedia("(width < 48rem)").matches;
+  const header = phone ? document.querySelector<HTMLElement>(".mobile-header") : null;
+  const headerHeight =
+    header && getComputedStyle(header).position === "fixed" ? header.offsetHeight : 0;
+  const inset =
+    phone && target.classList.contains("editorial-section")
+      ? headerHeight + 16 - parseFloat(getComputedStyle(target).paddingTop)
+      : 88;
+  if (scroller) {
+    // A newly mounted view can be taller than Lenis's cached scroll limit.
+    if (immediate) scroller.resize();
+    scroller.scrollTo(target, {
+      offset: -inset,
+      immediate: instant,
+      duration: phone ? 0.28 : 0.85,
+    });
+  } else
     window.scrollTo({
-      top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 88),
+      top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - inset),
       behavior: instant ? "instant" : "smooth",
     });
 }
