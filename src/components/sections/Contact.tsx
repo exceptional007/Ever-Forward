@@ -1,6 +1,8 @@
+import { usePortfolio } from "@/data/content";
 import { ArrowUpRight } from "lucide-react";
-import { profile } from "@/data/portfolio";
+
 export function Contact() {
+  const { profile } = usePortfolio();
   return (
     <section
       id="contact"
@@ -8,11 +10,7 @@ export function Contact() {
       aria-labelledby="contact-heading"
     >
       <p className="eyebrow">06 / WHAT’S NEXT</p>
-      <h2 id="contact-heading">
-        Let’s build
-        <br />
-        <span>something that matters.</span>
-      </h2>
+      <h2 id="contact-heading">Get in touch</h2>
       <a className="contact-email" href={`mailto:${profile.email}`}>
         {profile.email}
         <ArrowUpRight />

@@ -1,3 +1,4 @@
+import { usePortfolio } from "@/data/content";
 import { navigatePortfolio } from "@/lib/gsap-motion";
 import { memo, useEffect, useMemo, useState } from "react";
 import {
@@ -9,12 +10,13 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Compass, Download, Github, Linkedin, Mail, Moon, Sun, Code } from "lucide-react";
-import { navSections, profile, RESUME_URL } from "@/data/portfolio";
+import { navSections } from "@/data/portfolio";
 import { useTheme } from "@/context/theme-context";
 
 type PaletteProps = { open: boolean; onOpenChange: (open: boolean) => void };
 
 export const CommandPalette = memo(function CommandPalette({ open, onOpenChange }: PaletteProps) {
+  const { profile } = usePortfolio();
   const { theme, toggle } = useTheme();
 
   const actions = useMemo(
@@ -22,10 +24,10 @@ export const CommandPalette = memo(function CommandPalette({ open, onOpenChange 
       {
         label: "Download resume",
         icon: Download,
-        run: () => window.open(RESUME_URL, "_blank", "noopener"),
+        run: () => window.open(profile.resume, "_blank", "noopener"),
       },
       {
-        label: "Email Akshhat",
+        label: "Email",
         icon: Mail,
         run: () => {
           window.location.href = `mailto:${profile.email}`;
@@ -52,7 +54,7 @@ export const CommandPalette = memo(function CommandPalette({ open, onOpenChange 
         run: toggle,
       },
     ],
-    [theme, toggle],
+    [theme, toggle, profile],
   );
 
   return (

@@ -1,15 +1,48 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
   return {
+    envPrefix: "VITE_SUPABASE_",
     resolve: {
       tsconfigPaths: true,
     },
     plugins: [
       react(),
+      {
+        name: "local-project-analyzer",
+        configureServer(server) {
+          const env = loadEnv(mode, process.cwd(), "");
+          server.middlewares.use("/.netlify/functions/analyze", async (req, res, next) => {
+            try {
+              const { analyze } = await server.ssrLoadModule("/netlify/functions/analyze.mjs");
+              let body = "";
+              for await (const chunk of req) {
+                body += chunk;
+                if (body.length > 10000) {
+                  res.writeHead(413).end();
+                  return;
+                }
+              }
+              const reply = await analyze(
+                new Request("http://localhost/analyze", {
+                  method: req.method || "GET",
+                  headers: { authorization: req.headers.authorization || "" },
+                  ...(body ? { body } : {}),
+                }),
+                env,
+              );
+              res
+                .writeHead(reply.status, { "Content-Type": "application/json" })
+                .end(await reply.text());
+            } catch (error) {
+              next(error);
+            }
+          });
+        },
+      },
       tailwind(),
       VitePWA({
         registerType: "autoUpdate",
@@ -52,6 +85,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          navigateFallbackDenylist: [/^\/privacy(?:\/|$)/],
           globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,jpg,json}"],
         },
       }),

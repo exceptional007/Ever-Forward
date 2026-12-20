@@ -1,7 +1,8 @@
+import { usePortfolio } from "@/data/content";
 import { memo, useCallback } from "react";
-import { CommandIcon, MenuIcon, MoonIcon, SunIcon } from "lucide-react";
-import { navSections, profile } from "@/data/portfolio";
-import { useTheme } from "@/context/theme-context";
+import { CommandIcon, MenuIcon } from "lucide-react";
+import { navSections } from "@/data/portfolio";
+import { ThemeSwitch } from "./ThemeSwitch";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -21,7 +22,7 @@ export const Navbar = memo(function Navbar({
   currentView = "home",
   onNavigate,
 }: NavbarProps) {
-  const { theme, toggle } = useTheme();
+  const { profile } = usePortfolio();
 
   const go = useCallback(
     (id: string) => {
@@ -90,16 +91,7 @@ export const Navbar = memo(function Navbar({
             <span className="font-mono text-2xs">⌘K</span>
           </Button>
 
-          {/* Theme Toggle */}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={toggle}
-            className="size-8 text-[#a1a4a5] hover:text-[#fcfdff]"
-            aria-label="Toggle theme"
-          >
-            {theme === "dark" ? <SunIcon className="size-4" /> : <MoonIcon className="size-4" />}
-          </Button>
+          <ThemeSwitch />
 
           {/* Primary CTA */}
           <Button

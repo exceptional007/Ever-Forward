@@ -1,3 +1,4 @@
+import { usePortfolio } from "@/data/content";
 import { memo, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -24,19 +25,20 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 
 const INITIAL_GREETING: Message = {
   role: "assistant",
-  content: "Hi, I'm Aksh — ask me anything about Akshhat's work, stack, or availability!",
+  content: "Hi, I'm Aksh — ask me anything about projects, stack, or availability!",
 };
 
 const SUGGESTED_PROMPTS = [
-  "What tech stack does Akshhat use?",
+  "What’s the tech stack?",
   "Tell me about his work experience",
   "What projects & hackathons has he won?",
-  "How can I contact Akshhat?",
+  "How can I get in contact?",
 ];
 
 const GREETING_TEXTS = ["Got questions? Ask me!", "Hello, Its Aksh!"];
 
 export const AkshChatbot = memo(function AkshChatbot() {
+  const portfolio = usePortfolio();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([INITIAL_GREETING]);
   const [input, setInput] = useState("");
@@ -123,15 +125,14 @@ export const AkshChatbot = memo(function AkshChatbot() {
 
     try {
       const historyForApi = updatedMessages.filter((m) => m.role !== "system");
-      const replyText = await sendMessageToAksh(historyForApi);
+      const replyText = await sendMessageToAksh(historyForApi, portfolio);
       setMessages((prev) => [...prev, { role: "assistant", content: replyText }]);
     } catch {
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content:
-            "I couldn’t connect right now. Please try again, or email Akshhat at akshhatsri7843@gmail.com.",
+          content: `Please try again or email ${portfolio.profile.email}.`,
         },
       ]);
     } finally {
@@ -297,7 +298,7 @@ export const AkshChatbot = memo(function AkshChatbot() {
                         className="my-1 space-y-2 px-0.5"
                       >
                         <p className="font-sans text-[11px] text-[#a1a4a5]">
-                          Ask about Akshhat's work, stack, or availability.
+                          Ask about projects, stack, or availability.
                         </p>
                         <div className="flex flex-col gap-1">
                           {SUGGESTED_PROMPTS.map((promptText, i) => (

@@ -969,3 +969,99 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+.project-details {
+  margin-top: 12px;
+  font-size: 15px;
+  color: #92989c;
+  line-height: 1.6;
+}
+.project-details p,
+.project-details ul {
+  margin: 12px 0;
+}
+.project-details ul {
+  list-style: disc;
+  padding-left: 20px;
+}
+.editorial-section summary {
+  cursor: pointer;
+  display: list-item;
+}
+.editorial-section,
+.editorial-hero {
+  overflow-wrap: anywhere;
+}
+.award-row details,
+.cert-line details {
+  min-width: 0;
+}
+.award-row details[open] summary {
+  margin-bottom: 8px;
+}
+
+/* Keep both theme snapshots opaque while GSAP reveals the new one. */
+html.theme-revealing::view-transition-old(root),
+html.theme-revealing::view-transition-new(root) {
+  animation: theme-hold 2s linear both;
+  mix-blend-mode: normal;
+}
+html.theme-revealing::view-transition-new(root) {
+  clip-path: var(--theme-clip, inset(100%));
+}
+@keyframes theme-hold {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+html.theme-revealing * {
+  transition-duration: 0s !important;
+}
+.theme-switch {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #d1d3d6;
+}
+.theme-switch:hover {
+  background: rgb(160 160 160 / 15%);
+}
+.theme-switch:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.theme-switch svg {
+  transition: transform 250ms ease;
+}
+.theme-switch:hover svg {
+  transform: rotate(22deg);
+}
+.theme-switch:active svg {
+  transform: scale(0.8);
+}
+.light header button.bg-\[\#101012\],
+.light .mobile-header button,
+.light .mobile-tabs {
+  background-color: #f7f7f5;
+  border-color: #d6d6d3;
+}
+.light .mobile-header button :is(div, span, svg),
+.light .mobile-tabs :is(button, span, svg) {
+  color: #505257;
+}
+.light .mobile-tabs [aria-current] :is(span, svg) {
+  color: #111;
+}
+.light .mobile-tabs [aria-hidden="true"]:not(svg) {
+  background: #e6e6e2;
+}
+.light .mobile-header button > div:first-child {
+  background: #e6e6e2;
+}
+.light .project-details {
+  color: #505257;
+}

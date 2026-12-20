@@ -1,0 +1,273 @@
+.studio {
+  color-scheme: dark;
+  background: #101113;
+  color: #eee;
+  min-height: 100dvh;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  --edge: #313338;
+  --mint: #adf5ce;
+  padding-bottom: 90px;
+}
+.studio h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  margin-right: auto;
+}
+.studio button,
+.close-preview,
+.studio select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 14px;
+  background: #212326;
+  color: #fff;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.studio button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.studio button:hover:not(:disabled) {
+  border-color: var(--mint);
+}
+.studio svg {
+  width: 17px;
+  height: 17px;
+}
+.studio .primary,
+.close-preview {
+  background: var(--mint, #adf5ce);
+  color: #102319;
+  font-weight: 650;
+}
+.studio a,
+.studio strong {
+  color: var(--mint);
+}
+.studio header,
+.studio .strip,
+.studio .upload {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.studio header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 14px 5vw;
+  background: #101113f5;
+  border-bottom: 1px solid var(--edge);
+}
+.studio header a {
+  margin-right: auto;
+  font-weight: 600;
+}
+.studio header span,
+.studio p {
+  font-size: 14px;
+  color: #afb3b9;
+  margin: 12px 0;
+}
+.studio .workspace {
+  max-width: 1110px;
+  margin: 40px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 6%;
+  min-width: 0;
+}
+.studio aside {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: sticky;
+  top: 110px;
+  align-self: start;
+}
+.studio aside strong {
+  font-size: 21px;
+  margin: 9px 14px 20px;
+}
+.studio aside button {
+  background: transparent;
+  border-color: transparent;
+  justify-content: space-between;
+  color: #bbb;
+}
+.studio aside [aria-current="true"] {
+  background: #20352c;
+  color: var(--mint);
+}
+.studio .strip {
+  margin-bottom: 26px;
+}
+.studio select {
+  flex: 1;
+  min-width: 0;
+}
+.studio .fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.studio label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: #c6c9cc;
+  align-content: start;
+}
+.studio .wide {
+  grid-column: 1/-1;
+}
+.studio input,
+.studio textarea {
+  background: #191b1e;
+  color: white;
+  font-size: 15px;
+  border-radius: 9px;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  min-width: 0;
+  width: 100%;
+  resize: vertical;
+}
+.studio :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+.studio .check {
+  display: flex;
+  align-items: center;
+}
+.studio input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--mint);
+}
+.studio .upload img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.studio input::file-selector-button {
+  cursor: pointer;
+  color: var(--mint);
+  margin-right: 12px;
+}
+.studio section,
+.studio .gate-card {
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 24px;
+  background: #151a19;
+}
+.studio section button {
+  margin-top: 20px;
+  color: var(--mint);
+}
+.studio.gate {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.studio .gate-card {
+  width: min(440px, 100%);
+  min-width: 0;
+  padding: clamp(20px, 5vw, 38px);
+}
+.gate-card h1 {
+  margin: 22px 0;
+}
+.gate-card form {
+  display: grid;
+  gap: 15px;
+}
+.gate-card p {
+  text-align: center;
+}
+.close-preview,
+.studio .notice {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  box-shadow: 0 6px 32px #0007;
+}
+.studio .notice {
+  width: max-content;
+  max-width: 92vw;
+  background: #eef8f2;
+  color: #17251e;
+  padding: 14px 20px;
+  border-radius: 12px;
+}
+@media (max-width: 760px) {
+  .studio .workspace {
+    display: block;
+    padding: 0 16px;
+    margin: 16px auto;
+  }
+  .studio aside {
+    position: static;
+    flex-direction: row;
+    overflow: auto;
+    white-space: nowrap;
+    margin-bottom: 20px;
+  }
+  .studio aside strong,
+  .studio header span {
+    display: none;
+  }
+  .studio header {
+    padding: 10px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .studio button {
+    padding: 10px;
+  }
+  .studio .fields {
+    grid-template-columns: 100%;
+  }
+  .studio .strip {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .studio .strip select {
+    width: 100%;
+    flex-basis: 100%;
+  }
+  .studio section {
+    padding: 15px;
+  }
+}
+
+.password {
+  margin-top: 28px;
+  padding: 20px 0;
+  border-top: 1px solid var(--edge);
+}
+.password summary {
+  display: list-item;
+  cursor: pointer;
+}
+.password form {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}

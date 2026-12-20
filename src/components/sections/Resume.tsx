@@ -1,15 +1,7 @@
+import { usePortfolio } from "@/data/content";
 import React, { memo, useRef, useState } from "react";
 import { Download, Scissors, ExternalLink, CheckCircle2 } from "lucide-react";
 import gsap from "gsap";
-import {
-  profile,
-  experiences,
-  projects,
-  skillGroups,
-  certifications,
-  achievements,
-  RESUME_URL,
-} from "@/data/portfolio";
 
 /**
  * Paper craft geometry constants matching shashwa7-dev/portfolio:
@@ -156,6 +148,8 @@ const playPaperTearSound = () => {
 };
 
 export const Resume = memo(function Resume() {
+  const { profile, education, projects, achievements, experiences, skillGroups, certifications } =
+    usePortfolio();
   const stubRef = useRef<HTMLAnchorElement>(null);
   const tearLineRef = useRef<HTMLDivElement>(null);
   const scissorsIconRef = useRef<SVGSVGElement>(null);
@@ -182,9 +176,9 @@ export const Resume = memo(function Resume() {
       onComplete: () => {
         // Trigger actual file download
         const link = document.createElement("a");
-        link.href = RESUME_URL;
+        link.href = profile.resume;
         link.target = "_blank";
-        link.download = "Akshhat_Srivastava_Resume.pdf";
+        link.download = "Resume.pdf";
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -281,7 +275,7 @@ export const Resume = memo(function Resume() {
             Curriculum Vitae
           </p>
           <a
-            href={RESUME_URL}
+            href={profile.resume}
             target="_blank"
             rel="noopener noreferrer"
             download
@@ -296,7 +290,7 @@ export const Resume = memo(function Resume() {
         {downloadSuccess && (
           <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-xl border border-[#11ff99]/30 bg-[#0a0a0c]/95 px-4 py-3 text-xs font-semibold text-[#11ff99] shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-4">
             <CheckCircle2 className="size-4 text-[#11ff99]" />
-            <span>Akshhat_Srivastava_Resume.pdf opened — save the PDF from your browser.</span>
+            <span>Resume.pdf opened — save the PDF from your browser.</span>
           </div>
         )}
 
@@ -341,7 +335,7 @@ export const Resume = memo(function Resume() {
                       rel="noopener noreferrer"
                       className="hover:text-[#fcfdff] transition-colors"
                     >
-                      github.com/exceptional007
+                      GitHub
                     </a>
                     <span>|</span>
                     <a
@@ -350,7 +344,7 @@ export const Resume = memo(function Resume() {
                       rel="noopener noreferrer"
                       className="hover:text-[#fcfdff] transition-colors"
                     >
-                      linkedin.com/in/akshhat-srivastava
+                      LinkedIn
                     </a>
                   </p>
                 </div>
@@ -361,7 +355,7 @@ export const Resume = memo(function Resume() {
                   {profile.initials}
                 </div>
                 <img
-                  src="/avatar.png"
+                  src={profile.avatar}
                   alt={profile.name}
                   className="relative z-10 size-full object-cover"
                   onError={(e) => {
@@ -379,26 +373,7 @@ export const Resume = memo(function Resume() {
                   Summary
                 </h2>
                 <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#cbd5e1]">
-                  <strong className="font-semibold text-[#fcfdff]">
-                    Full-stack Software & AI Engineer
-                  </strong>{" "}
-                  with hands-on experience shipping production applications across{" "}
-                  <strong className="font-semibold text-[#fcfdff]">
-                    React/TypeScript, .NET Core Web API, and FastAPI
-                  </strong>
-                  . Architected a{" "}
-                  <strong className="font-semibold text-[#fcfdff]">
-                    multilingual NLP pipeline covering 22 Indian languages
-                  </strong>{" "}
-                  and an{" "}
-                  <strong className="font-semibold text-[#fcfdff]">
-                    AI Fraud Detection & Investigation Portal with RAG chat
-                  </strong>{" "}
-                  at String AI India. Final-year CSE (Data Science) student maintaining an{" "}
-                  <strong className="font-semibold text-[#fcfdff]">
-                    82.27% academic aggregate
-                  </strong>{" "}
-                  with multiple hackathon podium wins.
+                  {profile.summary} {profile.longSummary}
                 </p>
               </div>
 
@@ -449,42 +424,44 @@ export const Resume = memo(function Resume() {
                   Featured Projects
                 </h2>
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {projects.slice(0, 4).map((proj, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-xl border border-white/08 bg-[#121215] p-4 space-y-2"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="font-semibold text-xs sm:text-sm text-[#fcfdff]">
-                          {proj.title}
-                        </h3>
-                        {proj.links.live && (
-                          <a
-                            href={proj.links.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-mono text-2xs text-[#3b9eff] hover:underline"
-                          >
-                            Live <ExternalLink className="size-3" />
-                          </a>
-                        )}
+                  {projects
+                    .filter((p) => p.featured)
+                    .map((proj, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl border border-white/08 bg-[#121215] p-4 space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="font-semibold text-xs sm:text-sm text-[#fcfdff]">
+                            {proj.title}
+                          </h3>
+                          {proj.links.live && (
+                            <a
+                              href={proj.links.live}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-mono text-2xs text-[#3b9eff] hover:underline"
+                            >
+                              Live <ExternalLink className="size-3" />
+                            </a>
+                          )}
+                        </div>
+                        <p className="font-mono text-2xs text-[#8e9194]">{proj.period}</p>
+                        <p className="text-xs text-[#cbd5e1] leading-relaxed line-clamp-3">
+                          {proj.description}
+                        </p>
+                        <div className="flex flex-wrap gap-1 pt-1">
+                          {proj.stack.map((st, stIdx) => (
+                            <span
+                              key={stIdx}
+                              className="font-mono text-2xs px-1.5 py-0.5 rounded bg-white/06 text-[#94a3b8]"
+                            >
+                              {st}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                      <p className="font-mono text-2xs text-[#8e9194]">{proj.period}</p>
-                      <p className="text-xs text-[#cbd5e1] leading-relaxed line-clamp-3">
-                        {proj.description}
-                      </p>
-                      <div className="flex flex-wrap gap-1 pt-1">
-                        {proj.stack.map((st, stIdx) => (
-                          <span
-                            key={stIdx}
-                            className="font-mono text-2xs px-1.5 py-0.5 rounded bg-white/06 text-[#94a3b8]"
-                          >
-                            {st}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
+                    ))}
                 </div>
               </div>
 
@@ -514,16 +491,16 @@ export const Resume = memo(function Resume() {
                     Education & Certifications
                   </h2>
                   <div className="mt-3 space-y-3 text-xs">
-                    <div>
-                      <p className="font-semibold text-[#fcfdff]">B.Tech CSE (Data Science)</p>
-                      <p className="font-mono text-2xs text-[#8e9194]">
-                        Buddha Institute of Technology · 2022–2026
-                      </p>
-                      <p className="text-2xs text-[#3b9eff] font-mono mt-0.5 font-semibold">
-                        82.27% Aggregate Average
-                      </p>
-                    </div>
-                    {certifications.slice(0, 2).map((cert, cIdx) => (
+                    {education.map((e, i) => (
+                      <div key={i}>
+                        <strong>{e.degree}</strong>
+                        <p>
+                          {e.school} · {e.period}
+                        </p>
+                        {e.result}
+                      </div>
+                    ))}
+                    {certifications.map((cert, cIdx) => (
                       <div key={cIdx}>
                         <p className="font-semibold text-[#fcfdff]">{cert.title}</p>
                         <p className="font-mono text-2xs text-[#8e9194]">
@@ -565,7 +542,7 @@ export const Resume = memo(function Resume() {
             {/* Interactive Paper Tear-Off Stub */}
             <a
               ref={stubRef}
-              href={RESUME_URL}
+              href={profile.resume}
               onClick={handlePaperTear}
               className="group relative -mx-6 mt-8 flex items-center justify-center gap-2 font-mono text-2xs uppercase tracking-label text-subtle transition-colors duration-200 ease-out hover:text-[#fcfdff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/40 sm:-mx-9 md:-mx-12 cursor-pointer z-20"
               style={{

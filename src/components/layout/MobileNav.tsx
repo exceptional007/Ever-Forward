@@ -1,3 +1,5 @@
+import { ThemeSwitch } from "./ThemeSwitch";
+import { usePortfolio } from "@/data/content";
 import { gsap, prefersReducedMotion } from "@/lib/gsap-motion";
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
@@ -19,7 +21,6 @@ import {
   Code,
   GripHorizontal,
 } from "lucide-react";
-import { profile } from "@/data/portfolio";
 
 interface MobileNavProps {
   currentView: "home" | "cv";
@@ -36,6 +37,7 @@ const TABS = [
 ];
 
 export function MobileNav({ currentView, onNavigate, onOpenPalette }: MobileNavProps) {
+  const { profile } = usePortfolio();
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [showMoreMenu, setShowMoreMenu] = useState(false);
 
@@ -120,7 +122,7 @@ export function MobileNav({ currentView, onNavigate, onOpenPalette }: MobileNavP
   return (
     <>
       {/* Mobile Top App Header (< md screens) */}
-      <header className="md:hidden fixed top-0 left-0 right-0 z-40 bg-black/80 backdrop-blur-xl border-b border-white/10 px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] flex items-center justify-between transition-colors">
+      <header className="mobile-header md:hidden fixed top-0 left-0 right-0 z-40 bg-black/80 backdrop-blur-xl border-b border-white/10 px-4 py-3 pt-[calc(0.75rem+env(safe-area-inset-top))] flex items-center justify-between transition-colors">
         <button
           onClick={() => handleTabClick("hero")}
           className="flex items-center gap-2 text-left group"
@@ -130,7 +132,7 @@ export function MobileNav({ currentView, onNavigate, onOpenPalette }: MobileNavP
           </div>
           <div>
             <span className="text-sm font-semibold tracking-tight text-white block leading-none">
-              Akshhat.ai
+              {profile.name.split(" ")[0]}
             </span>
             <span className="text-[10px] text-zinc-400 font-mono tracking-wider uppercase mt-0.5 block">
               {currentView === "cv" ? "CV View" : activeSection}
@@ -139,6 +141,7 @@ export function MobileNav({ currentView, onNavigate, onOpenPalette }: MobileNavP
         </button>
 
         <div className="flex items-center gap-2">
+          <ThemeSwitch />
           <button
             onClick={onOpenPalette}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/8 border border-white/12 text-xs font-medium text-zinc-300 active:scale-95 transition-all"
@@ -157,7 +160,7 @@ export function MobileNav({ currentView, onNavigate, onOpenPalette }: MobileNavP
         dragElastic={0.1}
         dragMomentum={false}
         whileDrag={{ scale: 1.02, cursor: "grabbing" }}
-        className="md:hidden fixed bottom-3 left-3 right-3 z-50 bg-[#0c0c10]/92 backdrop-blur-2xl border border-white/16 rounded-2xl pb-[calc(0.4rem+env(safe-area-inset-bottom))] pt-1.5 px-2 shadow-2xl cursor-grab active:cursor-grabbing touch-none"
+        className="mobile-tabs md:hidden fixed bottom-3 left-3 right-3 z-50 bg-[#0c0c10]/92 backdrop-blur-2xl border border-white/16 rounded-2xl pb-[calc(0.4rem+env(safe-area-inset-bottom))] pt-1.5 px-2 shadow-2xl cursor-grab active:cursor-grabbing touch-none"
         aria-label="Mobile Navigation (Draggable)"
       >
         {/* Drag Handle Bar */}

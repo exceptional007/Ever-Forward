@@ -1,11 +1,11 @@
-import { profile, skillGroups, experiences, projects } from "@/data/portfolio";
-
+import type { Content } from "@/data/content";
 export type Message = {
   role: "system" | "user" | "assistant";
   content: string;
 };
 
-export async function sendMessageToAksh(messages: Message[]): Promise<string> {
+export async function sendMessageToAksh(messages: Message[], content: Content): Promise<string> {
+  const { profile, projects, skillGroups, experiences, achievements } = content;
   // Try sending request to serverless backend endpoint
   try {
     const res = await fetch("/api/chat", {
@@ -27,36 +27,25 @@ export async function sendMessageToAksh(messages: Message[]): Promise<string> {
   // Offline / missing key fallback smart response generator
   const lastUserMsg = messages[messages.length - 1]?.content.toLowerCase() || "";
 
-  if (
-    lastUserMsg.includes("skill") ||
-    lastUserMsg.includes("stack") ||
-    lastUserMsg.includes("python") ||
-    lastUserMsg.includes("react")
-  ) {
-    return "Akshhat's core stack includes Python, TypeScript, React.js, FastAPI, ASP.NET Core Web API, PostgreSQL, and Qdrant vector DBs. He specializes in RAG pipelines and multilingual AI safety tooling!";
-  }
-  if (
-    lastUserMsg.includes("project") ||
-    lastUserMsg.includes("inca") ||
-    lastUserMsg.includes("fraud")
-  ) {
-    return "INCA supports 6 roles with React, TypeScript, NestJS and PostgreSQL. The fraud portal processed 500+ records at 92% OCR accuracy; AutoPay has 7 features and 8+ users.";
-  }
-  if (
-    lastUserMsg.includes("experience") ||
-    lastUserMsg.includes("work") ||
-    lastUserMsg.includes("intern")
-  ) {
-    return "Akshhat worked as an AI Engineer Intern & Software Developer Intern at String AI India, architecting 22 Indian language NLP pipelines and RAG document investigation tooling.";
-  }
-  if (
-    lastUserMsg.includes("contact") ||
-    lastUserMsg.includes("email") ||
-    lastUserMsg.includes("hire") ||
-    lastUserMsg.includes("reach")
-  ) {
-    return `You can reach out to Akshhat directly via email at ${profile.email} or on LinkedIn at ${profile.socials.linkedin}!`;
-  }
-
-  return "That's outside what I can help with — feel free to reach out to Akshhat directly for that!";
+  const project = projects.find((p) => lastUserMsg.includes(p.title.toLowerCase()));
+  if (project) return project.description;
+  if (/skill|stack|python|react/.test(lastUserMsg))
+    return (
+      skillGroups
+        .map((g) => g.category + ": " + g.items.map((i) => i.name).join(", "))
+        .join("\n") || profile.summary
+    );
+  if (/award|hackathon/.test(lastUserMsg))
+    return achievements.map((a) => a.title + " — " + a.award).join("\n") || profile.summary;
+  if (/project/.test(lastUserMsg))
+    return (
+      projects.map((p) => p.title + " — " + (p.tagline || p.description)).join("\n") ||
+      profile.summary
+    );
+  if (/experience|work|intern/.test(lastUserMsg))
+    return (
+      experiences.map((e) => e.role + " at " + e.company + " · " + e.period).join("\n") ||
+      profile.summary
+    );
+  return [profile.availability, profile.email, profile.socials.linkedin].join(" · ");
 }

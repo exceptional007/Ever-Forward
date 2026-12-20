@@ -1,16 +1,14 @@
-import { skillGroups } from "@/data/portfolio";
+import { usePortfolio } from "@/data/content";
+
 import { SkillIcon } from "@/components/common/SkillIcon";
 export function Skills() {
+  const { skillGroups } = usePortfolio();
   return (
     <section id="skills" className="editorial-section" aria-labelledby="skills-heading">
       <div className="editorial-heading">
         <div>
           <p className="eyebrow">03 / TOOLKIT</p>
-          <h2 id="skills-heading">
-            The right tools.
-            <br />
-            Thoughtfully applied.
-          </h2>
+          <h2 id="skills-heading">Tech stack</h2>
         </div>
       </div>
       <div className="stack-rows">
