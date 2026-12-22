@@ -429,7 +429,6 @@
   top: 10%;
   width: min(27%, 76px);
   z-index: -1;
-  opacity: .85;
   transition: transform 500ms ease;
 }
 .proof-strip strong {

@@ -64,7 +64,6 @@
   background: white;
   box-shadow: 0 4px 16px #173c3008;
 }
-.light .proof-strip canvas { filter: brightness(.74); }
 .light .hero-role,
 .light .editorial-heading .eyebrow {
   font-weight: 680;

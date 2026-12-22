@@ -1,20 +1,15 @@
 import {
   BoxGeometry,
   CylinderGeometry,
-  DirectionalLight,
   Group,
-  HemisphereLight,
   Mesh,
   MeshStandardMaterial,
-  OrthographicCamera,
-  Scene,
   SphereGeometry,
   TorusGeometry,
   Vector3,
-  WebGLRenderer,
   type BufferGeometry,
 } from "three";
-import { gsap } from "@/lib/gsap-motion";
+import { animateCards } from "./card-renderer";
 
 function buildTool(category: string, materials: MeshStandardMaterial[]) {
   const group = new Group();
@@ -99,97 +94,9 @@ function buildTool(category: string, materials: MeshStandardMaterial[]) {
   return group;
 }
 
-// Share one drawing surface across all seven categories to keep GPU usage bounded.
 export function animateStack(root: HTMLElement) {
-  const surface = document.createElement("canvas");
-  surface.width = 280;
-  surface.height = 160;
-  const context = surface.getContext("webgl2", {
-    alpha: true,
-    antialias: true,
-    powerPreference: "low-power",
-  });
-  if (!context) return;
-  const renderer = new WebGLRenderer({ canvas: surface, context, alpha: true, antialias: true });
-  const camera = new OrthographicCamera(-2.98, 2.98, 1.7, -1.7, 0.1, 16);
-  camera.position.z = 7;
-  const scene = new Scene();
-  const sun = new DirectionalLight(0xffffff, 3);
-  sun.position.set(-3, 5, 5);
-  scene.add(sun, new HemisphereLight(0xffffff, 0x59beaa, 1.8));
-  const materials = [0x14c78a, 0x065448, 0x8bffcf, 0xf2fffb].map(
-    (color) => new MeshStandardMaterial({ color, metalness: 0.25, roughness: 0.38 }),
+  return animateCards(
+    Array.from(root.querySelectorAll<HTMLElement>(".stack-row")),
+    (row, materials) => buildTool(row.querySelector("h3")!.textContent ?? "", materials),
   );
-  const media = gsap.matchMedia();
-  const groups = Array.from(root.querySelectorAll<HTMLElement>(".stack-row"), (row) => {
-    const canvas = row.querySelector("canvas")!;
-    const ctx = canvas.getContext("2d");
-    const model = buildTool(row.querySelector("h3")!.textContent ?? "", materials);
-    const pose = { turn: 0, lift: 0 };
-    function draw() {
-      if (!ctx) return;
-      model.rotation.set(
-        0.22 + pose.lift * 0.13,
-        -0.17 + pose.turn * 0.46 + pose.lift * 0.41,
-        -0.06 + pose.lift * 0.12,
-      );
-      model.position.y = pose.lift * 0.14;
-      scene.add(model);
-      renderer.render(scene, camera);
-      scene.remove(model);
-      ctx.clearRect(0, 0, 280, 160);
-      ctx.drawImage(surface, 0, 0);
-    }
-    draw();
-    return { row, model, pose, draw };
-  });
-  media.add("(prefers-reduced-motion: no-preference)", () => {
-    const remove: Array<() => void> = [];
-    for (const { row, pose, draw } of groups) {
-      gsap.fromTo(
-        pose,
-        { turn: -1 },
-        {
-          turn: 1,
-          ease: "none",
-          onUpdate: draw,
-          scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: 0.5 },
-        },
-      );
-      let release: gsap.core.Tween | undefined;
-      const animate = (lift: number) =>
-        gsap.to(pose, {
-          lift,
-          onUpdate: draw,
-          duration: 0.46,
-          ease: "power3.out",
-          overwrite: "auto",
-        });
-      const enter = () => {
-        release?.kill();
-        animate(1);
-      };
-      const leave = (event: PointerEvent) => {
-        if (event.pointerType === "touch") release = gsap.delayedCall(0.3, () => animate(0));
-        else animate(0);
-      };
-      row.addEventListener("pointerenter", enter);
-      row.addEventListener("pointerleave", leave);
-      remove.push(() => {
-        release?.kill();
-        row.removeEventListener("pointerenter", enter);
-        row.removeEventListener("pointerleave", leave);
-        gsap.killTweensOf(pose);
-        pose.turn = pose.lift = 0;
-        draw();
-      });
-    }
-    return () => remove.forEach((fn) => fn());
-  });
-  return () => {
-    media.revert();
-    groups.forEach(({ model }) => model.children.forEach((m) => (m as Mesh).geometry.dispose()));
-    materials.forEach((m) => m.dispose());
-    renderer.dispose();
-  };
 }
