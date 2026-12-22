@@ -80,35 +80,57 @@
   flex-direction: column;
   min-width: 0;
   background: var(--card);
-  border-radius: 20px;
+  border-radius: 24px;
+  overflow-wrap: anywhere;
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s;
   border: 1px solid var(--edge);
   overflow: hidden;
 }
-.project-stage {
+.project-stage,
+.project-showcase {
   display: grid;
   place-items: center;
-  aspect-ratio: 1.85;
-  width: 100%;
-  padding: 6% 7% 0;
-  overflow: hidden;
-  cursor: pointer;
   position: relative;
   isolation: isolate;
-  background: radial-gradient(ellipse at 85% 0%, #67acc6, transparent 78%), #153d55;
+  perspective: 1000px;
+  aspect-ratio: 1.85;
+  width: 100%;
+  padding: 7% 8% 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 68% 110%, #1f8768, transparent 78%),
+    linear-gradient(125deg, #061916, #123a31);
 }
-.work-item:nth-child(3n + 2) .project-stage {
-  background: radial-gradient(ellipse at 20% 0%, #a6a1d4, transparent 85%), #433f64;
+.project-stage {
+  cursor: pointer;
 }
-.work-item:nth-child(3n + 3) .project-stage {
-  background: radial-gradient(ellipse at 75% 0%, #77c9af, transparent 85%), #19433f;
+.project-showcase {
+  padding: 7%;
+  aspect-ratio: auto;
+  border-radius: 18px;
 }
-.project-stage:before {
-  content: "";
+.project-art {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: -1;
-  background-image: radial-gradient(#ffffff39 0.8px, transparent 1px);
-  background-size: 12px 12px;
+  pointer-events: none;
+}
+.stage-expand {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #051c15de;
+  border-radius: 50%;
+  color: white;
+  border: 1px solid #ffffff50;
 }
 .project-stage:focus-visible {
   outline-offset: -4px;
@@ -119,7 +141,7 @@
   overflow: hidden;
   box-shadow: 0 10px 35px #0006;
   align-self: start;
-  transition: transform 0.45s ease;
+  border: 1px solid #ffffff38;
 }
 .screen-bar {
   display: flex;
@@ -150,6 +172,12 @@
   font-weight: 680;
   padding: 25px;
   text-align: center;
+}
+.project-full {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px #0005;
 }
 .project-full img {
   width: 100%;
@@ -246,8 +274,19 @@
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-stage:hover .project-screen {
-    transform: translateY(-4px) scale(1.02);
+  .work-item:hover {
+    border-color: color-mix(in srgb, var(--mint) 55%, transparent);
+    box-shadow: 0 16px 48px #0078511a;
+  }
+  .stage-expand,
+  .project-actions button svg {
+    transition: transform 0.35s ease;
+  }
+  .project-stage:hover .stage-expand {
+    transform: scale(1.1);
+  }
+  .project-actions button:hover svg {
+    transform: translateX(3px);
   }
 }
 @media (min-width: 62rem) {
@@ -258,8 +297,11 @@
   }
   .project-lead .project-stage {
     aspect-ratio: auto;
-    align-content: end;
-    padding: 8% 6% 0;
+    align-content: center;
+    padding: 7%;
+  }
+  .project-lead .project-screen {
+    border-radius: 12px;
   }
   .project-lead .project-copy {
     justify-content: center;
@@ -274,7 +316,9 @@
 }
 .project-dialog {
   background: var(--card);
-  width: min(94vw, 740px);
+  width: min(94vw, 1100px);
+  --story-pad: clamp(18px, 2.5vw, 34px);
+  box-shadow: 0 32px 110px #0007;
   max-width: none;
   max-height: 90dvh;
   padding: 0;
@@ -286,11 +330,14 @@
   overflow-wrap: anywhere;
 }
 .project-dialog-heading {
-  padding: 19px 68px 19px 24px;
+  padding: 18px 68px 18px var(--story-pad);
+  min-height: 66px;
+  display: flex;
+  align-items: center;
   border-bottom: 1px solid var(--edge);
 }
 .project-dialog-heading h2 {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   letter-spacing: -0.035em;
   line-height: 1.24;
   color: var(--ink);
@@ -312,48 +359,121 @@
   width: 19px;
   height: 19px;
 }
+.project-story:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: -2px;
+}
 .project-story {
   overflow: auto;
   overscroll-behavior: contain;
 }
-.project-story-copy {
-  padding: 24px;
+.story-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--mint);
 }
-.project-story-copy p {
-  font-size: inherit;
-  line-height: inherit;
-  color: inherit;
+.story-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--story-pad);
+  padding: var(--story-pad);
+  align-items: start;
 }
-.project-story-copy h4 {
-  color: var(--ink);
-  font-size: 1.125rem;
-  font-weight: 680;
-  margin: 22px 0 6px;
-  letter-spacing: -0.025em;
+.project-visual {
+  position: sticky;
+  top: 0;
+}
+.story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 20px;
+}
+.story-meta dt {
+  font: 560 0.78rem var(--font-mono);
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.story-meta dd {
+  font-weight: 650;
+}
+.project-visual .project-tech {
+  margin-bottom: 0;
 }
 .project-story-copy .project-kicker {
   color: var(--mint);
   margin-bottom: 12px;
+  font-size: 0.78rem;
 }
-.project-features {
-  list-style: disc;
-  padding-left: 20px;
+.project-story-copy h3 {
+  color: var(--ink);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  margin-bottom: 14px;
+}
+.project-story-copy p {
+  font: inherit;
+  color: inherit;
+}
+.project-story-copy h4 {
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 680;
+  margin: 24px 0 10px;
+  letter-spacing: -0.025em;
 }
 .project-features li {
-  padding: 3px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
 }
-.project-features li::marker {
+.project-features svg {
   color: var(--mint);
+  flex: none;
+  position: relative;
+  top: 2px;
 }
-.project-story-copy .project-tech {
-  margin: 10px 0 0;
-  color: var(--ink);
+.story-challenge {
+  background: var(--chip);
+  border: 1px solid var(--edge);
+  padding: 18px;
+  border-radius: 16px;
+  margin-top: 20px;
+}
+.story-challenge h4 {
+  margin-top: 0;
 }
 .project-dialog .project-actions {
   padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
 }
 .project-dialog .project-actions a {
   flex: 1;
+}
+.project-dialog .project-actions a:last-child {
+  background: var(--mint);
+  color: var(--card);
+}
+@media (width < 56rem), (height < 38rem) {
+  .story-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-visual {
+    position: static;
+  }
+  .story-meta {
+    margin-top: 14px;
+    font-size: 0.9rem;
+  }
+  .project-dialog .project-actions {
+    padding-inline: 12px;
+  }
 }
 @media (48rem <= width < 62rem) {
   .project-lead {
@@ -393,18 +513,12 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
-  .project-copy,
-  .project-dialog-heading {
-    text-align: center;
-    text-wrap: balance;
-  }
+
   .project-copy h3 {
     font-size: clamp(1.25rem, 5.3vw, 1.4375rem);
     margin: 10px 0 7px;
   }
   .project-filters,
-  .project-tech,
-  .project-kicker,
   .project-actions {
     justify-content: center;
   }
@@ -438,8 +552,14 @@
     translate: -50% 0;
     border-radius: 20px 20px 0 0;
   }
+  .stage-expand {
+    width: 30px;
+    height: 30px;
+    top: 6px;
+    right: 6px;
+  }
   .project-dialog-heading {
-    padding-inline: 56px;
+    padding-inline: 18px 64px;
   }
   .project-dialog-heading h2 {
     font-size: 1.125rem;
@@ -448,11 +568,10 @@
     font-size: 1rem;
   }
   .project-story-copy {
-    font-size: 0.875rem;
-    padding: 20px;
+    font-size: 0.97rem;
   }
   .project-kicker {
-    font-size: 0.625rem;
+    font-size: 0.72rem;
   }
 }
 @media (width < 23rem) {
@@ -489,15 +608,27 @@
   .private-work {
     font-size: 1rem;
   }
-  .project-copy p,
   .project-story-copy {
-    font-size: 1.125rem;
+    font-size: 1rem;
+  }
+  .project-copy p {
+    font-size: 1.0625rem;
   }
   .project-copy p {
     -webkit-line-clamp: unset;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog[data-state] {
+    animation: none;
+  }
+}
+@media (width < 32rem) {
+  .project-actions:has(> :nth-child(4)) button {
+    flex-basis: 100%;
+  }
+}
 /* Project browser */
 #projects .editorial-heading {
   margin-bottom: 22px;

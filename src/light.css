@@ -155,12 +155,10 @@
 .light .project-tech li {
   color: #2f5145;
 }
-.light .project-stage {
-  background: radial-gradient(ellipse at 80% 0%, #b8f5df, transparent 85%), #398b76;
+.light .project-stage, .light .project-showcase {
+  background: radial-gradient(ellipse at 75% 0%, #d5ffec, transparent 85%), #91cbb8;
 }
-.light .project-stage:before {
-  background-image: radial-gradient(#07584238 0.8px, transparent 1px);
-}
+.light .project-art {filter:brightness(.52);}
 .light .project-more {
   color: var(--pine);
   background: white;

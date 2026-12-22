@@ -2,7 +2,7 @@ import { ChoiceMenu } from "@/components/ui/ChoiceMenu";
 import { previewImage } from "@/lib/preview-image";
 import { ProjectLayers } from "@/components/animations/ProjectLayers";
 import { gsap, prefersReducedMotion } from "@/lib/gsap-motion";
-import { useState, useRef, useLayoutEffect } from "react";
+import { useState, useRef, useLayoutEffect, useEffect } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -14,6 +14,8 @@ import {
   Play,
   Star,
   CodeXml,
+  Maximize2,
+  Check,
 } from "lucide-react";
 import { usePortfolio, type Content } from "@/data/content";
 import {
@@ -26,6 +28,30 @@ import {
 import "./projects.css";
 
 type Project = Content["projects"][number];
+
+function ProjectArt() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const element = canvas.current!;
+    const stage = element.parentElement!;
+    let disposed = false;
+    let cleanup: (() => void) | undefined;
+    void import("../animations/project-art")
+      .then(({ mountProjectArt }) => {
+        if (!disposed) cleanup = mountProjectArt(stage, element, stage.closest(".project-story"));
+      })
+      .catch(() => {
+        /* The project image works without the decorative layer. */
+      });
+    return () => {
+      disposed = true;
+      cleanup?.();
+    };
+  }, []);
+  return (
+    <canvas className="project-art" ref={canvas} width={960} height={540} aria-hidden="true" />
+  );
+}
 
 function ProjectImage({ project, full = false }: { project: Project; full?: boolean }) {
   const [failed, setFailed] = useState("");
@@ -124,22 +150,104 @@ function Stack({ stack, compact = false }: { stack: string[]; compact?: boolean 
   ) : null;
 }
 
+function ProjectStory({ project }: { project: Project }) {
+  const story = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (prefersReducedMotion()) return;
+    const context = gsap.context(() => {
+      gsap.from(".project-visual, .project-story-copy > *", {
+        opacity: 0,
+        y: 14,
+        duration: 0.45,
+        stagger: 0.045,
+        ease: "power3.out",
+      });
+    }, story);
+    return () => context.revert();
+  }, []);
+  return (
+    <div
+      ref={story}
+      className="project-story"
+      data-lenis-prevent
+      tabIndex={0}
+      aria-label="Project details"
+    >
+      <div className="story-layout">
+        <div className="project-visual">
+          <div className="project-showcase">
+            <ProjectArt />
+            <ProjectImage project={project} full />
+          </div>
+          <dl className="story-meta">
+            {project.role && (
+              <div>
+                <dt>Role</dt>
+                <dd>{project.role}</dd>
+              </div>
+            )}
+            {project.period && (
+              <div>
+                <dt>Period</dt>
+                <dd>{project.period}</dd>
+              </div>
+            )}
+          </dl>
+          <Stack stack={project.stack} />
+        </div>
+        <div className="project-story-copy">
+          {project.tags.length > 0 && (
+            <div className="project-kicker">{project.tags.join(" / ")}</div>
+          )}
+          {project.tagline && project.tagline !== project.description && <h3>{project.tagline}</h3>}
+          <DialogDescription>{project.description}</DialogDescription>
+          {project.features.length > 0 && (
+            <section>
+              <h4>Key features</h4>
+              <ul className="project-features">
+                {project.features.map((feature) => (
+                  <li key={feature}>
+                    <Check size={16} aria-hidden />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {project.challenge && (
+            <section className="story-challenge">
+              <h4>Engineering challenge</h4>
+              <p>{project.challenge}</p>
+            </section>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Work({ project, lead }: { project: Project; lead: boolean }) {
   return (
     <Dialog>
       <article className={"work-item" + (lead ? " project-lead" : "")}>
         <DialogTrigger className="project-stage" aria-label={"View " + project.title + " details"}>
+          <ProjectArt />
           <ProjectImage project={project} />
+          <span className="stage-expand" aria-hidden>
+            <Maximize2 size={16} />
+          </span>
         </DialogTrigger>
         <div className="project-copy">
           <div className="project-kicker">
-            {project.featured && (
+            {project.featured ? (
               <span>
                 <Star size={12} fill="currentColor" />
                 Featured
               </span>
+            ) : (
+              <span>{project.tags[0]}</span>
             )}
-            {project.period}
+            <time>{project.period}</time>
           </div>
           <h3>{project.title}</h3>
           <p>{project.tagline || project.description}</p>
@@ -156,44 +264,8 @@ function Work({ project, lead }: { project: Project; lead: boolean }) {
         <div className="project-dialog-heading">
           <DialogTitle>{project.title}</DialogTitle>
         </div>
-        <div className="project-story" data-lenis-prevent>
-          <ProjectImage project={project} full />
-          <div className="project-story-copy">
-            <div className="project-kicker">
-              {project.tags.join(" / ")}
-              {project.period && <time>{project.period}</time>}
-            </div>
-            <DialogDescription>{project.description}</DialogDescription>
-            {project.role && (
-              <>
-                <h4>My role</h4>
-                <p>{project.role}</p>
-              </>
-            )}
-            {project.features.length > 0 && (
-              <>
-                <h4>Key features</h4>
-                <ul className="project-features">
-                  {project.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-              </>
-            )}
-            {project.challenge && (
-              <>
-                <h4>Engineering challenge</h4>
-                <p>{project.challenge}</p>
-              </>
-            )}
-            {project.stack.length > 0 && (
-              <>
-                <h4>Tech stack</h4>
-                <Stack stack={project.stack} />
-              </>
-            )}
-          </div>
-        </div>
+        <i className="story-progress" aria-hidden />
+        <ProjectStory project={project} />
         <div className="project-actions">
           <Links project={project} />
         </div>
