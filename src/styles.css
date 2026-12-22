@@ -944,3 +944,40 @@ html.theme-revealing * {
 .light .editorial-hero h1 .hero-word {
   color: var(--emerald);
 }
+
+.hero-role {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+.satniv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  color: #fafafa;
+  background: #151515;
+  border: 1px solid #ff5c2466;
+  border-radius: 9px;
+  font: 500 14px/1.25 var(--font-sans);
+  transition: border-color 180ms, box-shadow 180ms;
+}
+.satniv-badge span {
+  border-left: 1px solid #ffffff38;
+  padding-left: 10px;
+}
+.satniv-badge svg {
+  color: #ff5c24;
+}
+.satniv-badge:is(:hover, :focus-visible) {
+  border-color: #ff5c24;
+  box-shadow: 0 0 18px #ff5c2426;
+}
+@media (width < 48rem) {
+  .hero-role {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+}

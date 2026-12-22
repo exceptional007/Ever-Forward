@@ -13,7 +13,20 @@ export function Hero() {
       </div>
       <div className="hero-composition">
         <div className="hero-intro">
-          <p className="hero-role">{profile.role}</p>
+          <div className="hero-role">
+            <p>{profile.role}</p>
+            <a
+              className="satniv-badge"
+              href="https://satniv.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Satniv Co-founder — visit Satniv (opens in a new tab)"
+            >
+              <img src="/satniv-wordmark.png" alt="Satniv" width="72" height="24" />
+              <span>Co-founder</span>
+              <ArrowUpRight size={16} aria-hidden />
+            </a>
+          </div>
           <h1 id="hero-heading">
             <span className="hero-line hero-line-primary">
               {profile.rotation.enabled ? (
