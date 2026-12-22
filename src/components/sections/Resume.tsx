@@ -3,6 +3,7 @@ import { usePortfolio } from "@/data/content";
 import React, { memo, useLayoutEffect, useRef, useState } from "react";
 import { Download, ZoomIn, Minimize2, Scissors, ExternalLink, CheckCircle2 } from "lucide-react";
 import gsap from "gsap";
+import "./resume.css";
 
 /**
  * Paper craft geometry constants matching shashwa7-dev/portfolio:
@@ -88,7 +89,15 @@ const layers = [
   },
 ];
 
-const join = (key: keyof (typeof layers)[number]) => layers.map((l) => l[key]).join(", ");
+// Keep the scallops and perforation notches visible when the preview scales down.
+const join = (key: keyof (typeof layers)[number]) =>
+  layers
+    .map((layer) => {
+      const value = layer[key];
+      if (key !== "size" && key !== "position") return value;
+      return value.replace(/\d+px/g, (length) => `calc(${length} * var(--edge-scale, 1))`);
+    })
+    .join(", ");
 
 const sheetMask = {
   WebkitMaskImage: join("image"),
@@ -99,11 +108,11 @@ const sheetMask = {
   maskPosition: join("position"),
   WebkitMaskRepeat: join("repeat"),
   maskRepeat: join("repeat"),
-  paddingBottom: WAVE,
+  paddingBottom: "calc(10px * var(--edge-scale, 1))",
 } as const;
 
 // Paper noise SVG texture
-const GRAIN_SVG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.12'/%3E%3C/svg%3E")`;
+const GRAIN_SVG = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E")`;
 
 // Web Audio API synthesized paper tear sound generator
 const playPaperTearSound = () => {
@@ -160,17 +169,19 @@ export const Resume = memo(function Resume() {
     const viewport = frame.current!;
     const sheet = paper.current!;
     const fit = () => {
-      if (reading || !window.matchMedia("(width < 48rem)").matches) {
+      if (reading) {
         sheet.style.removeProperty("--fit");
         sheet.style.removeProperty("--stub-height");
+        sheet.style.removeProperty("--edge-scale");
         return;
       }
       // Keep the perforated strip finger-sized while fitting the body to the screen.
-      const bodyHeight = sheet.offsetHeight - (stubRef.current?.offsetHeight ?? 0);
+      const bodyHeight = stubRef.current?.offsetTop ?? sheet.offsetHeight;
       const scale = Math.min(
         viewport.clientWidth / sheet.offsetWidth,
-        Math.max(1, viewport.clientHeight - 54) / bodyHeight,
+        Math.max(1, viewport.clientHeight - 63) / bodyHeight,
       );
+      sheet.style.setProperty("--edge-scale", String(Math.min(2.7, 0.86 / scale)));
       sheet.style.setProperty("--fit", String(scale));
       sheet.style.setProperty("--stub-height", 52 / scale + "px");
     };
@@ -251,7 +262,10 @@ export const Resume = memo(function Resume() {
       tl.to(
         scissors,
         {
-          x: stub.offsetWidth - scissors.clientWidth - 22,
+          x:
+            stub.offsetWidth -
+            scissors.clientWidth -
+            2 * parseFloat(getComputedStyle(scissors).left),
           rotation: 12,
           duration: 0.75,
           ease: "power2.inOut",
@@ -312,7 +326,7 @@ export const Resume = memo(function Resume() {
           <p className="font-mono text-2xs uppercase tracking-label text-subtle">
             Curriculum Vitae
           </p>
-          <button type="button" className="cv-mode md:hidden" onClick={() => setReading(!reading)}>
+          <button type="button" className="cv-mode" onClick={() => setReading(!reading)}>
             {reading ? <Minimize2 size={16} /> : <ZoomIn size={16} />}
             {reading ? "Fit page" : "Read"}
           </button>
@@ -349,10 +363,9 @@ export const Resume = memo(function Resume() {
               {/* Paper Texture Overlay */}
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-soft-light"
+                className="cv-grain pointer-events-none absolute inset-0"
                 style={{
                   backgroundImage: GRAIN_SVG,
-                  backgroundSize: "200px 200px",
                 }}
               />
 
@@ -589,7 +602,7 @@ export const Resume = memo(function Resume() {
               <div
                 ref={tearLineRef}
                 className="cv-cut absolute left-0 h-[2px] bg-gradient-to-r from-[#11ff99] via-[#3b9eff] to-[#11ff99] shadow-[0_0_14px_#11ff99] z-30 pointer-events-none"
-                style={{ width: "0%", bottom: `calc(${FOOT} + 9px)` }}
+                style={{ width: "0%", bottom: `calc(${FOOT} + 10px * var(--edge-scale, 1) - 1px)` }}
               />
 
               {/* Interactive Paper Tear-Off Stub */}
