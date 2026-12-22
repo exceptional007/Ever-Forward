@@ -69,11 +69,7 @@
   height: 16px;
   flex: none;
 }
-.project-filters [aria-pressed="true"],
-.project-filters .selected {
-  background: var(--ink);
-  color: var(--card);
-}
+
 .work-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -433,11 +429,7 @@
     flex: auto;
     margin: 0;
   }
-  .project-filters button {
-    font-size: 0.8125rem;
-    padding: 0 clamp(8px, 3.1vw, 16px);
-    gap: 5px;
-  }
+
   .project-dialog {
     width: 100%;
     max-height: 94dvh;
@@ -464,14 +456,8 @@
   }
 }
 @media (width < 23rem) {
-  .project-filters .choice-trigger svg:first-child {
-    display: none;
-  }
   .project-actions :is(a, button) {
     padding: 0 7px;
-  }
-  .project-filters button {
-    padding: 0 9px;
   }
 }
 
@@ -509,5 +495,169 @@
   }
   .project-copy p {
     -webkit-line-clamp: unset;
+  }
+}
+
+/* Project browser */
+#projects .editorial-heading {
+  margin-bottom: 22px;
+  flex-direction: row;
+}
+.work-title,
+.work-search {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+}
+.project-layers {
+  width: 64px;
+  height: 64px;
+}
+.work-search {
+  width: min(340px, 44%);
+  height: 48px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  gap: 11px;
+  padding-left: 16px;
+  color: var(--muted);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+#projects .work-search input {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  color: var(--ink);
+  outline: none;
+  font-size: 16px;
+}
+.work-search input::placeholder {
+  color: var(--muted);
+}
+.work-search:focus-within {
+  color: var(--mint);
+  border-color: var(--mint);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 12%, transparent);
+}
+.work-search button {
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+#projects .project-filters {
+  border: 1px solid var(--edge);
+  background: var(--card);
+  padding: 7px;
+  gap: 4px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  justify-content: flex-start;
+}
+#projects .project-filters button {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  min-height: 46px;
+  gap: 8px;
+  padding: 0 14px;
+}
+#projects .project-filters button span {
+  font-size: inherit;
+}
+#projects .project-filters button[aria-pressed] span {
+  font: 550 0.78rem var(--font-mono);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  padding: 3px 6px;
+  border-radius: 7px;
+  opacity: 1;
+}
+#projects .project-filters .choice-trigger {
+  margin-left: auto;
+  border-color: var(--edge);
+  max-width: 24%;
+}
+#projects .project-filters .quick-filter {
+  min-width: 0;
+  max-width: 17%;
+  overflow-wrap: anywhere;
+}
+#projects .project-filters :is([aria-pressed="true"], .selected) {
+  background: var(--mint);
+  color: var(--card);
+}
+#projects .project-filters:has(.quick-filter[aria-pressed="true"]) .selected {
+  background: var(--chip);
+  color: var(--mint);
+}
+.work-results {
+  margin: -6px 0 18px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+@media (width < 66rem) {
+  #projects .project-filters .quick-filter {
+    display: none;
+  }
+  #projects .project-filters .choice-trigger {
+    max-width: 44%;
+  }
+  #projects .project-filters:has(.quick-filter[aria-pressed="true"]) .selected {
+    background: var(--mint);
+    color: var(--card);
+  }
+}
+@media (width < 48rem) {
+  #projects .editorial-heading {
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .project-layers {
+    width: 48px;
+    height: 48px;
+  }
+  .work-title {
+    gap: 10px;
+  }
+  .work-search {
+    width: 100%;
+  }
+  #projects .project-filters {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    padding: 4px;
+    margin-bottom: 16px;
+  }
+  #projects .project-filters button {
+    font-size: 0.84rem;
+    padding: 0 7px;
+    gap: 5px;
+  }
+  #projects .project-filters button[aria-pressed] svg {
+    display: none;
+  }
+  #projects .project-filters .choice-trigger {
+    width: 100%;
+    max-width: none;
+    grid-column-end: -1;
+  }
+  #projects .project-filters button[aria-pressed] span {
+    padding: 2px 4px;
+  }
+}
+@media (width < 25rem) {
+  #projects .project-filters .choice-trigger svg:first-child {
+    display: none;
+  }
+}
+@media (width < 22rem) {
+  #projects .project-filters button[aria-pressed] span {
+    display: none;
   }
 }
