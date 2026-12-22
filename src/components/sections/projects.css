@@ -490,3 +490,24 @@
     padding-top: 10px;
   }
 }
+
+@media screen and (min-width: 48rem) {
+  .project-kicker,
+  .project-tech li,
+  .project-filters button[aria-pressed] span {
+    font-size: 0.875rem;
+  }
+  .project-filters button,
+  .project-actions :is(button, a),
+  .project-more,
+  .private-work {
+    font-size: 1rem;
+  }
+  .project-copy p,
+  .project-story-copy {
+    font-size: 1.125rem;
+  }
+  .project-copy p {
+    -webkit-line-clamp: unset;
+  }
+}

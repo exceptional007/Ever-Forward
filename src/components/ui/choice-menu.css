@@ -114,3 +114,13 @@
     transition: none;
   }
 }
+
+@media screen and (min-width: 48rem) {
+  .choice-menu {
+    font-size: 1rem;
+  }
+  .choice-number,
+  .choice-count {
+    font-size: 0.875rem;
+  }
+}

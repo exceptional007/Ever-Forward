@@ -212,7 +212,6 @@
   .light .editorial-actions > a {
     border-radius: 12px;
     padding: 14px 20px;
-    font-size: 14px;
   }
   .light .editorial-actions .text-action {
     border: 1px solid #c4d9cf;
@@ -229,18 +228,10 @@
     padding: 10px;
   }
   .light .hero-caption {
-    font-size: 16px;
     margin-top: 20px;
   }
   .light .hero-role {
-    font-size: 15px;
     margin-bottom: 16px;
-  }
-  .light .hero-baseline {
-    font-size: 13px;
-  }
-  .light .proof-strip span {
-    font-size: 13px;
   }
   .light .proof-strip > div:not(:first-child) {
     padding-left: 12px;

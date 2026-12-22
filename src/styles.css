@@ -821,3 +821,108 @@ html.theme-revealing * {
 .light .section-skeleton [class*="bg-"] {
   background: #dae8e1;
 }
+
+/* Desktop reading sizes. Keep the phone layout and display headings independent. */
+@media screen and (min-width: 48rem) {
+  body {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .eyebrow,
+  .section-note,
+  .hero-baseline a,
+  .work-stack,
+  .education-list small,
+  .minimal-footer,
+  #cv .text-2xs,
+  header .nav-search span {
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+  }
+  .experience-date,
+  .hero-baseline,
+  .proof-strip span,
+  .stack-row .text-xs,
+  .about-note {
+    font-size: 0.9375rem;
+  }
+  .hero-role,
+  .editorial-actions a,
+  .company-line,
+  .stack-row h3,
+  .cert-line,
+  .contact-bottom,
+  .education-list p,
+  #cv :is(.text-xs, .text-sm),
+  header .nav-resume,
+  [cmdk-item],
+  [cmdk-input] {
+    font-size: 1rem;
+  }
+  .hero-caption,
+  .work-description,
+  .about-copy,
+  .award-row summary,
+  .cert-line summary,
+  #cv article h3 {
+    font-size: clamp(1.0625rem, 1.3vw, 1.125rem);
+    line-height: 1.65;
+  }
+  .about-copy {
+    max-width: 46ch;
+  }
+  .award-row {
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+  }
+  .education-list h3 {
+    font-size: 1.25rem;
+  }
+  .experience-row h3 {
+    font-size: 1.75rem;
+  }
+  #cv > .max-w-3xl {
+    max-width: 58rem;
+  }
+  #cv article {
+    overflow-wrap: anywhere;
+  }
+  #cv article h3 {
+    white-space: normal;
+  }
+  #cv .cv-project p {
+    -webkit-line-clamp: unset;
+  }
+  #cv article .text-xs {
+    line-height: 1.6;
+  }
+  .chat-window {
+    width: 23rem;
+    height: min(30rem, 85dvh);
+  }
+  .chat-window :is(.chat-prompt, p, .chat-latest, .chat-own, .chat-reply),
+  .chat-hint {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .chat-window :is(.chat-title, input) {
+    font-size: 1rem;
+  }
+  .chat-window input,
+  header .nav-resume,
+  header .nav-search {
+    min-height: 2.375rem;
+  }
+}
+@media screen and (min-width: 60rem) {
+  .portfolio-shell header .text-sm {
+    font-size: 1rem;
+  }
+}
+@media screen and (48rem <= width < 60rem) {
+  .portfolio-shell header nav {
+    gap: 0.875rem;
+  }
+  .portfolio-shell header .nav-search {
+    padding-inline: 0.5rem;
+  }
+}

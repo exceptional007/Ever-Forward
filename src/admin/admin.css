@@ -293,3 +293,18 @@
   gap: 14px;
   margin-top: 18px;
 }
+
+@media screen and (min-width: 48rem) {
+  .studio,
+  .studio button,
+  .studio input,
+  .studio textarea,
+  .studio p,
+  .close-preview {
+    font-size: 1rem;
+  }
+  .studio label,
+  .studio header span {
+    font-size: 0.9375rem;
+  }
+}
