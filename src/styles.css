@@ -1,6 +1,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -11,6 +13,10 @@
  */
 
 @theme inline {
+  --font-weight-normal: 500;
+  --font-weight-medium: 580;
+  --font-weight-semibold: 660;
+  --font-weight-bold: 740;
   --color-canvas: #000000;
   --color-surface-card: #0a0a0c;
   --color-surface-elevated: #101012;
@@ -51,9 +57,9 @@
   --color-input: var(--color-surface-card);
   --color-ring: var(--color-hairline-strong);
 
-  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Geist", "Inter", ui-sans-serif, sans-serif;
-  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Geist Variable", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Geist Variable", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "Geist Mono Variable", "JetBrains Mono", ui-monospace, monospace;
 
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -128,6 +134,7 @@
     background-color: #000000;
     color: #fcfdff;
     font-family: var(--font-sans);
+    font-weight: 500;
     font-size: 14px;
     line-height: 1.43;
     -webkit-font-smoothing: antialiased;
@@ -139,6 +146,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
+    font-weight: 650;
     color: var(--color-foreground);
     letter-spacing: -0.04em;
   }
@@ -258,7 +266,7 @@
 }
 .editorial-hero h1 {
   font-size: clamp(40px, 5.7vw, 77px);
-  font-weight: 500;
+  font-weight: 610;
   line-height: 1.06;
   letter-spacing: -0.065em;
 }
@@ -289,7 +297,7 @@
   color: #000;
   border-radius: 3px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 680;
 }
 .editorial-actions .primary-action:hover {
   background: #11ff99;
@@ -405,7 +413,7 @@
 .proof-strip strong {
   font-size: 36px;
   letter-spacing: -0.05em;
-  font-weight: 500;
+  font-weight: 610;
 }
 .proof-strip span {
   color: #a1a4a5;
@@ -427,7 +435,7 @@
   font-size: clamp(32px, 4vw, 48px);
   letter-spacing: -0.055em;
   line-height: 1.12;
-  font-weight: 500;
+  font-weight: 610;
   margin-top: 12px;
 }
 .section-note {
@@ -554,7 +562,7 @@
 }
 .award-row h3 {
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 610;
 }
 .cert-line {
   display: flex;
@@ -603,7 +611,7 @@
   font-size: 25px;
   letter-spacing: -0.03em;
   margin-top: 12px;
-  font-weight: 500;
+  font-weight: 610;
 }
 .education-list small {
   font-size: 10px;
@@ -616,7 +624,7 @@
   letter-spacing: -0.06em;
   line-height: 1.1;
   margin: 20px 0 30px;
-  font-weight: 500;
+  font-weight: 610;
 }
 .contact-editorial h2 span {
   color: #888e90;
@@ -1013,7 +1021,7 @@ html.theme-revealing * {
   background: #151515;
   border: 1px solid #ff5c2466;
   border-radius: 9px;
-  font: 500 14px/1.25 var(--font-sans);
+  font: 610 14px/1.25 var(--font-sans);
   transition: border-color 180ms, box-shadow 180ms;
 }
 @media (prefers-reduced-motion: no-preference) {

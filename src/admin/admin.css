@@ -3,16 +3,14 @@
   background: #101113;
   color: #eee;
   min-height: 100dvh;
-  font:
-    15px/1.5 system-ui,
-    sans-serif;
+  font: 510 15px/1.5 var(--font-sans);
   --edge: #313338;
   --mint: #adf5ce;
   padding-bottom: 90px;
 }
 .studio h1 {
   font-size: clamp(26px, 4vw, 38px);
-  font-weight: 600;
+  font-weight: 680;
   letter-spacing: -0.05em;
   margin-right: auto;
 }
@@ -28,7 +26,7 @@
   color: #fff;
   border: 1px solid var(--edge);
   border-radius: 10px;
-  font-weight: 500;
+  font-weight: 610;
   font-size: 14px;
 }
 .studio button:disabled {
@@ -46,7 +44,7 @@
 .close-preview {
   background: var(--mint, #adf5ce);
   color: #102319;
-  font-weight: 650;
+  font-weight: 720;
 }
 .studio a,
 .studio strong {
@@ -69,7 +67,7 @@
 }
 .studio header a {
   margin-right: auto;
-  font-weight: 600;
+  font-weight: 680;
 }
 .studio header span,
 .studio p {

@@ -1,9 +1,9 @@
 /* Light palette shared by the canvas, dialogs and phone navigation. */
 :root.light {
   color-scheme: light;
-  --paper: #fafcfb;
+  --paper: #fff;
   --forest: #10251f;
-  --slate: #50635c;
+  --slate: #40534c;
   --emerald: #007452;
   --pine: #00563e;
   --mint-wash: #e2f5ed;
@@ -20,10 +20,6 @@
 .light .portfolio-shell {
   background: var(--paper);
   color: var(--forest);
-}
-.light .portfolio-shell {
-  background: #fff radial-gradient(circle at 1px 1px, rgb(0 0 0 / 35%) 1px, transparent 0)
-    0 0 / 20px 20px;
 }
 .light ::selection {
   background: #b5ecd6;
@@ -69,7 +65,7 @@
 }
 .light .hero-role,
 .light .editorial-heading .eyebrow {
-  font-weight: 600;
+  font-weight: 680;
 }
 .light
   :is(
@@ -149,7 +145,7 @@
   background: var(--mint-wash);
   border-color: #8acbb1;
   color: var(--pine);
-  font-weight: 600;
+  font-weight: 680;
 }
 .light .project-tech li {
   color: #2f5145;
