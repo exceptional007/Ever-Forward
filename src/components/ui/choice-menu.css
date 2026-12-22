@@ -1,0 +1,116 @@
+.choice-trigger {
+  max-width: 100%;
+  min-width: 0;
+}
+.choice-trigger > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.choice-trigger svg {
+  flex: none;
+}
+.choice-arrow {
+  transition: transform 180ms ease;
+}
+.choice-trigger[data-state="open"] .choice-arrow {
+  transform: rotate(180deg);
+}
+.choice-menu {
+  --surface: #131517;
+  --line: #ffffff20;
+  --type: #f2f5f4;
+  --detail: #9faeaa;
+  --hover: #ffffff0d;
+  --chosen: #19362e;
+  --accent: #79f1c3;
+  z-index: 1100;
+  width: max(16rem, var(--radix-select-trigger-width));
+  max-width: calc(100vw - 24px);
+  max-height: min(22rem, var(--radix-select-content-available-height));
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  color: var(--type);
+  background: var(--surface);
+  box-shadow:
+    0 16px 48px #0004,
+    0 3px 10px #0001;
+  transform-origin: var(--radix-select-content-transform-origin);
+  font:
+    500 14px/1.4 system-ui,
+    sans-serif;
+}
+.light .choice-menu.category {
+  --surface: white;
+  --line: var(--rule);
+  --type: var(--forest);
+  --detail: var(--slate);
+  --hover: #f0f6f3;
+  --chosen: var(--mint-wash);
+  --accent: var(--pine);
+  box-shadow:
+    0 16px 48px #1234291c,
+    0 3px 10px #12342909;
+}
+.choice-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: 11px;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  overflow-wrap: anywhere;
+}
+.choice-item[data-highlighted] {
+  background: var(--hover);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.choice-item[data-state="checked"] {
+  color: var(--accent);
+  background: var(--chosen);
+}
+.choice-number,
+.choice-count {
+  font:
+    12px/1.4 ui-monospace,
+    monospace;
+  color: var(--detail);
+}
+.choice-count,
+.choice-mark {
+  margin-left: auto;
+}
+.choice-count + .choice-mark {
+  margin-left: 0;
+}
+.choice-mark {
+  flex: 0 0 16px;
+}
+.choice-scroll {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  justify-content: center;
+  color: var(--detail);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choice-menu[data-state="open"] {
+    animation: choice-enter 160ms ease-out;
+  }
+  @keyframes choice-enter {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice-arrow {
+    transition: none;
+  }
+}

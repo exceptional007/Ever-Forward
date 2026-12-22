@@ -1,15 +1,7 @@
+import { ChoiceMenu } from "@/components/ui/ChoiceMenu";
 import { previewImage } from "@/lib/preview-image";
 import { useState } from "react";
-import {
-  ArrowUpRight,
-  ArrowRight,
-  ChevronDown,
-  Github,
-  Play,
-  SlidersHorizontal,
-  Star,
-  CodeXml,
-} from "lucide-react";
+import { ArrowUpRight, ArrowRight, ChevronDown, Github, Play, Star, CodeXml } from "lucide-react";
 import { usePortfolio, type Content } from "@/data/content";
 import {
   Dialog,
@@ -245,28 +237,20 @@ export function Projects() {
               All <span>{projects.length}</span>
             </button>
             {tags.length > 0 && (
-              <label className={category ? "selected" : ""}>
-                <SlidersHorizontal />
-                {category || "Category"}
-                <ChevronDown />
-                <select
-                  aria-label="Project category"
-                  value={filter}
-                  onChange={(e) => setFilter(e.target.value)}
-                >
-                  {filter === "featured" && (
-                    <option value="featured" disabled hidden>
-                      Category
-                    </option>
-                  )}
-                  <option value="all">All categories</option>
-                  {tags.map((tag) => (
-                    <option key={tag} value={"tag:" + tag}>
-                      {tag}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <ChoiceMenu
+                variant="category"
+                label="Project category"
+                value={filter === "featured" ? "" : filter}
+                onChange={setFilter}
+                options={[
+                  { value: "all", label: "All categories", count: projects.length },
+                  ...tags.map((tag) => ({
+                    value: "tag:" + tag,
+                    label: tag,
+                    count: projects.filter((p) => p.tags.includes(tag)).length,
+                  })),
+                ]}
+              />
             )}
           </div>
         )}

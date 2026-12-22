@@ -1,3 +1,4 @@
+import { ChoiceMenu } from "@/components/ui/ChoiceMenu";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Trash2, Plus, Eye, LogOut, Sparkles } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -399,23 +400,23 @@ export default function Studio({
           </div>
           {section !== "profile" && rows.length > 0 && (
             <div className="strip">
-              <select
-                aria-label="Choose entry"
-                value={index}
-                onChange={(e) => {
-                  pick(Number(e.target.value));
+              <ChoiceMenu
+                variant="entry"
+                label="Choose entry"
+                disabled={busy}
+                value={String(index)}
+                onChange={(value) => {
+                  pick(Number(value));
                   report("");
                 }}
-              >
-                {rows.map((r, i) => (
-                  <option key={i} value={i}>
-                    {i + 1}.{" "}
-                    {(["title", "category", "role", "school", "label"]
+                options={rows.map((r, i) => ({
+                  value: String(i),
+                  label:
+                    (["title", "category", "role", "school", "label"]
                       .map((k) => (r as Row)[k])
-                      .find(Boolean) as string) || "Untitled"}
-                  </option>
-                ))}
-              </select>
+                      .find(Boolean) as string) || "Untitled",
+                }))}
+              />
               <button aria-label="Move up" disabled={!index} onClick={() => move(index - 1)}>
                 <ArrowUp />
               </button>

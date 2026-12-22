@@ -17,8 +17,7 @@
   margin-right: auto;
 }
 .studio button,
-.close-preview,
-.studio select {
+.close-preview {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -112,9 +111,23 @@
 .studio .strip {
   margin-bottom: 26px;
 }
-.studio select {
+.studio .entry-trigger {
+  justify-content: flex-start;
+  min-height: 46px;
+  border-radius: 13px;
+  background: #191c1e;
   flex: 1;
   min-width: 0;
+}
+.studio .entry-trigger svg {
+  color: var(--mint);
+}
+.studio .entry-trigger .choice-arrow {
+  margin-left: auto;
+}
+.studio .entry-trigger:is(:focus-visible, [data-state="open"]) {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
 }
 .studio .fields {
   display: grid;
@@ -261,7 +274,7 @@
     gap: 6px;
     flex-wrap: wrap;
   }
-  .studio .strip select {
+  .studio .strip .entry-trigger {
     width: 100%;
     flex-basis: 100%;
   }
@@ -274,10 +287,6 @@
   margin-top: 28px;
   padding: 20px 0;
   border-top: 1px solid var(--edge);
-}
-.password summary {
-  display: list-item;
-  cursor: pointer;
 }
 .password form {
   display: grid;

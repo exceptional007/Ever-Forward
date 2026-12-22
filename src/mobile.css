@@ -428,18 +428,6 @@
     min-height: 48px;
     line-height: 1.5;
   }
-  .editorial-section summary::-webkit-details-marker {
-    display: none;
-  }
-  .editorial-section summary:after {
-    content: "+";
-    font: 20px/1 var(--font-mono);
-    color: var(--phone-accent);
-    flex: none;
-  }
-  .editorial-section details[open] > summary:after {
-    content: "−";
-  }
   .work-stack {
     gap: 6px;
     margin-top: 12px;
