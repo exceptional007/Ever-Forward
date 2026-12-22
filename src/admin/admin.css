@@ -162,6 +162,19 @@
   object-fit: cover;
   border-radius: 12px;
 }
+.studio .upload.cover {
+  flex-wrap: wrap;
+}
+.studio .upload.cover img {
+  width: min(100%, 400px);
+  height: auto;
+  max-height: 260px;
+  object-fit: contain;
+  object-position: top left;
+}
+.studio section button + button {
+  margin-inline-start: 8px;
+}
 .studio input::file-selector-button {
   cursor: pointer;
   color: var(--mint);

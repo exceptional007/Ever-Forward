@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyze, extract, summarize, page } from "../netlify/functions/analyze.mjs";
+import { analyze, extract, writeDraft, coverUrl, page } from "../netlify/functions/analyze.mjs";
 
 test("only authenticated requests can start analysis", async () => {
   const req = new Request("https://example.org", { method: "POST" });
@@ -23,15 +23,52 @@ test("combine page metadata and repository facts without script text", () => {
   const site = extract(
     '<title>Transit | Home</title><meta name="description" content="Compare train routes."><script>alert("ignored")</script><h1>Route finder</h1>',
   );
-  const draft = summarize({
-    site,
-    repo: { name: "transit", description: "Compare arrival times." },
-    readme: "- Search by station\nBuilt with React",
-    languages: { TypeScript: 300 },
-  });
-  assert.equal(draft.title, "Transit");
-  assert.equal(draft.description, "Compare train routes. Compare arrival times.");
-  assert.deepEqual(draft.stack, ["TypeScript", "React"]);
-  assert.deepEqual(draft.features, ["Search by station"]);
+  assert.equal(site.title, "Transit | Home");
+  assert.equal(site.description, "Compare train routes.");
   assert.equal(site.copy, "Route finder");
+});
+test("cover uses the public landing page and strips fragments", () => {
+  assert.equal(
+    coverUrl("https://example.org/app/#intro"),
+    "https://image.thum.io/get/width/1440/crop/900/noanimate/wait/3/https://example.org/app/",
+  );
+  assert.throws(() => coverUrl("https://example.org/?secret=abc"));
+  assert.throws(() => coverUrl("http://localhost"));
+});
+test("AI copy requires all fields and cannot replace manual data", async (t) => {
+  const result = {
+    title: "Transit",
+    tagline: "Compare trains",
+    description: "Compare routes by station.",
+    challenge: "Show comparable departure times across stations.",
+    features: ["Compare\ntrains", "Check arrivals"],
+    tags: ["Transport"],
+    stack: ["React"],
+    role: "Invented",
+    period: "Invented",
+    image: "https://example.org/bogus",
+    links: {},
+  };
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({
+      choices: [{ message: { content: JSON.stringify(result) } }],
+    }),
+  );
+  const draft = await writeDraft({}, {});
+  assert.deepEqual(Object.keys(draft).sort(), [
+    "challenge",
+    "description",
+    "features",
+    "stack",
+    "tagline",
+    "tags",
+    "title",
+  ]);
+  assert.deepEqual(draft.features, ["Compare trains", "Check arrivals"]);
+  for (const key of Object.keys(draft)) {
+    const prev = result[key];
+    result[key] = Array.isArray(prev) ? [] : " ";
+    await assert.rejects(writeDraft({}, {}));
+    result[key] = prev;
+  }
 });
