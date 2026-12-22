@@ -27,6 +27,14 @@ const rotation = z.object({
   seconds: z.number().min(0.5).max(30),
 });
 
+export const waveDefaults = { speed: 1, rotation: 1, intensity: 1 };
+const waveSettings = z.object({
+  speed: z.number().min(0).max(3),
+  rotation: z.number().min(0).max(2),
+  intensity: z.number().min(0).max(2),
+});
+export type WaveSettings = z.infer<typeof waveSettings>;
+
 const text = z.string().max(10000);
 const required = text.trim().min(1);
 const url = z
@@ -43,6 +51,7 @@ export const schema = z.object({
       name: required,
       initials: required,
       avatar: image,
+      wave: waveSettings.default(waveDefaults),
       role: required,
       tagline: required,
       rotation: rotation.optional(),

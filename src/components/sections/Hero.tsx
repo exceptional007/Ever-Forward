@@ -69,7 +69,7 @@ export function Hero() {
           </div>
         </div>
         <figure className="portrait">
-          <PortraitWave />
+          <PortraitWave settings={profile.wave} />
           <img
             src={previewImage(profile.avatar)}
             alt={profile.name}

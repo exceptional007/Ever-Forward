@@ -752,20 +752,18 @@ html.lenis body {
   margin-bottom: 8px;
 }
 
-/* Keep both theme snapshots opaque while GSAP reveals the new one. */
+/* Let the browser interpolate the reveal without rebuilding SVG paths each frame. */
 html.theme-revealing::view-transition-old(root),
 html.theme-revealing::view-transition-new(root) {
-  animation: theme-hold 2s linear both;
+  animation: none;
   mix-blend-mode: normal;
 }
 html.theme-revealing::view-transition-new(root) {
-  clip-path: var(--theme-clip, inset(100%));
+  animation: theme-reveal 1.4s cubic-bezier(0.42, 0, 0.25, 1) both;
 }
-@keyframes theme-hold {
-  from,
-  to {
-    opacity: 1;
-  }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--theme-origin)); }
+  to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
 }
 html.theme-revealing * {
   transition-duration: 0s !important;

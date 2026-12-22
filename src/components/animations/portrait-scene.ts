@@ -1,3 +1,4 @@
+import type { WaveSettings } from "@/data/content";
 import {
   PerspectiveCamera,
   PlaneGeometry,
@@ -7,7 +8,7 @@ import {
   WebGLRenderer,
 } from "three";
 
-export function createWave(canvas: HTMLCanvasElement) {
+export function createWave(canvas: HTMLCanvasElement, settings: () => WaveSettings) {
   const context = canvas.getContext("webgl2", { alpha: true, powerPreference: "low-power" });
   if (!context) return;
 
@@ -19,7 +20,10 @@ export function createWave(canvas: HTMLCanvasElement) {
   grid.setIndex(null);
   const uniforms = {
     time: { value: 0 },
+    twistPhase: { value: 0 },
     size: { value: 2 },
+    rotation: { value: 1 },
+    intensity: { value: 1 },
     light: { value: false },
   };
   const material = new ShaderMaterial({
@@ -27,16 +31,16 @@ export function createWave(canvas: HTMLCanvasElement) {
     depthWrite: false,
     uniforms,
     vertexShader: `
-      uniform float time, size;
+      uniform float time, twistPhase, size, rotation, intensity;
       varying float brightness;
       void main() {
         float x = position.x * 4.5;
         float v = position.y;
         float phase = x * 1.55 - time * 0.95;
-        float twist = x * 0.86 - time * 0.48;
+        float twist = x * 0.86 * rotation - twistPhase;
         float radius = v * (0.68 + 0.12 * cos(phase));
-        vec3 p = vec3(x, 0.46 * sin(phase) + radius * cos(twist),
-                        0.38 * cos(phase) + radius * sin(twist));
+        vec3 p = vec3(x, 0.46 * intensity * sin(phase) + radius * cos(twist),
+                        0.38 * intensity * cos(phase) + radius * sin(twist));
         vec4 eye = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * eye;
         float depth = clamp(6.0 / -eye.z, 0.66, 1.5);
@@ -74,14 +78,19 @@ export function createWave(canvas: HTMLCanvasElement) {
   let frame = 0;
   let visible = false;
   function draw(now: number) {
-    uniforms.time.value += Math.min((now - previous) / 1000, 0.05);
+    const { speed, rotation, intensity } = settings();
+    const delta = Math.min((now - previous) / 1000, 0.05) * speed;
+    uniforms.time.value += delta;
+    uniforms.twistPhase.value += delta * 0.48 * rotation;
+    uniforms.rotation.value = rotation;
+    uniforms.intensity.value = intensity;
     previous = now;
     const t = uniforms.time.value;
     uniforms.light.value = canvas.dataset["theme"] === "light";
     ribbon.rotation.set(
-      0.42 * Math.sin(t * 0.36),
-      0.24 * Math.sin(t * 0.28),
-      0.095 * Math.cos(t * 0.4),
+      0.42 * rotation * Math.sin(t * 0.36),
+      0.24 * rotation * Math.sin(t * 0.28),
+      0.095 * rotation * Math.cos(t * 0.4),
     );
     renderer.render(scene, camera);
     if (!canvas.hasAttribute("data-ready")) canvas.setAttribute("data-ready", "");

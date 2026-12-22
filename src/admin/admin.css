@@ -308,3 +308,27 @@
     font-size: 0.9375rem;
   }
 }
+
+.wave-preview {
+  position: relative;
+  min-height: 140px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: black;
+}
+.wave-preview .portrait-wave {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wave-settings output {
+  float: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--mint);
+}
+.studio .wave-settings input[type="range"] {
+  padding: 0;
+  accent-color: var(--mint);
+  height: 25px;
+  cursor: pointer;
+}

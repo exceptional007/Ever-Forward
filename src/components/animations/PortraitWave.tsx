@@ -1,7 +1,12 @@
-import { useEffect, useRef } from "react";
+import type { WaveSettings } from "@/data/content";
+import { useEffect, useRef, useLayoutEffect } from "react";
 import { useTheme } from "@/context/theme-context";
 
-export function PortraitWave() {
+export function PortraitWave({ settings }: { settings: WaveSettings }) {
+  const current = useRef(settings);
+  useLayoutEffect(() => {
+    current.current = settings;
+  }, [settings]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
 
@@ -14,7 +19,7 @@ export function PortraitWave() {
       if (!motion.matches) return;
       const { createWave } = await import("./portrait-scene");
       if (cancelled || !motion.matches || dispose) return;
-      dispose = createWave(surface);
+      dispose = createWave(surface, () => current.current);
     };
     const sync = () => {
       dispose?.();
@@ -31,11 +36,15 @@ export function PortraitWave() {
   }, []);
 
   return (
-    <div className="portrait-wave" aria-hidden>
+    <div
+      className="portrait-wave"
+      aria-hidden
+      style={{ opacity: Math.min(1, settings.intensity * 0.55) }}
+    >
       <canvas ref={canvas} data-theme={theme} />
       <svg viewBox="0 0 420 180" preserveAspectRatio="none" fill="none">
         {Array.from({ length: 24 }, (_, i) => {
-          const amplitude = 60 - i * 5.2;
+          const amplitude = (60 - i * 5.2) * Math.min(1.2, settings.intensity);
           return (
             <path
               key={i}

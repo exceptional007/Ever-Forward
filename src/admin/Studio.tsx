@@ -1,3 +1,4 @@
+import { PortraitWave } from "@/components/animations/PortraitWave";
 import { ChoiceMenu } from "@/components/ui/ChoiceMenu";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Trash2, Plus, Eye, LogOut, Sparkles } from "lucide-react";
@@ -6,6 +7,7 @@ import {
   PortfolioContext,
   resumeUrl,
   rotationDefaults,
+  waveDefaults,
   schema,
   type Content,
 } from "@/data/content";
@@ -88,6 +90,46 @@ function Fields({
         if (value === undefined || key === "slug" || key === "icon" || key === "resume")
           return null;
         const update = (v: unknown) => change({ ...row, [key]: v });
+        if (key === "wave") {
+          const wave = value as Content["profile"]["wave"];
+          return (
+            <section key={key} className="wide wave-settings">
+              <strong>3D portrait waves</strong>
+              <p>
+                Adjust the wave behind your photo. Set speed to zero to freeze it or intensity to
+                zero to hide it.
+              </p>
+              <div className="fields">
+                <div className="wave-preview">
+                  <PortraitWave settings={wave} />
+                </div>
+                <div>
+                  {(["speed", "rotation", "intensity"] as const).map((field) => (
+                    <label key={field}>
+                      <span>
+                        {field[0]!.toUpperCase() + field.slice(1)}{" "}
+                        <output>{Math.round(wave[field] * 100)}%</output>
+                      </span>
+                      <input
+                        type="range"
+                        aria-label={field}
+                        min={0}
+                        max={field === "speed" ? 3 : 2}
+                        step={0.05}
+                        value={wave[field]}
+                        aria-valuetext={Math.round(wave[field] * 100) + "%"}
+                        onChange={(e) => update({ ...wave, [field]: e.target.valueAsNumber })}
+                      />
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <button type="button" onClick={() => update(waveDefaults)}>
+                Reset waves
+              </button>
+            </section>
+          );
+        }
         if (key === "rotation") {
           const settings = value as Content["profile"]["rotation"];
           return (
