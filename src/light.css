@@ -56,7 +56,6 @@
 .light .contact-editorial h2 span,
 .light .editorial-heading .eyebrow,
 .light .about-layout > div > .eyebrow,
-.light .contact-editorial > .eyebrow,
 .light .hero-role,
 .light .proof-strip strong {
   color: var(--emerald);
@@ -77,8 +76,6 @@
     .hero-caption,
     .hero-baseline,
     .proof-strip span,
-    .contact-bottom,
-    .minimal-footer,
     .hero-social
   ) {
   color: var(--slate);
@@ -113,10 +110,6 @@
   opacity: 0.58;
 }
 
-.light .minimal-footer,
-.light .contact-email {
-  border-color: var(--rule);
-}
 .light .work-item {
   box-shadow:
     0 6px 24px #153f3009,

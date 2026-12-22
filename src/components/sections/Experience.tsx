@@ -176,7 +176,7 @@ export function Experience() {
             <h2 id="experience-heading">Experience</h2>
           </div>
         </div>
-        <canvas className="career-orbit" width="580" height="520" aria-hidden="true" />
+        <canvas className="career-case" width="512" height="512" aria-hidden="true" />
       </div>
       <div className="experience-list">
         <div className="career-rail" aria-hidden>

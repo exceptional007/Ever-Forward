@@ -24,13 +24,13 @@
 .career-intro .editorial-heading {
   margin: 0;
 }
-.career-orbit {
+.career-case {
   width: 100%;
   max-width: 300px;
   margin: 18px auto 0;
 }
-.light .career-orbit {
-  filter: brightness(0.72);
+.career-case {
+  filter: drop-shadow(0 12px 14px #003c2e33);
 }
 .experience-list {
   position: relative;
@@ -221,7 +221,7 @@
   .career-intro .editorial-heading {
     text-align: left;
   }
-  .career-orbit {
+  .career-case {
     width: clamp(82px, 24vw, 142px);
     margin: 0;
   }

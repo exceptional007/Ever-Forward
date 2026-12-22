@@ -79,7 +79,7 @@ function App({ fallback = false }: { fallback?: boolean }) {
 
               {/* Editorial Canvas Container */}
               <div className="portfolio-page mx-auto w-full max-w-6xl px-5 sm:px-8">
-                <main ref={main} id="main" className="relative z-10 w-full flex flex-col">
+                <main ref={main} id="main" tabIndex={-1} className="relative z-10 w-full flex flex-col">
                   {fallback && (
                     <div role="status" className="portfolio-notice">
                       Live updates unavailable. Showing the built-in portfolio.{" "}

@@ -9,14 +9,26 @@ import {
 import { gsap } from "@/lib/gsap-motion";
 export function mountEmblem(
   root: HTMLElement,
-  build: () => { group: Group; dispose: () => void },
+  build: () => {
+    group: Group;
+    update?: (turn: number, accent: number) => void;
+    dispose: () => void;
+  },
   {
     pitch,
     roll,
     direction = 1,
     yaw = 0,
     range = 0.59,
-  }: { pitch: number; roll: number; direction?: number; yaw?: number; range?: number },
+    onReady,
+  }: {
+    pitch: number;
+    roll: number;
+    direction?: number;
+    yaw?: number;
+    onReady?: (render: () => void) => void;
+    range?: number;
+  },
 ) {
   const canvas = root.querySelector("canvas")!;
   const context = canvas.getContext("webgl2", {
@@ -29,7 +41,7 @@ export function mountEmblem(
   const scene = new Scene();
   const camera = new OrthographicCamera(-1.85, 1.85, 1.85, -1.85, 0.1, 15);
   camera.position.z = 6;
-  const { group, dispose } = build();
+  const { group, update, dispose } = build();
   const key = new DirectionalLight(0xffffff, 3.1);
   key.position.set(-3, 5, 4);
   const rim = new DirectionalLight(0x9effda, 3.2);
@@ -43,6 +55,7 @@ export function mountEmblem(
       roll + pose.accent * 0.09,
     );
     group.position.y = pose.accent * 0.1;
+    update?.(pose.turn, pose.accent);
     renderer.render(scene, camera);
   };
   const ready = () => {
@@ -53,6 +66,7 @@ export function mountEmblem(
   canvas.addEventListener("webglcontextlost", lost);
   canvas.addEventListener("webglcontextrestored", ready);
   ready();
+  onReady?.(draw);
   const media = gsap.matchMedia();
   media.add("(prefers-reduced-motion: no-preference)", () => {
     gsap.fromTo(

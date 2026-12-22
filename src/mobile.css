@@ -134,8 +134,7 @@
   }
   .mobile-controls button,
   .mobile-menu > button:first-child,
-  .hero-social a,
-  .minimal-footer button {
+  .hero-social a {
     width: 48px;
     height: 48px;
     display: grid;
@@ -274,8 +273,7 @@
   }
   .editorial-hero h1 .hero-line .hero-period,
   .editorial-heading .eyebrow,
-  .about-layout > div > .eyebrow,
-  .contact-editorial > .eyebrow {
+  .about-layout > div > .eyebrow {
     color: var(--phone-accent);
   }
   .hero-caption {
@@ -369,15 +367,6 @@
     font-weight: 680;
     margin-top: 6px;
   }
-  .contact-editorial,
-  .minimal-footer {
-    text-align: center;
-    text-wrap: balance;
-  }
-  .contact-bottom > div,
-  .minimal-footer {
-    justify-content: center;
-  }
   .editorial-section summary {
     display: flex;
     align-items: center;
@@ -385,42 +374,6 @@
     gap: 12px;
     min-height: 48px;
     line-height: 1.5;
-  }
-  .contact-editorial h2 {
-    font-size: clamp(1.75rem, 7.5vw, 2.125rem);
-    margin: 10px 0 16px;
-  }
-  .contact-email {
-    font-size: clamp(0.875rem, 4vw, 1.0625rem);
-    gap: 10px;
-    min-height: 48px;
-  }
-  .contact-bottom {
-    flex-direction: column;
-    align-items: center;
-    margin-top: 14px;
-    gap: 8px;
-    font-size: 0.875rem;
-  }
-  .contact-bottom a,
-  .minimal-footer a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-  }
-  .minimal-footer {
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    padding: 18px 0 calc(18px + env(safe-area-inset-bottom));
-    border-color: var(--phone-line);
-    font-size: 0.75rem;
-  }
-  .minimal-footer > span {
-    width: 100%;
-  }
-  .minimal-footer button {
-    margin-left: 0;
-    background: var(--phone-fill);
   }
   #cv {
     padding-top: 0;
@@ -479,11 +432,6 @@
   .chat-window button[aria-label],
   .chat-window button[type="submit"] {
     min-width: 48px;
-  }
-  .contact-bottom a,
-  .minimal-footer a {
-    min-width: 48px;
-    justify-content: center;
   }
   #cv .cv-contact {
     display: flex;
