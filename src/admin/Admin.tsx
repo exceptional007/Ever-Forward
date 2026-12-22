@@ -1,3 +1,5 @@
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Mail, KeyRound, ShieldCheck } from "lucide-react";
+import { StudioArt } from "./StudioArt";
 import { createClient, type Session } from "@supabase/supabase-js";
 import { useEffect, useState, type FormEvent } from "react";
 import { projectUrl, publicKey, readContent, defaults } from "@/data/content";
@@ -13,6 +15,7 @@ export default function Admin() {
   const [busy, setBusy] = useState(Boolean(db));
   const [error, setError] = useState("");
   const [row, setRow] = useState<Awaited<ReturnType<typeof readContent>>>();
+  const [visible, setVisible] = useState(false);
   const [google, setGoogle] = useState(false);
   const [preview, setPreview] = useState(false);
   useEffect(() => {
@@ -82,46 +85,80 @@ export default function Admin() {
   if (row && session) return <Studio key={id} initial={row} client={db} />;
   return (
     <main className="studio gate">
-      <div className="gate-card">
-        <a href="/">← Portfolio</a>
-        <h1>Portfolio studio</h1>
-        {!db ? (
-          <>
-            <p>Connect Supabase to sign in and publish.</p>
-            {import.meta.env.DEV && (
-              <button onClick={() => setPreview(true)}>Try editor locally</button>
-            )}
-          </>
-        ) : session ? (
-          <>
-            <p>{session.user.email}</p>
-            <button onClick={() => db.auth.signOut()}>Sign out</button>
-          </>
-        ) : (
-          <form onSubmit={login}>
-            {google && (
-              <>
-                <button type="button" className="primary" disabled={busy} onClick={() => login()}>
-                  Sign in with Google
-                </button>
-                <p>or use your email</p>
-              </>
-            )}
-            <label>
-              Email
-              <input type="email" name="email" autoComplete="username" required />
-            </label>
-            <label>
-              Password
-              <input type="password" name="password" autoComplete="current-password" required />
-            </label>
-            <button className="primary" disabled={busy}>
-              Sign in
-            </button>
-          </form>
-        )}
-        <p role="status">{busy ? "Checking access…" : error}</p>
-        <a href="/privacy/">Privacy policy</a>
+      <div className="gate-frame">
+        <div className="vault">
+          <a href="/">
+            <ArrowLeft /> Portfolio
+          </a>
+          <StudioArt kind="login" />
+          <div className="vault-caption">
+            <span>Akshhat Srivastava</span>
+            <b>Portfolio Studio</b>
+          </div>
+        </div>
+        <div className="gate-card">
+          <div className="studio-kicker">
+            <ShieldCheck /> Owner access
+          </div>
+          <h1>{session ? "Studio access" : "Welcome back"}</h1>
+          {!session && db && <p>Sign in to edit and publish your portfolio.</p>}
+          {!db ? (
+            <>
+              <p>Connect Supabase to sign in and publish.</p>
+              {import.meta.env.DEV && (
+                <button onClick={() => setPreview(true)}>Try editor locally</button>
+              )}
+            </>
+          ) : session ? (
+            <>
+              <p>{session.user.email}</p>
+              <button onClick={() => db.auth.signOut()}>Sign out</button>
+            </>
+          ) : (
+            <form onSubmit={login}>
+              {google && (
+                <>
+                  <button type="button" disabled={busy} onClick={() => login()}>
+                    Sign in with Google
+                  </button>
+                  <div className="gate-divider">or use your email</div>
+                </>
+              )}
+              <label>
+                Email
+                <span className="credential">
+                  <Mail />
+                  <input type="email" name="email" autoComplete="username" required />
+                </span>
+              </label>
+              <div className="password-field">
+                <label htmlFor="access-password">Password</label>
+                <span className="credential">
+                  <KeyRound />
+                  <input
+                    id="access-password"
+                    type={visible ? "text" : "password"}
+                    name="password"
+                    autoComplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    aria-label={visible ? "Hide password" : "Show password"}
+                    onClick={() => setVisible((v) => !v)}
+                  >
+                    {visible ? <EyeOff /> : <Eye />}
+                  </button>
+                </span>
+              </div>
+              <button type="submit" className="primary" disabled={busy}>
+                Sign in <ArrowRight />
+              </button>
+            </form>
+          )}
+          <p role="status">{busy ? "Checking access…" : error}</p>
+          <a href="/privacy/">Privacy policy</a>
+        </div>
       </div>
     </main>
   );

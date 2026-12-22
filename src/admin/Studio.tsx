@@ -1,3 +1,6 @@
+import { StudioArt } from "./StudioArt";
+import { icons } from "./studio-icons";
+import { PanelsTopLeft, ArrowUpRight, CloudUpload } from "lucide-react";
 import { SymbolEditor } from "./SymbolEditor";
 import { artwork } from "@/data/project-visual";
 import { PortraitWave } from "@/components/animations/PortraitWave";
@@ -554,6 +557,13 @@ export default function Studio({
       }
     });
   }
+  const keys = Object.keys(sections) as Section[];
+  function changeSection(key: Section) {
+    select(key);
+    pick(0);
+    report("");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
   if (preview)
     return (
       <>
@@ -569,9 +579,9 @@ export default function Studio({
     <div className="studio">
       <header>
         <a href="/" target="_blank" rel="noreferrer">
-          Portfolio ↗
+          <PanelsTopLeft /> Studio <ArrowUpRight />
         </a>
-        <span>
+        <span className={dirty ? "status pending" : "status"}>
           {client
             ? dirty
               ? "Unpublished changes"
@@ -583,7 +593,7 @@ export default function Studio({
           Preview
         </button>
         <button className="primary" disabled={!dirty || busy || !client} onClick={publish}>
-          Publish
+          <CloudUpload /> Publish
         </button>
         <button
           aria-label="Sign out"
@@ -600,44 +610,59 @@ export default function Studio({
       </header>
       <fieldset disabled={busy} className="workspace">
         <aside>
-          <strong>Studio</strong>
-          {(Object.keys(sections) as Section[]).map((k) => (
-            <button
-              key={k}
-              aria-current={k === section}
-              onClick={() => {
-                select(k);
-                pick(0);
-                report("");
-              }}
-            >
-              {sections[k]}
-              <span>{k !== "profile" && draft[k].length}</span>
-            </button>
-          ))}
+          <div className="studio-kicker">Workspace</div>
+          {keys.map((k) => {
+            const Icon = icons[k];
+            return (
+              <button key={k} aria-current={section === k} onClick={() => changeSection(k)}>
+                <Icon />
+                {sections[k]}
+                {k !== "profile" && <span>{draft[k].length}</span>}
+              </button>
+            );
+          })}
+          <a href="/" target="_blank" rel="noreferrer">
+            View portfolio <ArrowUpRight />
+          </a>
         </aside>
+        <div className="section-picker">
+          <ChoiceMenu
+            disabled={busy}
+            variant="entry"
+            label="Switch section"
+            value={section}
+            onChange={(k) => changeSection(k as Section)}
+            options={keys.map((k) => ({ value: k, label: sections[k] }))}
+          />
+        </div>
         <main>
-          <div className="strip">
+          <div className="masthead">
+            <StudioArt kind={section} />
+            <div className="studio-kicker">
+              Content editor &nbsp; / &nbsp; 0{keys.indexOf(section) + 1}
+            </div>
             <h1>{sections[section]}</h1>
-            {dirty && (
-              <button
-                onClick={() => {
-                  if (confirm("Discard all unpublished changes?")) {
-                    setDraft(saved.content);
-                    pick(0);
-                    report("");
-                  }
-                }}
-              >
-                Discard all
-              </button>
-            )}
-            {section !== "profile" && (
-              <button onClick={add}>
-                <Plus />
-                Add
-              </button>
-            )}
+            <div className="mast-actions">
+              {dirty && (
+                <button
+                  onClick={() => {
+                    if (confirm("Discard all unpublished changes?")) {
+                      setDraft(saved.content);
+                      pick(0);
+                      report("");
+                    }
+                  }}
+                >
+                  Discard all
+                </button>
+              )}
+              {section !== "profile" && (
+                <button onClick={add}>
+                  <Plus />
+                  Add
+                </button>
+              )}
+            </div>
           </div>
           {section === "profile" && (
             <section aria-label="CV document">
