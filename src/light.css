@@ -307,3 +307,10 @@
 .light #cv article button svg {
   color: var(--emerald);
 }
+
+.light #cv .cv-stub {
+  --perforation: #145e4a80;
+}
+.light #cv .cv-stub svg {
+  color: var(--emerald);
+}

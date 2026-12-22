@@ -14,11 +14,11 @@ import gsap from "gsap";
 const WAVE = 10;
 const NOTCH = 22;
 const R = NOTCH / 2;
-const FOOT = "4rem";
+const FOOT = "var(--stub-height, 4rem)";
 
 const DASH = 8;
 const GAP = 8;
-const PERFORATION = `repeating-linear-gradient(to right, rgba(255,255,255,0.2) 0 ${DASH}px, transparent ${DASH}px ${DASH + GAP}px)`;
+const PERFORATION = `repeating-linear-gradient(to right, var(--perforation, rgba(255,255,255,0.36)) 0 ${DASH}px, transparent ${DASH}px ${DASH + GAP}px)`;
 
 const LAP = 2;
 const NOTCH_H = NOTCH + LAP * 2;
@@ -142,6 +142,7 @@ const playPaperTearSound = () => {
     filter.connect(gain);
     gain.connect(ctx.destination);
 
+    noise.onended = () => void ctx.close();
     noise.start();
   } catch (e) {
     // Audio autoplay fail-safe
@@ -151,6 +152,7 @@ const playPaperTearSound = () => {
 export const Resume = memo(function Resume() {
   const { profile, education, projects, achievements, experiences, skillGroups, certifications } =
     usePortfolio();
+  const stubRef = useRef<HTMLAnchorElement>(null);
   const [reading, setReading] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
   const paper = useRef<HTMLDivElement>(null);
@@ -160,13 +162,17 @@ export const Resume = memo(function Resume() {
     const fit = () => {
       if (reading || !window.matchMedia("(width < 48rem)").matches) {
         sheet.style.removeProperty("--fit");
+        sheet.style.removeProperty("--stub-height");
         return;
       }
+      // Keep the perforated strip finger-sized while fitting the body to the screen.
+      const bodyHeight = sheet.offsetHeight - (stubRef.current?.offsetHeight ?? 0);
       const scale = Math.min(
         viewport.clientWidth / sheet.offsetWidth,
-        viewport.clientHeight / sheet.offsetHeight,
+        Math.max(1, viewport.clientHeight - 54) / bodyHeight,
       );
       sheet.style.setProperty("--fit", String(scale));
+      sheet.style.setProperty("--stub-height", 52 / scale + "px");
     };
     const observer = new ResizeObserver(fit);
     observer.observe(viewport);
@@ -175,7 +181,6 @@ export const Resume = memo(function Resume() {
     return () => observer.disconnect();
   }, [reading]);
 
-  const stubRef = useRef<HTMLAnchorElement>(null);
   const tearLineRef = useRef<HTMLDivElement>(null);
   const scissorsIconRef = useRef<SVGSVGElement>(null);
 
@@ -183,6 +188,7 @@ export const Resume = memo(function Resume() {
   const [downloadSuccess, setDownloadSuccess] = useState(false);
 
   const handlePaperTear = (e: React.MouseEvent) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     e.preventDefault();
     if (isAnimating) return;
     setIsAnimating(true);
@@ -199,11 +205,11 @@ export const Resume = memo(function Resume() {
 
     const tl = gsap.timeline({
       onComplete: () => {
-        // Trigger actual file download
+        // Use the same published URL as the direct PDF control.
         const link = document.createElement("a");
         link.href = profile.resume;
         link.target = "_blank";
-        link.download = "Resume.pdf";
+        link.rel = "noopener noreferrer";
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -224,6 +230,8 @@ export const Resume = memo(function Resume() {
             duration: 0.9,
             ease: "power2.out",
             onComplete: () => {
+              gsap.set(stub, { clearProps: "transform,transformOrigin,opacity,boxShadow" });
+              if (scissors) gsap.set(scissors, { clearProps: "transform" });
               setIsAnimating(false);
               gsap.set(tearLine, { width: "0%" });
             },
@@ -243,8 +251,8 @@ export const Resume = memo(function Resume() {
       tl.to(
         scissors,
         {
-          x: 240,
-          rotation: 35,
+          x: stub.offsetWidth - scissors.clientWidth - 22,
+          rotation: 12,
           duration: 0.75,
           ease: "power2.inOut",
         },
@@ -580,16 +588,18 @@ export const Resume = memo(function Resume() {
               {/* Perforation Rip Progress Indicator */}
               <div
                 ref={tearLineRef}
-                className="absolute left-0 bottom-[calc(4rem-11px)] h-[2px] bg-gradient-to-r from-[#11ff99] via-[#3b9eff] to-[#11ff99] shadow-[0_0_14px_#11ff99] z-30 pointer-events-none"
-                style={{ width: "0%" }}
+                className="cv-cut absolute left-0 h-[2px] bg-gradient-to-r from-[#11ff99] via-[#3b9eff] to-[#11ff99] shadow-[0_0_14px_#11ff99] z-30 pointer-events-none"
+                style={{ width: "0%", bottom: `calc(${FOOT} + 9px)` }}
               />
 
               {/* Interactive Paper Tear-Off Stub */}
               <a
                 ref={stubRef}
+                target="_blank"
+                rel="noopener noreferrer"
                 href={profile.resume}
                 onClick={handlePaperTear}
-                className="group relative -mx-4 mt-8 flex items-center justify-center gap-2 font-mono text-2xs uppercase tracking-label text-subtle transition-colors duration-200 ease-out hover:text-[#fcfdff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/40 sm:-mx-9 md:-mx-12 cursor-pointer z-20"
+                className="cv-stub group relative -mx-4 mt-8 flex items-center justify-center gap-2 font-mono text-2xs uppercase tracking-label text-subtle transition-colors duration-200 ease-out hover:text-[#fcfdff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/40 sm:-mx-9 md:-mx-12 cursor-pointer z-20"
                 style={{
                   height: FOOT,
                   backgroundImage: PERFORATION,
@@ -601,7 +611,7 @@ export const Resume = memo(function Resume() {
                 <Scissors
                   ref={scissorsIconRef}
                   aria-hidden
-                  className="h-3.5 w-3.5 group-hover:animate-snip text-[#11ff99] transition-transform"
+                  className="absolute left-3 top-0 -translate-y-1/2 h-5 w-5 text-[#11ff99]"
                 />
                 <span className="select-none font-bold">Tear off a copy (PDF)</span>
               </a>

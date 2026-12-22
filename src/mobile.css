@@ -752,18 +752,28 @@
       width: 980px;
       transform-origin: top center;
       transform: translateX(-50%) scale(var(--fit, 0.3));
-      filter: none;
+      filter: drop-shadow(0 6px 14px #0003);
     }
     article {
       padding: 28px;
-      border-radius: 16px;
-      mask: none !important;
       line-height: 1.35;
     }
-    article > span,
-    article > a,
-    article > [aria-hidden] {
-      display: none;
+    article .cv-stub {
+      display: flex;
+      margin: 22px -28px 0;
+      font-size: clamp(28px, calc(12px / var(--fit, 0.3)), 60px);
+      background-size: 100% 3px !important;
+      background-color: var(--phone-fill);
+    }
+    article .cv-stub svg {
+      display: block;
+      left: 10px;
+      width: 1.5em;
+      height: 1.5em;
+      color: var(--phone-accent);
+    }
+    .cv-cut {
+      height: 5px;
     }
     article .cv-body a,
     article .cv-heading a {

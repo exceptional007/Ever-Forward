@@ -2,7 +2,13 @@ import { ChoiceMenu } from "@/components/ui/ChoiceMenu";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Trash2, Plus, Eye, LogOut, Sparkles } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { PortfolioContext, rotationDefaults, schema, type Content } from "@/data/content";
+import {
+  PortfolioContext,
+  resumeUrl,
+  rotationDefaults,
+  schema,
+  type Content,
+} from "@/data/content";
 import { captureCover, generatedProject } from "./project-generator";
 import App from "@/App";
 
@@ -56,7 +62,6 @@ const labels: Record<string, string> = {
   longSummary: "Bio",
   summary: "Short introduction",
   tagline: "Headline",
-  resume: "Résumé URL",
   live: "Live URL",
   github: "GitHub URL",
   items: "Technologies",
@@ -80,7 +85,8 @@ function Fields({
   return (
     <div className="fields">
       {Object.entries(row).map(([key, value]) => {
-        if (value === undefined || key === "slug" || key === "icon") return null;
+        if (value === undefined || key === "slug" || key === "icon" || key === "resume")
+          return null;
         const update = (v: unknown) => change({ ...row, [key]: v });
         if (key === "rotation") {
           const settings = value as Content["profile"]["rotation"];
@@ -219,6 +225,7 @@ export default function Studio({
   const [busy, setBusy] = useState(false);
   const [message, report] = useState("");
   const [preview, show] = useState<Content>();
+  const cv = resumeUrl.safeParse(draft.profile.resume);
   const dirty = draft !== saved.content;
   useEffect(() => {
     if (!dirty) return;
@@ -448,6 +455,32 @@ export default function Studio({
               </button>
             )}
           </div>
+          {section === "profile" && (
+            <section aria-label="CV document">
+              <label>
+                <strong>CV · Google Drive link</strong>
+                <input
+                  type="url"
+                  value={draft.profile.resume}
+                  placeholder="https://drive.google.com/file/d/…/view"
+                  spellCheck={false}
+                  aria-invalid={!cv.success}
+                  aria-describedby="cv-hint"
+                  onChange={(e) => update({ ...draft.profile, resume: e.target.value.trim() })}
+                />
+              </label>
+              <p id="cv-hint">
+                {cv.success
+                  ? "Use a PDF shared with “Anyone with the link” as Viewer. Publish updates all CV links. The on-page résumé uses your Studio entries."
+                  : "Enter a complete HTTPS link to your CV."}
+              </p>
+              {cv.success && (
+                <a href={cv.data} target="_blank" rel="noopener noreferrer">
+                  Open CV in a new tab ↗
+                </a>
+              )}
+            </section>
+          )}
           {section !== "profile" && rows.length > 0 && (
             <div className="strip">
               <ChoiceMenu
