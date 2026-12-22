@@ -909,3 +909,13 @@ html.theme-revealing * {
     min-height: 2.375rem;
   }
 }
+
+.editorial-hero h1 .hero-word {
+  display: block;
+  color: #11ff99;
+  white-space: nowrap;
+  line-height: 1.12;
+}
+.light .editorial-hero h1 .hero-word {
+  color: var(--emerald);
+}

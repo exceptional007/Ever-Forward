@@ -1,3 +1,4 @@
+import { RotatingTagline } from "./RotatingTagline";
 import { previewImage } from "@/lib/preview-image";
 import { usePortfolio } from "@/data/content";
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
@@ -15,7 +16,9 @@ export function Hero() {
           <p className="hero-role">{profile.role}</p>
           <h1 id="hero-heading">
             <span className="hero-line hero-line-primary">
-              {profile.tagline.endsWith(".") ? (
+              {/^building intelligent systems\.?$/i.test(profile.tagline.trim()) ? (
+                <RotatingTagline />
+              ) : profile.tagline.endsWith(".") ? (
                 <>
                   {profile.tagline.slice(0, -1)}
                   <span className="hero-period">.</span>
