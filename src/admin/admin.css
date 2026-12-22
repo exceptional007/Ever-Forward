@@ -817,3 +817,124 @@
     white-space: nowrap;
   }
 }
+
+.studio .nav-demo {
+  container-type: inline-size;
+  margin: 18px 0;
+  padding: 12px;
+  background: #080e0d;
+  border-radius: 16px;
+  border: 1px solid var(--edge);
+}
+.demo-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13px;
+  color: #c8dcd5;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.demo-window {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #050908;
+}
+.demo-page > div {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  height: clamp(108px, 26cqw, 160px);
+  padding-left: 6%;
+  background: radial-gradient(circle at 82% 60%, #25785a, transparent 48%), #102a21;
+}
+.demo-page > div + div {
+  background: radial-gradient(circle at 22% 30%, #284a51, transparent 65%), #101a20;
+}
+.demo-page:not([data-experience]) > div + div,
+.demo-page[data-experience] > div:first-child {
+  display: none;
+}
+.demo-page span {
+  font: 11px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #99ebce;
+}
+.demo-page b {
+  font: 700 clamp(21px, 7cqw, 44px) var(--font-display);
+  letter-spacing: -0.05em;
+  color: white;
+}
+.studio .demo-page svg {
+  position: absolute;
+  right: 8%;
+  top: 16%;
+  height: 68%;
+  width: 21%;
+  color: var(--mint);
+  transform: rotate(-10deg);
+  stroke-width: 1.25;
+}
+.studio .demo-page div + div svg {
+  transform: rotate(10deg);
+  color: #bbdddc;
+}
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.studio .nav-demo .demo-actions button {
+  width: auto;
+  margin: 0;
+  flex: 1 0 auto;
+  padding: 7px 9px;
+  gap: 5px;
+  color: #c8dcd5;
+  font-size: 13px;
+}
+.studio .nav-demo .demo-actions button[data-active="true"] {
+  background: #112e23;
+  border-color: #70f6bd80;
+  color: var(--mint);
+}
+.studio .demo-actions svg {
+  width: 14px;
+  height: 14px;
+}
+@container (width < 300px) {
+  .studio .nav-demo .demo-actions button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .demo-title .studio-kicker {
+    letter-spacing: 0.05em;
+    font-size: 10px;
+  }
+}
+.studio .nav-demo {
+  scroll-margin-top: 88px;
+}
+@media (max-width: 900px) {
+  .studio .nav-demo {
+    scroll-margin-top: 156px;
+  }
+}
+@container (width < 300px) {
+  .demo-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio .demo-actions button:nth-child(5) {
+    grid-column: 1/-1;
+  }
+  .studio .demo-actions button:nth-child(3) svg,
+  .studio .demo-actions button:nth-child(4) svg {
+    display: none;
+  }
+}

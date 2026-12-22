@@ -1,3 +1,4 @@
+import { NavbarPreview } from "./NavbarPreview";
 import { StudioArt } from "./StudioArt";
 import { icons } from "./studio-icons";
 import { PanelsTopLeft, ArrowUpRight, CloudUpload } from "lucide-react";
@@ -166,6 +167,9 @@ function Fields({
                 />
                 {nav ? "Shuffle navbar transitions" : "Shuffle selected animations"}
               </label>
+              {nav && (
+                <NavbarPreview settings={settings as Content["profile"]["navbar"]} names={names} />
+              )}
               <label>
                 <span>
                   {nav ? "Navbar duration" : "Transition duration"}{" "}
@@ -185,7 +189,7 @@ function Fields({
               <p>
                 Shorter is faster.{" "}
                 {nav
-                  ? "Open Preview and choose a section in the navbar to test the fade and reveal."
+                  ? "Changing the duration replays the last effect. Publish to save your settings."
                   : "Use Preview to try switching themes before publishing."}
               </p>
               <button

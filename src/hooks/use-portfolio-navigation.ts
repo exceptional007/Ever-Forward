@@ -4,23 +4,7 @@ import { gsap, prefersReducedMotion, scrollToSection } from "@/lib/gsap-motion";
 import { usePortfolio, type NavEffect } from "@/data/content";
 import { createEffectCycle } from "@/lib/effect-cycle";
 
-function revealMask(effect: NavEffect, page: HTMLElement) {
-  if (effect === "fade") return {};
-  if (effect === "iris") {
-    const rect = page.getBoundingClientRect();
-    const center = " at 50% " + (innerHeight / 2 - rect.top) + "px)";
-    return {
-      from: "circle(0px" + center,
-      to: "circle(" + Math.ceil(Math.hypot(rect.width, innerHeight) / 2) + "px" + center,
-    };
-  }
-  const from = {
-    left: "inset(0% 100% 0% 0%)",
-    right: "inset(0% 0% 0% 100%)",
-    curtains: "inset(0% 50% 0% 50%)",
-  };
-  return { from: from[effect], to: "inset(0% 0% 0% 0%)" };
-}
+import { fadeNavbarPage, revealNavbarPage } from "@/lib/navbar-motion";
 
 type View = "home" | "cv";
 const destination = (id: string, effect: NavEffect = "fade", seconds = 0.54) => ({
@@ -46,13 +30,7 @@ export function usePortfolioNavigation() {
       fade.current?.kill();
       const commit = () => setRoute(destination(id, nextEffect(navbar), navbar.seconds));
       if (!page || prefersReducedMotion()) commit();
-      else
-        fade.current = gsap.to(page, {
-          opacity: 0,
-          duration: navbar.seconds / 3,
-          ease: "power1.inOut",
-          onComplete: commit,
-        });
+      else fade.current = fadeNavbarPage(page, navbar.seconds, commit);
     },
     [navbar, nextEffect],
   );
@@ -79,18 +57,7 @@ export function usePortfolioNavigation() {
       scrollToSection(route.id, true);
       gsap.set(page, { clearProps: "clipPath,opacity" });
       if (!prefersReducedMotion()) {
-        const mask = revealMask(route.effect, page);
-        fade.current = gsap.fromTo(
-          page,
-          { opacity: 0, ...(mask.from ? { clipPath: mask.from } : {}) },
-          {
-            opacity: 1,
-            ...(mask.to ? { clipPath: mask.to } : {}),
-            duration: (route.seconds * 2) / 3,
-            ease: "power2.out",
-            clearProps: "opacity,clipPath",
-          },
-        );
+        fade.current = revealNavbarPage(page, route.effect, route.seconds);
       }
     };
     // Suspense can mount the requested section after the view has switched.
