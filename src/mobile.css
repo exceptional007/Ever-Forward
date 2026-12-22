@@ -22,9 +22,6 @@
     padding-top: var(--header-height);
     padding-bottom: var(--tabs-height);
   }
-  .portfolio-shell > .pointer-events-none {
-    background: var(--phone-bg) !important;
-  }
   html.lenis .editorial-section,
   html.lenis .editorial-hero {
     scroll-margin-top: 0;

@@ -48,13 +48,13 @@ function App({ fallback = false }: { fallback?: boolean }) {
     <ThemeProvider>
       <TooltipProvider delayDuration={150}>
         <SmoothScrollProvider>
-          <div className="portfolio-shell min-h-screen w-full relative bg-black text-[#fcfdff] overflow-x-clip">
-            {/* Pearl Mist Background with Top Glow */}
+          <div className="portfolio-shell flow-root min-h-screen w-full relative bg-black text-[#fcfdff] overflow-x-clip">
+            {/* Emerald Depths Background with Top Glow */}
             <div
               className="absolute inset-0 z-0 pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(226, 232, 240, 0.15), transparent 70%), #000000",
+                  "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(16, 185, 129, 0.25), transparent 70%), #000000",
               }}
             />
 
