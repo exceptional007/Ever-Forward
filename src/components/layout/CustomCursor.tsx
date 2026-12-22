@@ -1,62 +1,42 @@
-import { memo, useEffect, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-import { useFinePointer } from "@/hooks/use-fine-pointer";
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { gsap } from "@/lib/gsap-motion";
+import "./cursor.css";
 
-/** Custom cursor — desktop pointers only, disabled under reduced motion. */
-export const CustomCursor = memo(function CustomCursor() {
-  const fine = useFinePointer();
-  const reduced = useReducedMotion();
-  const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [active, setActive] = useState(false);
-
+export function CustomCursor() {
+  const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    if (!fine || reduced) return;
-
-    let frame = 0;
-    let next = { x: -100, y: -100 };
-
-    const onMove = (e: PointerEvent) => {
-      next = { x: e.clientX, y: e.clientY };
-      const target = e.target as HTMLElement | null;
-      const interactive = target?.closest("a,button,[data-cursor='hover'],input,textarea");
-      setActive(Boolean(interactive));
-      if (!frame) {
-        frame = requestAnimationFrame(() => {
-          setPos(next);
-          frame = 0;
-        });
-      }
-    };
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, [fine, reduced]);
-
-  if (!fine || reduced) return null;
-
-  return (
-    <>
-      <motion.div
-        aria-hidden
-        className="pointer-events-none fixed top-0 left-0 z-[100] h-2 w-2 rounded-full bg-primary mix-blend-difference"
-        animate={{ x: pos.x - 4, y: pos.y - 4, scale: active ? 0 : 1 }}
-        transition={{ type: "spring", stiffness: 900, damping: 40 }}
-      />
-      <motion.div
-        aria-hidden
-        className="pointer-events-none fixed top-0 left-0 z-[100] rounded-full border border-primary/60 mix-blend-difference"
-        style={{ height: 36, width: 36 }}
-        animate={{
-          x: pos.x - 18,
-          y: pos.y - 18,
-          scale: active ? 1.5 : 1,
-          opacity: active ? 1 : 0.6,
-        }}
-        transition={{ type: "spring", stiffness: 220, damping: 24 }}
-      />
-    </>
+    const canvas = ref.current!;
+    const media = gsap.matchMedia();
+    media.add(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)",
+      () => {
+        let active = true;
+        let stop: (() => void) | undefined;
+        import("./cursor-orbit")
+          .then(({ mountOrbit }) => {
+            if (active) stop = mountOrbit(canvas);
+          })
+          .catch(() => {
+            /* Leave the native cursor in place if the module is unavailable. */
+          });
+        return () => {
+          active = false;
+          stop?.();
+        };
+      },
+    );
+    return () => media.revert();
+  }, []);
+  return createPortal(
+    <canvas
+      ref={ref}
+      width={160}
+      height={160}
+      className="cursor-orbit"
+      aria-hidden="true"
+      hidden
+    />,
+    document.body,
   );
-});
+}

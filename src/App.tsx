@@ -1,3 +1,4 @@
+import { CustomCursor } from "@/components/layout/CustomCursor";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { usePortfolioNavigation } from "@/hooks/use-portfolio-navigation";
 import { MotionCanvas } from "@/components/animations/MotionCanvas";
@@ -49,6 +50,7 @@ function App({ fallback = false }: { fallback?: boolean }) {
     <ThemeProvider>
       <TooltipProvider delayDuration={150}>
         <SmoothScrollProvider>
+          <CustomCursor />
           <div className="portfolio-shell flow-root min-h-screen w-full relative bg-black text-[#fcfdff] overflow-x-clip">
             <HeaderGlow />
 
@@ -79,7 +81,12 @@ function App({ fallback = false }: { fallback?: boolean }) {
 
               {/* Editorial Canvas Container */}
               <div className="portfolio-page mx-auto w-full max-w-6xl px-5 sm:px-8">
-                <main ref={main} id="main" tabIndex={-1} className="relative z-10 w-full flex flex-col">
+                <main
+                  ref={main}
+                  id="main"
+                  tabIndex={-1}
+                  className="relative z-10 w-full flex flex-col"
+                >
                   {fallback && (
                     <div role="status" className="portfolio-notice">
                       Live updates unavailable. Showing the built-in portfolio.{" "}

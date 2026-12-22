@@ -1,0 +1,34 @@
+.cursor-orbit {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 80px;
+  height: 80px;
+  margin: -40px;
+  z-index: 2147483646;
+  pointer-events: none;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html.orbit-active body,
+  html.orbit-active
+    body
+    :is(
+      a,
+      button,
+      summary,
+      [role="button"],
+      [role="option"],
+      [role="menuitem"],
+      .cursor-pointer,
+      [data-cursor="hover"]
+    ) {
+    cursor:
+      url("/pointer.svg") 2 2,
+      auto !important;
+  }
+}
+@media print {
+  .cursor-orbit {
+    display: none;
+  }
+}
