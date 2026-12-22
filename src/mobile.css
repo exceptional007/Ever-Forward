@@ -369,10 +369,6 @@
     font-weight: 680;
     margin-top: 6px;
   }
-  .about-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .about-layout,
   .contact-editorial,
   .minimal-footer {
     text-align: center;
@@ -389,29 +385,6 @@
     gap: 12px;
     min-height: 48px;
     line-height: 1.5;
-  }
-  .education-list p,
-  .about-note {
-    font-size: 0.875rem;
-  }
-  .about-layout {
-    gap: 24px;
-  }
-  .about-note:empty {
-    display: none;
-  }
-  .about-copy,
-  .about-note {
-    max-width: 44ch;
-    margin: 14px auto 0;
-    font-size: 0.875rem;
-    line-height: 1.65;
-  }
-  .education-list strong {
-    font-size: 1.0625rem;
-  }
-  .education-list h3 {
-    font-size: 0.9375rem;
   }
   .contact-editorial h2 {
     font-size: clamp(1.75rem, 7.5vw, 2.125rem);

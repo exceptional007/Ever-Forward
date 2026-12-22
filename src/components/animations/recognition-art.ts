@@ -1,24 +1,19 @@
 import {
   CatmullRomCurve3,
   CylinderGeometry,
-  DirectionalLight,
   ExtrudeGeometry,
   Group,
-  HemisphereLight,
   LatheGeometry,
   Mesh,
   MeshStandardMaterial,
-  OrthographicCamera,
-  Scene,
   Shape,
   TorusGeometry,
   TubeGeometry,
   Vector2,
   Vector3,
-  WebGLRenderer,
   type BufferGeometry,
 } from "three";
-import { gsap } from "@/lib/gsap-motion";
+import { mountEmblem } from "./emblem";
 
 function buildSymbol(kind: "trophy" | "seal") {
   const group = new Group();
@@ -144,94 +139,9 @@ function buildSymbol(kind: "trophy" | "seal") {
 }
 
 export function createRecognition(root: HTMLElement, kind: "trophy" | "seal") {
-  const canvas = root.querySelector("canvas")!;
-  const context = canvas.getContext("webgl2", {
-    alpha: true,
-    antialias: true,
-    powerPreference: "low-power",
-  });
-  if (!context) return;
-  const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
-  const scene = new Scene();
-  const camera = new OrthographicCamera(-1.85, 1.85, 1.85, -1.85, 0.1, 15);
-  camera.position.z = 6;
-  const { group, dispose } = buildSymbol(kind);
-  const key = new DirectionalLight(0xffffff, 3.1);
-  key.position.set(-3, 5, 4);
-  const rim = new DirectionalLight(0x9effda, 3.2);
-  rim.position.set(4, 2, -2);
-  scene.add(group, key, rim, new HemisphereLight(0xffffff, 0x83cdbd, 1.65));
-  const pose = { turn: 0, accent: 0 };
-  const draw = () => {
-    group.rotation.set(
-      kind === "trophy" ? 0.17 : 0.04,
-      pose.turn * 0.59 + pose.accent * 0.28,
-      (kind === "seal" ? 0.1 : -0.08) + pose.accent * 0.09,
-    );
-    group.position.y = pose.accent * 0.1;
-    renderer.render(scene, camera);
-  };
-  const ready = () => {
-    draw();
-    canvas.dataset["ready"] = "true";
-  };
-  const lost = () => canvas.removeAttribute("data-ready");
-  canvas.addEventListener("webglcontextlost", lost);
-  canvas.addEventListener("webglcontextrestored", ready);
-  ready();
-  const media = gsap.matchMedia();
-  media.add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.fromTo(
-      pose,
-      { turn: kind === "seal" ? 1 : -1 },
-      {
-        turn: kind === "seal" ? -1 : 1,
-        ease: "none",
-        onUpdate: draw,
-        scrollTrigger: { trigger: canvas, start: "top bottom", end: "bottom top", scrub: 0.6 },
-      },
-    );
-    const animate = (accent: number) =>
-      gsap.to(pose, {
-        accent,
-        overwrite: "auto",
-        onUpdate: draw,
-        duration: 0.55,
-        ease: "power3.out",
-      });
-    const enter = (event: PointerEvent) => {
-      if (event.pointerType !== "touch") animate(1);
-    };
-    const leave = () => animate(0);
-    const pulse = () => {
-      gsap.to(pose, {
-        accent: pose.accent > 0.5 ? 0.35 : 1,
-        duration: 0.28,
-        repeat: 1,
-        yoyo: true,
-        overwrite: "auto",
-        ease: "power2.inOut",
-        onUpdate: draw,
-      });
-    };
-    root.addEventListener("pointerenter", enter);
-    root.addEventListener("pointerleave", leave);
-    root.addEventListener("click", pulse);
-    return () => {
-      root.removeEventListener("pointerenter", enter);
-      root.removeEventListener("pointerleave", leave);
-      root.removeEventListener("click", pulse);
-      gsap.killTweensOf(pose);
-      pose.turn = pose.accent = 0;
-      draw();
-    };
-  });
-  return () => {
-    media.revert();
-    canvas.removeEventListener("webglcontextlost", lost);
-    canvas.removeEventListener("webglcontextrestored", ready);
-    lost();
-    dispose();
-    renderer.dispose();
-  };
+  return mountEmblem(
+    root,
+    () => buildSymbol(kind),
+    kind === "trophy" ? { pitch: 0.17, roll: -0.08 } : { pitch: 0.04, roll: 0.1, direction: -1 },
+  );
 }

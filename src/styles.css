@@ -479,48 +479,6 @@
   text-align: right;
   font-size: 9px;
 }
-.about-layout {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 70px;
-}
-.about-copy {
-  max-width: 330px;
-  font-size: 14px;
-  line-height: 1.9;
-  color: #a1a4a5;
-  margin-top: 22px;
-}
-.about-note {
-  font-size: 11px;
-  color: #a1a4a5;
-  margin-top: 20px;
-}
-.education-list > div {
-  padding: 20px 0;
-  border-top: 1px solid var(--ef-line);
-}
-.education-list h3 {
-  font-size: 16px;
-  margin: 10px 0 5px;
-}
-.education-list p {
-  font-size: 12px;
-  color: #a1a4a5;
-}
-.education-list strong {
-  display: block;
-  font-size: 25px;
-  letter-spacing: -0.03em;
-  margin-top: 12px;
-  font-weight: 610;
-}
-.education-list small {
-  font-size: 10px;
-  letter-spacing: 0;
-  color: #a1a4a5;
-  margin-left: 8px;
-}
 .contact-editorial h2 {
   font-size: clamp(36px, 5.7vw, 70px);
   letter-spacing: -0.06em;
@@ -778,39 +736,28 @@ html.theme-revealing * {
   .eyebrow,
   .section-note,
   .hero-baseline a,
-  .education-list small,
   .minimal-footer,
   #cv .text-2xs {
     font-size: 0.875rem;
     letter-spacing: 0.04em;
   }
   .hero-baseline,
-  .proof-strip span,
-  .about-note {
+  .proof-strip span {
     font-size: 0.9375rem;
   }
   .hero-role,
   .editorial-actions a,
   .contact-bottom,
-  .education-list p,
   #cv :is(.text-xs, .text-sm),
   [cmdk-item],
   [cmdk-input] {
     font-size: 1rem;
   }
   .hero-caption,
-  .about-copy,
   #cv article h3 {
     font-size: clamp(1.0625rem, 1.3vw, 1.125rem);
     line-height: 1.65;
   }
-  .about-copy {
-    max-width: 46ch;
-  }
-  .education-list h3 {
-    font-size: 1.25rem;
-  }
-
   #cv > .max-w-3xl {
     max-width: 58rem;
   }
