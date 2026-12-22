@@ -334,3 +334,18 @@
 .studio .theme-settings { border-block: 1px solid #ffffff24; padding-block: 20px; }
 .studio .theme-settings .check { flex-direction: row; gap: 10px; margin-block: 6px; }
 .studio .theme-settings .fields { gap: 2px 12px; margin-block: 12px; }
+.studio .symbol-controls {
+ display:grid;
+ grid-template-columns: minmax(110px, .65fr) minmax(0,1fr);
+ align-items:center; gap:18px;
+}
+.studio .symbol-controls .project-symbol {
+ width:min(100%,154px); height:auto; justify-self:center;
+}
+.studio .symbol-controls .entry-trigger { width:100%; }
+.studio .symbol-controls label { margin-top:14px; }
+.studio .symbol-controls input { height:34px; padding:3px; cursor:pointer;accent-color:var(--mint); }
+@media(width<36rem){
+ .studio .symbol-controls {grid-template-columns:minmax(0,1fr);gap:0;}
+ .studio .symbol-controls .project-symbol {width:108px;}
+}

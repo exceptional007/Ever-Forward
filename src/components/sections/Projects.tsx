@@ -252,7 +252,7 @@ function Work({ project, lead }: { project: Project; lead: boolean }) {
           </div>
           <div className="project-title-line">
             <h3>{project.title}</h3>
-            <ProjectSymbol name={project.slug + " " + project.title} />
+            <ProjectSymbol visual={project.visual} name={project.slug + " " + project.title} />
           </div>
           <p>{project.tagline || project.description}</p>
           <Stack stack={project.stack} compact />
@@ -266,7 +266,7 @@ function Work({ project, lead }: { project: Project; lead: boolean }) {
       </article>
       <DialogContent className="project-dialog" data-lenis-prevent>
         <div className="project-dialog-heading">
-          <ProjectSymbol name={project.slug + " " + project.title} />
+          <ProjectSymbol visual={project.visual} name={project.slug + " " + project.title} />
           <DialogTitle>{project.title}</DialogTitle>
         </div>
         <i className="story-progress" aria-hidden />

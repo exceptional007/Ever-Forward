@@ -1,3 +1,4 @@
+import { visual } from "./project-visual";
 import { createContext, useContext } from "react";
 import { z } from "zod";
 import * as initial from "./portfolio";
@@ -93,6 +94,7 @@ export const schema = z.object({
     .array(
       z.object({
         slug: required,
+        visual: visual.optional(),
         title: required,
         period: text,
         tagline: text,

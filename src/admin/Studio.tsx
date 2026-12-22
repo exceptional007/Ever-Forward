@@ -1,3 +1,5 @@
+import { SymbolEditor } from "./SymbolEditor";
+import { artwork } from "@/data/project-visual";
 import { PortraitWave } from "@/components/animations/PortraitWave";
 import { ChoiceMenu } from "@/components/ui/ChoiceMenu";
 import { useEffect, useState } from "react";
@@ -89,7 +91,13 @@ function Fields({
   return (
     <div className="fields">
       {Object.entries(row).map(([key, value]) => {
-        if (value === undefined || key === "slug" || key === "icon" || key === "resume")
+        if (
+          value === undefined ||
+          key === "visual" ||
+          key === "slug" ||
+          key === "icon" ||
+          key === "resume"
+        )
           return null;
         const update = (v: unknown) => change({ ...row, [key]: v });
         if (key === "transitions") {
@@ -417,10 +425,59 @@ export default function Studio({
     report(issue.path.join(" / ") + " — " + issue.message);
     return undefined;
   }
+  type Project = Content["projects"][number];
+  async function createArt(entry: Project) {
+    if (!client) throw Error("Sign in to generate a model.");
+    const { data } = await client.auth.getSession();
+    const response = await fetch("/.netlify/functions/analyze", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + data.session?.access_token,
+      },
+      body: JSON.stringify({
+        visualOnly: {
+          title: entry.title.trim().slice(0, 180),
+          tagline: entry.tagline.slice(0, 500),
+          description: entry.description.slice(0, 1800),
+          tags: entry.tags
+            .filter((t) => t.trim())
+            .slice(0, 12)
+            .map((t) => t.slice(0, 180)),
+        },
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw Error(result.error || "Could not generate model.");
+    return artwork.parse(result.artwork);
+  }
+  function generateArt() {
+    if (!project) return;
+    run(async () => {
+      report("Designing a 3D model…");
+      const generated = await createArt(project);
+      update({ ...project, visual: { ...project.visual, generated, model: undefined } });
+      report("3D model ready. Review it before publishing.");
+    });
+  }
   function publish() {
     const content = validate();
     if (!content || !client) return;
     run(async () => {
+      const existing = new Set(saved.content.projects.map((p) => p.slug));
+      const pending = content.projects.filter(
+        (p) => !existing.has(p.slug) && !p.visual?.model && !p.visual?.generated,
+      );
+      const fallback: string[] = [];
+      for (const entry of pending) {
+        report("Designing a 3D model for " + entry.title + "…");
+        try {
+          entry.visual = { ...entry.visual, generated: await createArt(entry) };
+        } catch {
+          fallback.push(entry.title);
+        }
+      }
+      if (pending.length) setDraft(content);
       const revision = saved.revision + 1;
       const { error, data } = await client
         .from("portfolio")
@@ -436,7 +493,13 @@ export default function Studio({
         );
       setSaved({ content, revision });
       setDraft(content);
-      report("Published. Open the site to see your changes.");
+      report(
+        fallback.length
+          ? "Published with automatic presets for " +
+              fallback.join(", ") +
+              ". AI was unavailable. You can retry Generate 3D model."
+          : "Published. Open the site to see your changes.",
+      );
     });
   }
   function generate(coverOnly = false) {
@@ -464,7 +527,15 @@ export default function Studio({
         throw Error("Project analysis requires the Vite dev server or Netlify Functions.");
       const result = await res.json();
       if (!res.ok) throw Error(result.error);
-      const fields = coverOnly ? {} : generatedProject.parse(result.draft);
+      const generated = artwork.safeParse(result.draft?.artwork);
+      const fields = coverOnly
+        ? {}
+        : {
+            ...generatedProject.parse(result.draft),
+            ...(generated.success
+              ? { visual: { ...project.visual, generated: generated.data } }
+              : {}),
+          };
       report("Capturing and saving the landing page…");
       try {
         const image = await storeImage(await captureCover(result.cover));
@@ -641,8 +712,8 @@ export default function Studio({
               <strong>Project generator</strong>
               <p>
                 Groq uses public GitHub and site text to write your portfolio entry. Thum.io
-                captures the live page for the cover. Generate replaces the copy and image, keeping
-                Period and Role unchanged.
+                captures the landing page. Generate updates the copy, cover and AI model, keeping
+                manual model choices, Period and Role unchanged.
               </p>
               <Fields
                 row={{ github: "", live: "", demo: "", ...project.links }}
@@ -660,6 +731,14 @@ export default function Studio({
                 Capture cover
               </button>
             </section>
+          )}
+          {project && (
+            <SymbolEditor
+              project={project}
+              connected={!!client}
+              onChange={(visual) => update({ ...project, visual })}
+              generate={generateArt}
+            />
           )}
           {item ? (
             <Fields

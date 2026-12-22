@@ -54,6 +54,7 @@ export function mountProjectArt(
       });
       timeline.fromTo(pose, { scroll: -1 }, { scroll: 1, onUpdate: draw, ease: "none" });
       if (screen) timeline.fromTo(screen, { yPercent: 5 }, { yPercent: -2, ease: "none" }, 0);
+      return undefined;
     } else {
       const progress = scroller.parentElement?.querySelector(".story-progress");
       const setProgress = progress ? gsap.quickSetter(progress, "scaleX") : undefined;

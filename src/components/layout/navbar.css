@@ -129,7 +129,7 @@
     display: flex;
     align-items: center;
     justify-self: end;
-    gap: 16px;
+    gap: 10px;
   }
   .bar-actions :is(a, button) {
     display: flex;
@@ -205,3 +205,6 @@
     padding-inline: clamp(6px, 1vw, 10px);
   }
 }
+
+.site-bar .bar-actions .theme-switch { color: var(--bar-accent); background:var(--bar-rail); }
+@media (48rem <= width < 54rem){ .bar-actions { gap:6px; } .bar-actions a { padding-inline:10px; } }

@@ -1,11 +1,12 @@
+import type { Visual } from "@/data/project-visual";
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap-motion";
 
-export function ProjectSymbol({ name }: { name: string }) {
+export function ProjectSymbol({ name, visual }: { name: string; visual?: Visual | undefined }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current!;
-    const host = canvas.closest<HTMLElement>(".work-item,.project-dialog")!;
+    const host = canvas.closest<HTMLElement>(".work-item,.project-dialog,.symbol-editor")!;
     const story = host.querySelector<HTMLElement>(".project-story");
     let disposed = false;
     let stop: (() => void) | undefined;
@@ -16,7 +17,7 @@ export function ProjectSymbol({ name }: { name: string }) {
         void import("./project-model")
           .then(({ projectModel }) => {
             if (disposed) return;
-            const model = projectModel(canvas, name);
+            const model = projectModel(canvas, name, visual);
             if (!model) return;
             const pose = { turn: 0, lift: 0 };
             const draw = () => model.draw(pose.turn, pose.lift);
@@ -100,7 +101,7 @@ export function ProjectSymbol({ name }: { name: string }) {
       observer.disconnect();
       stop?.();
     };
-  }, [name]);
+  }, [name, visual]);
   return (
     <canvas className="project-symbol" width="176" height="176" ref={ref} aria-hidden="true" />
   );

@@ -1,3 +1,4 @@
+import { ThemeSwitch } from "./ThemeSwitch";
 import { useLayoutEffect, useRef } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap-motion";
 import { ArrowUpRight, Menu } from "lucide-react";
@@ -103,6 +104,7 @@ export function Navbar({ active, onOpenPalette, onNavigate }: NavbarProps) {
         <a href={"mailto:" + profile.email}>
           Let’s talk <ArrowUpRight size={18} aria-hidden />
         </a>
+        <ThemeSwitch />
         <button
           onClick={onOpenPalette}
           aria-label="Open navigation and actions"
