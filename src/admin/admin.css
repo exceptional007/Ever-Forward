@@ -330,3 +330,7 @@
   height: 25px;
   cursor: pointer;
 }
+
+.studio .theme-settings { border-block: 1px solid #ffffff24; padding-block: 20px; }
+.studio .theme-settings .check { flex-direction: row; gap: 10px; margin-block: 6px; }
+.studio .theme-settings .fields { gap: 2px 12px; margin-block: 12px; }

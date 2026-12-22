@@ -1,11 +1,24 @@
+import type { TransitionSettings } from "@/data/content";
 import { prefersReducedMotion } from "./gsap-motion";
 
 let active: ViewTransition | undefined;
-const effects = ["reveal", "diagonal", "curtains", "tide", "diamond", "zoom"];
+let cycle = "";
 let remaining: string[] = [];
 let lastEffect = "";
 
-function nextEffect() {
+function nextEffect({ effects, random }: TransitionSettings) {
+  const key = [random, ...effects].join(",");
+  if (key !== cycle) {
+    cycle = key;
+    remaining = [];
+    lastEffect = "";
+  }
+  if (effects.length === 1) return effects[0]!;
+  if (!random) {
+    const index = effects.findIndex((effect) => effect === lastEffect);
+    lastEffect = effects[(index + 1) % effects.length]!;
+    return lastEffect;
+  }
   if (!remaining.length) remaining = [...effects];
   // Exclude the previous effect even at the start of a fresh cycle.
   const choices = remaining.filter((effect) => effect !== lastEffect);
@@ -14,7 +27,11 @@ function nextEffect() {
   return lastEffect;
 }
 
-export function revealTheme(change: () => void, trigger?: HTMLElement) {
+export function revealTheme(
+  change: () => void,
+  settings: TransitionSettings,
+  trigger?: HTMLElement,
+) {
   active?.skipTransition();
   if (!document.startViewTransition || prefersReducedMotion()) {
     change();
@@ -30,7 +47,8 @@ export function revealTheme(change: () => void, trigger?: HTMLElement) {
     Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)),
   );
   root.style.setProperty("--theme-radius", radius + "px");
-  root.style.setProperty("--theme-effect", "theme-" + nextEffect());
+  root.style.setProperty("--theme-effect", "theme-" + nextEffect(settings));
+  root.style.setProperty("--theme-duration", settings.seconds + "s");
   root.classList.add("theme-revealing");
   const transition = document.startViewTransition(change);
   active = transition;
@@ -41,6 +59,7 @@ export function revealTheme(change: () => void, trigger?: HTMLElement) {
     root.style.removeProperty("--theme-origin");
     root.style.removeProperty("--theme-radius");
     root.style.removeProperty("--theme-effect");
+    root.style.removeProperty("--theme-duration");
   };
   // A second click can skip the snapshots before the first transition is ready.
   transition.ready.catch(() => {});

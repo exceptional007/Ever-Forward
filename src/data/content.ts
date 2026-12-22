@@ -27,6 +27,22 @@ const rotation = z.object({
   seconds: z.number().min(0.5).max(30),
 });
 
+export const themeEffects = ["reveal", "diagonal", "curtains", "tide", "diamond", "zoom"] as const;
+const transitionSchema = z.object({
+  effects: z
+    .array(z.enum(themeEffects))
+    .min(1)
+    .transform((values) => Array.from(new Set(values))),
+  random: z.boolean(),
+  seconds: z.number().min(0.3).max(3),
+});
+export type TransitionSettings = z.infer<typeof transitionSchema>;
+export const transitionDefaults: TransitionSettings = {
+  effects: [...themeEffects],
+  random: true,
+  seconds: 1.4,
+};
+
 export const waveDefaults = { speed: 1, rotation: 1, intensity: 1 };
 const waveSettings = z.object({
   speed: z.number().min(0).max(3),
@@ -52,6 +68,7 @@ export const schema = z.object({
       initials: required,
       avatar: image,
       wave: waveSettings.default(waveDefaults),
+      transitions: transitionSchema.default(transitionDefaults),
       role: required,
       tagline: required,
       rotation: rotation.optional(),

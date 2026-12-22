@@ -334,29 +334,17 @@
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--phone-accent) 12%, transparent);
   }
   .proof-strip {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0;
-    padding: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .proof-strip > div {
-    padding: 13px 4px;
-    justify-content: center;
+    padding: 16px 12px;
+    border-radius: 16px;
+    gap: 9px;
+    justify-content: flex-start;
   }
-  .proof-strip > div:nth-child(even) {
-    border-right: 0;
-  }
-  .proof-strip > div:nth-child(n + 3) {
-    border-top: 1px solid var(--ef-line);
-  }
-  .proof-strip strong {
-    font-size: 1.5rem;
-    line-height: 1.15;
-    font-weight: 680;
-  }
-  .proof-strip span {
-    font-size: 0.75rem;
-    color: var(--phone-muted);
-  }
+  .proof-strip strong { font-size: clamp(25px, 7vw, 34px); }
+  .proof-strip span { font-size: 0.8125rem; }
+  .proof-strip canvas { width: min(27%, 46px); top: 7px; }
 
   /* Work and experience */
   .editorial-section {

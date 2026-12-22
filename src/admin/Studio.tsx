@@ -8,6 +8,8 @@ import {
   resumeUrl,
   rotationDefaults,
   waveDefaults,
+  themeEffects,
+  transitionDefaults,
   schema,
   type Content,
 } from "@/data/content";
@@ -90,6 +92,75 @@ function Fields({
         if (value === undefined || key === "slug" || key === "icon" || key === "resume")
           return null;
         const update = (v: unknown) => change({ ...row, [key]: v });
+        if (key === "transitions") {
+          const settings = value as Content["profile"]["transitions"];
+          const { effects, random, seconds } = settings;
+          const names = {
+            reveal: "Circle",
+            diagonal: "Diagonal wipe",
+            curtains: "Curtains",
+            tide: "Rising tide",
+            diamond: "Diamond",
+            zoom: "Zoom fade",
+          };
+          return (
+            <section key={key} className="wide wave-settings theme-settings">
+              <strong>Theme switching</strong>
+              <p>
+                Select one animation to use every time, or choose several to cycle through in the
+                order shown.
+              </p>
+              <div className="fields">
+                {themeEffects.map((effect) => (
+                  <label className="check" key={effect}>
+                    <input
+                      type="checkbox"
+                      checked={effects.includes(effect)}
+                      disabled={effects.length === 1 && effects.includes(effect)}
+                      onChange={(event) =>
+                        update({
+                          ...settings,
+                          effects: themeEffects.filter((item) =>
+                            item === effect ? event.target.checked : effects.includes(item),
+                          ),
+                        })
+                      }
+                    />
+                    {names[effect]}
+                  </label>
+                ))}
+              </div>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  disabled={effects.length === 1}
+                  checked={random && effects.length > 1}
+                  onChange={(event) => update({ ...settings, random: event.target.checked })}
+                />
+                Shuffle selected animations
+              </label>
+              <label>
+                <span>
+                  Transition duration <output>{seconds.toFixed(1)} s</output>
+                </span>
+                <input
+                  type="range"
+                  aria-label="Transition duration"
+                  min="0.3"
+                  max="3"
+                  step="0.1"
+                  value={seconds}
+                  aria-valuetext={seconds + " seconds"}
+                  onChange={(event) => update({ ...settings, seconds: event.target.valueAsNumber })}
+                />
+              </label>
+              <p>Shorter is faster. Use Preview to try switching themes before publishing.</p>
+              <button type="button" onClick={() => update(transitionDefaults)}>
+                Reset transitions
+              </button>
+            </section>
+          );
+        }
         if (key === "wave") {
           const wave = value as Content["profile"]["wave"];
           return (

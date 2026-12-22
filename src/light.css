@@ -63,6 +63,11 @@
 .light .proof-strip strong {
   color: var(--emerald);
 }
+.light .proof-strip > div {
+  background: white;
+  box-shadow: 0 4px 16px #173c3008;
+}
+.light .proof-strip canvas { filter: brightness(.74); }
 .light .hero-role,
 .light .editorial-heading .eyebrow {
   font-weight: 680;
@@ -185,20 +190,11 @@
   .light .hero-role {
     margin-bottom: 16px;
   }
-  .light .proof-strip > div:not(:first-child) {
-    padding-left: 12px;
-  }
 }
 @media (width < 48rem) {
   .light .editorial-actions .text-action {
     background: white;
     border-color: #bdd5ca;
-  }
-  .light .proof-strip {
-    background: white;
-    border: 1px solid var(--rule);
-    border-radius: 18px;
-    box-shadow: 0 5px 18px #173c3006;
   }
 }
 

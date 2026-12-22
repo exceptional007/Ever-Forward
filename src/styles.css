@@ -394,30 +394,60 @@
   flex-shrink: 0;
 }
 .proof-strip {
-  border-top: 1px solid var(--ef-line);
-  border-bottom: 1px solid var(--ef-line);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 25px 0;
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: clamp(10px, 1.25vw, 18px);
+}
+@media (48rem <= width < 62rem) {
+  .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .proof-strip > div {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  border-right: 1px solid var(--ef-line);
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  padding: clamp(16px, 1.8vw, 28px);
+  border: 1px solid var(--ef-line);
+  border-radius: 20px;
+  background: #090d0c;
+  text-align: left;
+  transition: border-color 350ms, box-shadow 350ms;
 }
-.proof-strip > div:last-child {
-  border: 0;
+.proof-strip canvas {
+  position: absolute;
+  right: 6%;
+  top: 10%;
+  width: min(27%, 76px);
+  z-index: -1;
+  opacity: .85;
+  transition: transform 500ms ease;
 }
 .proof-strip strong {
-  font-size: 36px;
-  letter-spacing: -0.05em;
-  font-weight: 610;
+  color: #11ff99;
+  font-size: clamp(32px, 3.3vw, 52px);
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -.055em;
+  max-width: 69%;
+  overflow-wrap: anywhere;
 }
 .proof-strip span {
-  color: #a1a4a5;
-  font-size: 11px;
+  color: #c5cecb;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .proof-strip > div:hover {
+    border-color: #07b77b88;
+    box-shadow: 0 8px 24px #00a97012;
+  }
+  .proof-strip > div:hover canvas { transform: scale(1.12); }
 }
 .editorial-section {
   padding: 78px 0;
@@ -767,7 +797,7 @@ html.theme-revealing::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 html.theme-revealing::view-transition-new(root) {
-  animation: var(--theme-effect, theme-reveal) 1.4s cubic-bezier(0.42, 0, 0.25, 1) both;
+  animation: var(--theme-effect, theme-reveal) var(--theme-duration, 1.4s) cubic-bezier(0.42, 0, 0.25, 1) both;
 }
 @keyframes theme-reveal {
   from { clip-path: circle(0 at var(--theme-origin)); }

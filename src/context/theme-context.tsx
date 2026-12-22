@@ -1,3 +1,4 @@
+import { usePortfolio } from "@/data/content";
 import { flushSync } from "react-dom";
 import { revealTheme } from "@/lib/theme-reveal";
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState } from "react";
@@ -14,6 +15,9 @@ const ThemeContext = createContext<ThemeContextValue>({ theme: "dark", toggle: (
 const STORAGE_KEY = "portfolio-theme";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const {
+    profile: { transitions },
+  } = usePortfolio();
   const [choice, setChoice] = useState<Theme | null>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -51,8 +55,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const toggle = useCallback(
     (trigger?: HTMLElement) =>
-      revealTheme(() => flushSync(() => setChoice(theme === "dark" ? "light" : "dark")), trigger),
-    [theme],
+      revealTheme(
+        () => flushSync(() => setChoice(theme === "dark" ? "light" : "dark")),
+        transitions,
+        trigger,
+      ),
+    [theme, transitions],
   );
   const value = useMemo(() => ({ theme, toggle }), [theme, toggle]);
 
