@@ -1,7 +1,7 @@
-// Only bundled assets have compact variants. Admin uploads keep their own URLs.
+// Bundled assets can use alternate display versions. Admin uploads keep their own URLs.
 const previews = new Map([
   ["/autopay.png", "/compact/autopay.webp"],
-  ["/avatar.png", "/compact/avatar.webp"],
+  ["/avatar.png", "/portrait-transparent.png"],
   ["/eduskills-logo.png", "/compact/eduskills-logo.webp"],
   ["/fmy.png", "/compact/fmy.webp"],
   ["/inca.png", "/compact/inca.webp"],

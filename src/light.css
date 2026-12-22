@@ -127,15 +127,7 @@
   color: #008963;
   opacity: 0.58;
 }
-.light .portrait img {
-  position: relative;
-  outline: 3px solid white;
-  outline-offset: -2px;
-  box-shadow:
-    0 0 0 1px #abdbc5,
-    0 12px 32px #10433019;
-  filter: none;
-}
+
 .light .stack-row span {
   color: var(--forest) !important;
 }
@@ -176,22 +168,6 @@
   background: white;
 }
 @media (min-width: 48rem) {
-  .light .portrait {
-    align-items: center;
-  }
-  .light .portrait img {
-    width: 90%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-  }
-  .light .portrait-wave {
-    display: block;
-    position: absolute;
-    width: 150%;
-    height: 75%;
-    opacity: 0.36;
-    mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
-  }
   .light .editorial-actions > a {
     border-radius: 12px;
     padding: 14px 20px;

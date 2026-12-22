@@ -255,9 +255,6 @@
     height: 90%;
     aspect-ratio: 1;
     border-radius: 50%;
-    outline: 2px solid var(--phone-bg);
-    box-shadow: 0 0 0 1px #7778;
-    outline-offset: -2px;
   }
   .hero-intro {
     width: 100%;
