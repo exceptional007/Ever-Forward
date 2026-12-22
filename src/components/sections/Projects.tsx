@@ -1,3 +1,4 @@
+import { ProjectSymbol } from "@/components/animations/ProjectSymbol";
 import { ChoiceMenu } from "@/components/ui/ChoiceMenu";
 import { previewImage } from "@/lib/preview-image";
 import { ProjectLayers } from "@/components/animations/ProjectLayers";
@@ -249,7 +250,10 @@ function Work({ project, lead }: { project: Project; lead: boolean }) {
             )}
             <time>{project.period}</time>
           </div>
-          <h3>{project.title}</h3>
+          <div className="project-title-line">
+            <h3>{project.title}</h3>
+            <ProjectSymbol name={project.slug + " " + project.title} />
+          </div>
           <p>{project.tagline || project.description}</p>
           <Stack stack={project.stack} compact />
           <div className="project-actions">
@@ -262,6 +266,7 @@ function Work({ project, lead }: { project: Project; lead: boolean }) {
       </article>
       <DialogContent className="project-dialog" data-lenis-prevent>
         <div className="project-dialog-heading">
+          <ProjectSymbol name={project.slug + " " + project.title} />
           <DialogTitle>{project.title}</DialogTitle>
         </div>
         <i className="story-progress" aria-hidden />
