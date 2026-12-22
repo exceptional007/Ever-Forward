@@ -759,11 +759,31 @@ html.theme-revealing::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 html.theme-revealing::view-transition-new(root) {
-  animation: theme-reveal 1.4s cubic-bezier(0.42, 0, 0.25, 1) both;
+  animation: var(--theme-effect, theme-reveal) 1.4s cubic-bezier(0.42, 0, 0.25, 1) both;
 }
 @keyframes theme-reveal {
   from { clip-path: circle(0 at var(--theme-origin)); }
   to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
+}
+@keyframes theme-diagonal {
+  from { clip-path: polygon(0 0, 0 0, -38% 100%, -38% 100%); }
+  to { clip-path: polygon(0 0, 138% 0, 100% 100%, -38% 100%); }
+}
+@keyframes theme-curtains {
+  from { clip-path: inset(0 50%); }
+  to { clip-path: inset(0 0%); }
+}
+@keyframes theme-tide {
+  from { clip-path: ellipse(85% 0% at 50% 100%); }
+  to { clip-path: ellipse(85% 125% at 50% 100%); }
+}
+@keyframes theme-diamond {
+  from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+  to { clip-path: polygon(50% -51%, 151% 50%, 50% 151%, -51% 50%); }
+}
+@keyframes theme-zoom {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
 }
 html.theme-revealing * {
   transition-duration: 0s !important;

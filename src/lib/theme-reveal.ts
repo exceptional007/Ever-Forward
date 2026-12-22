@@ -1,6 +1,18 @@
 import { prefersReducedMotion } from "./gsap-motion";
 
 let active: ViewTransition | undefined;
+const effects = ["reveal", "diagonal", "curtains", "tide", "diamond", "zoom"];
+let remaining: string[] = [];
+let lastEffect = "";
+
+function nextEffect() {
+  if (!remaining.length) remaining = [...effects];
+  // Exclude the previous effect even at the start of a fresh cycle.
+  const choices = remaining.filter((effect) => effect !== lastEffect);
+  lastEffect = choices[Math.floor(Math.random() * choices.length)]!;
+  remaining.splice(remaining.indexOf(lastEffect), 1);
+  return lastEffect;
+}
 
 export function revealTheme(change: () => void, trigger?: HTMLElement) {
   active?.skipTransition();
@@ -18,6 +30,7 @@ export function revealTheme(change: () => void, trigger?: HTMLElement) {
     Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)),
   );
   root.style.setProperty("--theme-radius", radius + "px");
+  root.style.setProperty("--theme-effect", "theme-" + nextEffect());
   root.classList.add("theme-revealing");
   const transition = document.startViewTransition(change);
   active = transition;
@@ -27,6 +40,7 @@ export function revealTheme(change: () => void, trigger?: HTMLElement) {
     root.classList.remove("theme-revealing");
     root.style.removeProperty("--theme-origin");
     root.style.removeProperty("--theme-radius");
+    root.style.removeProperty("--theme-effect");
   };
   // A second click can skip the snapshots before the first transition is ready.
   transition.ready.catch(() => {});
