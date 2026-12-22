@@ -1,6 +1,7 @@
 import { useActiveSection } from "@/hooks/use-active-section";
 import { usePortfolioNavigation } from "@/hooks/use-portfolio-navigation";
 import { MotionCanvas } from "@/components/animations/MotionCanvas";
+import { HeaderGlow } from "@/components/animations/HeaderGlow";
 import { lazy, Suspense, useState } from "react";
 import { CommandPalette, useCommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
@@ -49,14 +50,7 @@ function App({ fallback = false }: { fallback?: boolean }) {
       <TooltipProvider delayDuration={150}>
         <SmoothScrollProvider>
           <div className="portfolio-shell flow-root min-h-screen w-full relative bg-black text-[#fcfdff] overflow-x-clip">
-            {/* Emerald Depths Background with Top Glow */}
-            <div
-              className="absolute inset-0 z-0 pointer-events-none"
-              style={{
-                background:
-                  "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(16, 185, 129, 0.25), transparent 70%), #000000",
-              }}
-            />
+            <HeaderGlow />
 
             <div className="relative z-10">
               <a

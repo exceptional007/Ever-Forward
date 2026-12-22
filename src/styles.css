@@ -327,6 +327,8 @@
 @media (min-width: 48rem) {
   .portrait {
     align-items: center;
+  }
+  .light .portrait {
     background: radial-gradient(ellipse closest-side, #11ff991a, transparent);
   }
   .portrait-wave {
@@ -945,6 +947,17 @@ html.theme-revealing * {
   color: var(--emerald);
 }
 
+.header-glow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--header-height, 68px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.header-glow > div {
+  height: 100%;
+  background: radial-gradient(ellipse 53% 100% at 50% 0%, rgb(16 185 129 / 13%), transparent 100%);
+}
 .hero-role {
   display: flex;
   align-items: center;

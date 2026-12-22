@@ -22,11 +22,8 @@
   color: var(--forest);
 }
 .light .portfolio-shell {
-  display: flow-root;
-}
-.light .portfolio-shell > .pointer-events-none {
   background: #fff radial-gradient(circle at 1px 1px, rgb(0 0 0 / 35%) 1px, transparent 0)
-    0 0 / 20px 20px !important;
+    0 0 / 20px 20px;
 }
 .light ::selection {
   background: #b5ecd6;
