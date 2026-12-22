@@ -17,9 +17,9 @@
     gap: 14px;
     width: min(100% - 4rem, 68rem);
     margin: 12px auto 0;
-    padding: 8px 20px;
+    padding: 6px 18px;
     border: 1px solid var(--bar-line);
-    border-radius: 20px;
+    border-radius: 17px;
     color: #fcfdff;
     background: #090a0bed;
     backdrop-filter: blur(20px);
@@ -48,12 +48,14 @@
     justify-self: start;
     max-width: 100%;
     text-align: left;
-    font-size: 1.25rem;
+    font-size: 1.0625rem;
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: -0.035em;
   }
   .site-brand svg {
+    width: 30px;
+    height: 30px;
     flex: none;
     color: var(--bar-accent);
   }
@@ -65,25 +67,25 @@
   .site-brand small {
     display: block;
     color: var(--bar-muted);
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
     letter-spacing: 0.015em;
     font-weight: 450;
-    margin-top: 3px;
+    margin-top: 1px;
   }
   .site-bar nav {
     position: relative;
     display: flex;
     border-radius: 100px;
     background: var(--bar-rail);
-    padding: 3px;
+    padding: 2px;
   }
   .portfolio-shell .site-bar nav button {
     position: relative;
-    min-height: 44px;
+    min-height: 38px;
     padding: 0 12px;
     border-radius: inherit;
     color: var(--bar-muted);
-    font-size: 1rem;
+    font-size: 0.875rem;
     transition:
       color 180ms,
       background 180ms;
@@ -113,7 +115,7 @@
     align-items: center;
     justify-content: center;
     border-radius: 100px;
-    height: 46px;
+    height: 40px;
     transition:
       background 180ms,
       color 180ms,
@@ -122,7 +124,8 @@
   .bar-actions a {
     color: var(--bar-accent);
     border: 1px solid color-mix(in srgb, var(--bar-accent) 65%, transparent);
-    padding: 0 20px;
+    padding: 0 16px;
+    font-size: 0.875rem;
     font-weight: 550;
     gap: 10px;
     white-space: nowrap;
@@ -135,7 +138,7 @@
     color: white;
   }
   .bar-actions button {
-    width: 46px;
+    width: 40px;
     border: 1px solid var(--bar-line);
   }
   .bar-actions button:hover {
@@ -150,7 +153,7 @@
   }
   .site-brand {
     gap: 8px;
-    font-size: 1.125rem;
+    font-size: 1rem;
   }
   .portfolio-shell .site-bar nav button {
     padding-inline: 8px;
@@ -176,6 +179,5 @@
   }
   .portfolio-shell .site-bar nav button {
     padding-inline: clamp(6px, 1vw, 10px);
-    font-size: 0.9375rem;
   }
 }
