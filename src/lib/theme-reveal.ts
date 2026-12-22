@@ -1,31 +1,9 @@
+import { createEffectCycle } from "./effect-cycle";
 import type { TransitionSettings } from "@/data/content";
 import { prefersReducedMotion } from "./gsap-motion";
 
 let active: ViewTransition | undefined;
-let cycle = "";
-let remaining: string[] = [];
-let lastEffect = "";
-
-function nextEffect({ effects, random }: TransitionSettings) {
-  const key = [random, ...effects].join(",");
-  if (key !== cycle) {
-    cycle = key;
-    remaining = [];
-    lastEffect = "";
-  }
-  if (effects.length === 1) return effects[0]!;
-  if (!random) {
-    const index = effects.findIndex((effect) => effect === lastEffect);
-    lastEffect = effects[(index + 1) % effects.length]!;
-    return lastEffect;
-  }
-  if (!remaining.length) remaining = [...effects];
-  // Exclude the previous effect even at the start of a fresh cycle.
-  const choices = remaining.filter((effect) => effect !== lastEffect);
-  lastEffect = choices[Math.floor(Math.random() * choices.length)]!;
-  remaining.splice(remaining.indexOf(lastEffect), 1);
-  return lastEffect;
-}
+const nextEffect = createEffectCycle<TransitionSettings["effects"][number]>();
 
 export function revealTheme(
   change: () => void,

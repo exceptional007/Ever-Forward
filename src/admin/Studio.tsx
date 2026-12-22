@@ -14,6 +14,8 @@ import {
   rotationDefaults,
   waveDefaults,
   themeEffects,
+  navEffects,
+  navbarDefaults,
   transitionDefaults,
   schema,
   type Content,
@@ -103,10 +105,20 @@ function Fields({
         )
           return null;
         const update = (v: unknown) => change({ ...row, [key]: v });
-        if (key === "transitions") {
-          const settings = value as Content["profile"]["transitions"];
-          const { effects, random, seconds } = settings;
-          const names = {
+        if (key === "transitions" || key === "navbar") {
+          const nav = key === "navbar";
+          const options: readonly string[] = nav ? navEffects : themeEffects;
+          const settings = value as Content["profile"]["transitions" | "navbar"];
+          const { effects, random, seconds } = settings as {
+            effects: string[];
+            random: boolean;
+            seconds: number;
+          };
+          const names: Record<string, string> = {
+            fade: "Fade",
+            left: "Wipe from left",
+            right: "Wipe from right",
+            iris: "Iris",
             reveal: "Circle",
             diagonal: "Diagonal wipe",
             curtains: "Curtains",
@@ -115,14 +127,18 @@ function Fields({
             zoom: "Zoom fade",
           };
           return (
-            <section key={key} className="wide wave-settings theme-settings">
-              <strong>Theme switching</strong>
+            <section
+              key={key}
+              aria-label={nav ? "Navbar transitions" : "Theme switching"}
+              className="wide wave-settings theme-settings"
+            >
+              <strong>{nav ? "Navbar transitions" : "Theme switching"}</strong>
               <p>
                 Select one animation to use every time, or choose several to cycle through in the
                 order shown.
               </p>
               <div className="fields">
-                {themeEffects.map((effect) => (
+                {options.map((effect) => (
                   <label className="check" key={effect}>
                     <input
                       type="checkbox"
@@ -131,7 +147,7 @@ function Fields({
                       onChange={(event) =>
                         update({
                           ...settings,
-                          effects: themeEffects.filter((item) =>
+                          effects: options.filter((item) =>
                             item === effect ? event.target.checked : effects.includes(item),
                           ),
                         })
@@ -148,26 +164,35 @@ function Fields({
                   checked={random && effects.length > 1}
                   onChange={(event) => update({ ...settings, random: event.target.checked })}
                 />
-                Shuffle selected animations
+                {nav ? "Shuffle navbar transitions" : "Shuffle selected animations"}
               </label>
               <label>
                 <span>
-                  Transition duration <output>{seconds.toFixed(1)} s</output>
+                  {nav ? "Navbar duration" : "Transition duration"}{" "}
+                  <output>{seconds.toFixed(nav ? 2 : 1)} s</output>
                 </span>
                 <input
                   type="range"
-                  aria-label="Transition duration"
-                  min="0.3"
-                  max="3"
-                  step="0.1"
+                  aria-label={nav ? "Navbar duration" : "Transition duration"}
+                  min={nav ? 0.2 : 0.3}
+                  max={nav ? 2 : 3}
+                  step={nav ? 0.02 : 0.1}
                   value={seconds}
                   aria-valuetext={seconds + " seconds"}
                   onChange={(event) => update({ ...settings, seconds: event.target.valueAsNumber })}
                 />
               </label>
-              <p>Shorter is faster. Use Preview to try switching themes before publishing.</p>
-              <button type="button" onClick={() => update(transitionDefaults)}>
-                Reset transitions
+              <p>
+                Shorter is faster.{" "}
+                {nav
+                  ? "Open Preview and choose a section in the navbar to test the fade and reveal."
+                  : "Use Preview to try switching themes before publishing."}
+              </p>
+              <button
+                type="button"
+                onClick={() => update(nav ? navbarDefaults : transitionDefaults)}
+              >
+                {nav ? "Reset navbar transitions" : "Reset transitions"}
               </button>
             </section>
           );

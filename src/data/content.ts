@@ -44,6 +44,21 @@ export const transitionDefaults: TransitionSettings = {
   seconds: 1.4,
 };
 
+export const navEffects = ["fade", "curtains", "left", "right", "iris"] as const;
+export type NavEffect = (typeof navEffects)[number];
+const navbarSchema = transitionSchema.extend({
+  effects: z
+    .array(z.enum(navEffects))
+    .min(1)
+    .transform((values) => [...new Set(values)]),
+  seconds: z.number().min(0.2).max(2),
+});
+export const navbarDefaults: z.infer<typeof navbarSchema> = {
+  effects: ["fade"],
+  random: false,
+  seconds: 0.54,
+};
+
 export const waveDefaults = { speed: 1, rotation: 1, intensity: 1 };
 const waveSettings = z.object({
   speed: z.number().min(0).max(3),
@@ -70,6 +85,7 @@ export const schema = z.object({
       avatar: image,
       wave: waveSettings.default(waveDefaults),
       transitions: transitionSchema.default(transitionDefaults),
+      navbar: navbarSchema.default(navbarDefaults),
       role: required,
       tagline: required,
       rotation: rotation.optional(),
