@@ -33,6 +33,7 @@ const url = z
   .string()
   .url()
   .regex(/^https:\/\//i, "Use an HTTPS URL");
+export const resumeUrl = url.trim();
 const image = z.union([url, z.string().regex(/^\/[\w./-]+$/), z.literal("")]);
 const list = z.array(required);
 const optionalLink = url.or(z.literal("")).optional();
@@ -52,7 +53,7 @@ export const schema = z.object({
       location: text,
       email: z.string().email(),
       phone: text,
-      resume: url,
+      resume: resumeUrl,
       socials: z.object({ github: url, linkedin: url, leetcode: url }),
     })
     .transform((profile) => ({

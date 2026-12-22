@@ -1,3 +1,4 @@
+import { PortraitWave } from "@/components/animations/PortraitWave";
 import { RotatingTagline } from "./RotatingTagline";
 import { previewImage } from "@/lib/preview-image";
 import { usePortfolio } from "@/data/content";
@@ -13,7 +14,20 @@ export function Hero() {
       </div>
       <div className="hero-composition">
         <div className="hero-intro">
-          <p className="hero-role">{profile.role}</p>
+          <div className="hero-role">
+            <p>{profile.role}</p>
+            <a
+              className="satniv-badge"
+              href="https://satniv.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Satniv Co-founder — visit Satniv (opens in a new tab)"
+            >
+              <img src="/satniv-wordmark.png" alt="Satniv" width="72" height="24" />
+              <span>Co-founder</span>
+              <ArrowUpRight size={16} aria-hidden />
+            </a>
+          </div>
           <h1 id="hero-heading">
             <span className="hero-line hero-line-primary">
               {profile.rotation.enabled ? (
@@ -55,31 +69,7 @@ export function Hero() {
           </div>
         </div>
         <figure className="portrait">
-          <svg
-            aria-hidden
-            className="portrait-wave"
-            viewBox="0 0 420 180"
-            preserveAspectRatio="none"
-            fill="none"
-          >
-            <g>
-              {Array.from({ length: 24 }, (_, i) => {
-                const amplitude = 60 - i * 5.2;
-                const segment = `c 70 ${-amplitude}, 140 ${-amplitude}, 210 0 s 140 ${amplitude}, 210 0`;
-                return (
-                  <path
-                    key={i}
-                    d={`M -420 ${58 + i * 2.8} ${segment} ${segment}`}
-                    stroke="currentColor"
-                    pathLength={880}
-                    strokeDasharray="0.4 4"
-                    strokeLinecap="round"
-                    strokeWidth="1.35"
-                  />
-                );
-              })}
-            </g>
-          </svg>
+          <PortraitWave />
           <img
             src={previewImage(profile.avatar)}
             alt={profile.name}

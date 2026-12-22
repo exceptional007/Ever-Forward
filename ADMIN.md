@@ -6,7 +6,7 @@ Run `npm ci` and `npm run dev`, then visit `/admin`. Use the verified owner's em
 
 Edit entries, change their order with the arrows, then use **Preview** and **Publish**. Drafts live in the current tab until publication. Publishing updates the connected Supabase project, including from local development. A newer revision in another tab prevents an accidental overwrite.
 
-Images upload immediately to public storage, even before publishing. Discarding edits leaves uploaded files in storage. Use PNG, WebP or JPEG up to 5 MB. The résumé link points to a separate document. The online résumé uses the published data.
+Images upload immediately to public storage, even before publishing. Discarding edits leaves uploaded files in storage. Use PNG, WebP or JPEG up to 5 MB. Under **Profile → CV · Google Drive link**, paste the PDF sharing URL, open it to check the document, then publish. Visitors need viewing access. The online résumé uses the published data.
 
 ## Project generator
 

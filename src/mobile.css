@@ -22,9 +22,6 @@
     padding-top: var(--header-height);
     padding-bottom: var(--tabs-height);
   }
-  .portfolio-shell > .pointer-events-none {
-    background: var(--phone-bg) !important;
-  }
   html.lenis .editorial-section,
   html.lenis .editorial-hero {
     scroll-margin-top: 0;
@@ -399,18 +396,16 @@
     text-align: center;
     text-wrap: balance;
   }
-  .company-line,
-  .work-stack,
   .stack-row > div,
   .contact-bottom > div,
   .minimal-footer {
     justify-content: center;
   }
-  .work-description,
-  .about-copy {
+  .work-description {
     max-width: 44ch;
     margin-inline: auto;
-    text-align: start;
+    font-size: 0.875rem;
+    line-height: 1.6;
   }
   .experience-row h3 {
     font-size: 1.1875rem;
@@ -426,11 +421,15 @@
     line-height: 1.5;
   }
   .work-stack {
-    gap: 6px;
-    margin-top: 12px;
+    display: block;
+    margin-top: 9px;
+    text-wrap: balance;
   }
-  .work-stack li,
   .work-stack > span {
+    display: inline-block;
+    vertical-align: middle;
+    max-width: calc(100% - 6px);
+    margin: 3px;
     padding: 5px 9px;
     background: var(--phone-fill);
     border: none;
@@ -445,7 +444,16 @@
     flex-direction: row;
     flex-wrap: wrap;
     justify-content: center;
-    column-gap: 16px;
+    gap: 4px 16px;
+    font-size: 0.75rem;
+  }
+  .company-line {
+    display: block;
+  }
+  .company-line img {
+    display: inline-block;
+    vertical-align: middle;
+    margin-inline-end: 10px;
   }
   .company-line,
   .education-list p,
@@ -510,8 +518,13 @@
   .about-layout {
     gap: 24px;
   }
-  .about-copy {
-    margin-top: 14px;
+  .about-note:empty {
+    display: none;
+  }
+  .about-copy,
+  .about-note {
+    max-width: 44ch;
+    margin: 14px auto 0;
     font-size: 0.875rem;
     line-height: 1.65;
   }

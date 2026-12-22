@@ -327,6 +327,8 @@
 @media (min-width: 48rem) {
   .portrait {
     align-items: center;
+  }
+  .light .portrait {
     background: radial-gradient(ellipse closest-side, #11ff991a, transparent);
   }
   .portrait-wave {
@@ -334,14 +336,14 @@
     height: 75%;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .portrait-wave g {
-    transform-box: view-box;
-    animation: portrait-flow 12s linear infinite;
-  }
-  @keyframes portrait-flow {
-    to { transform: translateX(100%); }
-  }
+.portrait-wave > :is(canvas, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portrait-wave canvas[data-ready] + svg {
+  display: none;
 }
 .portrait figcaption {
   display: flex;
@@ -943,4 +945,100 @@ html.theme-revealing * {
 }
 .light .editorial-hero h1 .hero-word {
   color: var(--emerald);
+}
+
+.header-glow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--header-height, 68px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.header-glow > div {
+  height: 100%;
+  background: radial-gradient(ellipse 53% 100% at 50% 0%, rgb(16 185 129 / 13%), transparent 100%);
+}
+.hero-role {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+.satniv-badge,
+.bar-actions a,
+.site-brand,
+.mobile-identity {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.bar-actions a,
+.site-brand,
+.mobile-identity {
+  --shine-edge: #11ff991c;
+  --shine-center: #94ffcf52;
+}
+.site-brand,
+.mobile-identity {
+  border-radius: 8px;
+}
+.light :is(.site-brand, .mobile-identity, .bar-actions a) {
+  --shine-edge: #00a97114;
+  --shine-center: #00bf803d;
+}
+.satniv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  color: #fafafa;
+  background: #151515;
+  border: 1px solid #ff5c2466;
+  border-radius: 9px;
+  font: 500 14px/1.25 var(--font-sans);
+  transition: border-color 180ms, box-shadow 180ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.satniv-badge, .site-brand, .mobile-identity, .bar-actions a)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 32%,
+      var(--shine-edge, #ff85451a) 43%,
+      var(--shine-center, #ffe3c947) 50%,
+      var(--shine-edge, #ff85451a) 57%,
+      transparent 68%
+    );
+    animation: badge-shine 5s ease-in-out infinite;
+  }
+  @keyframes badge-shine {
+    0%, 18% {
+      transform: translateX(-100%);
+    }
+    48%, 100% {
+      transform: translateX(100%);
+    }
+  }
+}
+.satniv-badge span {
+  border-left: 1px solid #ffffff38;
+  padding-left: 10px;
+}
+.satniv-badge svg {
+  color: #ff5c24;
+}
+.satniv-badge:is(:hover, :focus-visible) {
+  border-color: #ff5c24;
+  box-shadow: 0 0 18px #ff5c2426;
+}
+@media (width < 48rem) {
+  .hero-role {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
 }
