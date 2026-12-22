@@ -31,10 +31,8 @@
   color: #083b2c;
 }
 .light .portfolio-shell header {
-  background: rgb(250 253 251 / 94%);
   color: var(--forest);
   border-color: var(--rule);
-  backdrop-filter: blur(16px);
 }
 .light header button {
   color: var(--forest);
