@@ -1,9 +1,9 @@
 /* Light palette shared by the canvas, dialogs and phone navigation. */
 :root.light {
   color-scheme: light;
-  --paper: #fafcfb;
+  --paper: #fff;
   --forest: #10251f;
-  --slate: #50635c;
+  --slate: #40534c;
   --emerald: #007452;
   --pine: #00563e;
   --mint-wash: #e2f5ed;
@@ -20,10 +20,6 @@
 .light .portfolio-shell {
   background: var(--paper);
   color: var(--forest);
-}
-.light .portfolio-shell {
-  background: #fff radial-gradient(circle at 1px 1px, rgb(0 0 0 / 35%) 1px, transparent 0)
-    0 0 / 20px 20px;
 }
 .light ::selection {
   background: #b5ecd6;
@@ -60,16 +56,17 @@
 .light .contact-editorial h2 span,
 .light .editorial-heading .eyebrow,
 .light .about-layout > div > .eyebrow,
-.light .contact-editorial > .eyebrow,
-.light .outcome-list li:before,
-.light .work-result,
 .light .hero-role,
 .light .proof-strip strong {
   color: var(--emerald);
 }
+.light .proof-strip > div {
+  background: white;
+  box-shadow: 0 4px 16px #173c3008;
+}
 .light .hero-role,
 .light .editorial-heading .eyebrow {
-  font-weight: 600;
+  font-weight: 680;
 }
 .light
   :is(
@@ -78,19 +75,6 @@
     .hero-caption,
     .hero-baseline,
     .proof-strip span,
-    .work-description,
-    .experience-date,
-    .company-line,
-    .work-stack,
-    .stack-row h3,
-    .award-rank small,
-    .cert-line,
-    .about-copy,
-    .about-note,
-    .education-list p,
-    .education-list small,
-    .contact-bottom,
-    .minimal-footer,
     .hero-social
   ) {
   color: var(--slate);
@@ -125,20 +109,6 @@
   opacity: 0.58;
 }
 
-.light .stack-row span {
-  color: var(--forest) !important;
-}
-.light .stack-row > div > div {
-  border-color: var(--rule) !important;
-  background: white !important;
-}
-.light .minimal-footer,
-.light .contact-email {
-  border-color: var(--rule);
-}
-.light .cert-line strong {
-  color: var(--forest);
-}
 .light .work-item {
   box-shadow:
     0 6px 24px #153f3009,
@@ -149,17 +119,15 @@
   background: var(--mint-wash);
   border-color: #8acbb1;
   color: var(--pine);
-  font-weight: 600;
+  font-weight: 680;
 }
 .light .project-tech li {
   color: #2f5145;
 }
-.light .project-stage {
-  background: radial-gradient(ellipse at 80% 0%, #b8f5df, transparent 85%), #398b76;
+.light .project-stage, .light .project-showcase {
+  background: radial-gradient(ellipse at 75% 0%, #d5ffec, transparent 85%), #91cbb8;
 }
-.light .project-stage:before {
-  background-image: radial-gradient(#07584238 0.8px, transparent 1px);
-}
+.light .project-art {filter:brightness(.52);}
 .light .project-more {
   color: var(--pine);
   background: white;
@@ -189,20 +157,11 @@
   .light .hero-role {
     margin-bottom: 16px;
   }
-  .light .proof-strip > div:not(:first-child) {
-    padding-left: 12px;
-  }
 }
 @media (width < 48rem) {
   .light .editorial-actions .text-action {
     background: white;
     border-color: #bdd5ca;
-  }
-  .light .proof-strip {
-    background: white;
-    border: 1px solid var(--rule);
-    border-radius: 18px;
-    box-shadow: 0 5px 18px #173c3006;
   }
 }
 

@@ -45,7 +45,7 @@
     border: 1px solid var(--phone-line, #8886);
     background: var(--phone-bg, var(--paper, #101112));
     color: var(--phone-ink, inherit);
-    font-weight: 600;
+    font-weight: 680;
   }
   #cv[data-reading="true"] .cv-toolbar {
     position: sticky;

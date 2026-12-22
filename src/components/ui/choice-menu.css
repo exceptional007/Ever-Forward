@@ -38,9 +38,7 @@
     0 16px 48px #0004,
     0 3px 10px #0001;
   transform-origin: var(--radix-select-content-transform-origin);
-  font:
-    500 14px/1.4 system-ui,
-    sans-serif;
+  font: 600 14px/1.4 var(--font-sans);
 }
 .light .choice-menu.category {
   --surface: white;
@@ -76,9 +74,7 @@
 }
 .choice-number,
 .choice-count {
-  font:
-    12px/1.4 ui-monospace,
-    monospace;
+  font: 510 12px/1.4 var(--font-mono);
   color: var(--detail);
 }
 .choice-count,

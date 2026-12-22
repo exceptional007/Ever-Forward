@@ -72,3 +72,42 @@ test("AI copy requires all fields and cannot replace manual data", async (t) => 
     result[key] = prev;
   }
 });
+
+test("3D drafts accept bounded shapes and reject unsupported geometry", async (t) => {
+  const box = ["box", 0, 0, 0, 2, 1, 0.5, 0, 1];
+  const model = { name: "Train", parts: [box] };
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ choices: [{ message: { content: JSON.stringify(model) } }] }),
+  );
+  assert.deepEqual(await writeDraft({}, {}, true), model);
+  for (const invalid of [
+    [],
+    Array(21).fill(box),
+    [["other", ...box.slice(1)]],
+    [[...box.slice(0, 8), 7]],
+  ]) {
+    model.parts = invalid;
+    await assert.rejects(writeDraft({}, {}, true));
+  }
+});
+
+test("model generation uses project text and requires owner access", async (t) => {
+  let owner = false;
+  const visualOnly = { title: "Weather", description: "A rainfall map", tagline: "", tags: [] };
+  const artwork = { name: "Cloud", parts: [["ball", 0, 0, 0, 1, 1, 1, 0, 0]] };
+  const request = () =>
+    new Request("https://example.org/analyze", {
+      method: "POST",
+      headers: { Authorization: "Bearer test" },
+      body: JSON.stringify({ visualOnly }),
+    });
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    if (url.includes("portfolio_owner")) return Response.json(owner ? [{ uid: "test" }] : []);
+    assert.deepEqual(JSON.parse(JSON.parse(options.body).messages[1].content), visualOnly);
+    return Response.json({ choices: [{ message: { content: JSON.stringify(artwork) } }] });
+  });
+  const env = { GROQ_API_KEY: "test" };
+  assert.equal((await analyze(request(), env)).status, 403);
+  owner = true;
+  assert.deepEqual(await (await analyze(request(), env)).json(), { artwork });
+});

@@ -70,7 +70,7 @@
     max-width: 100%;
     text-align: left;
     font-size: 1.0625rem;
-    font-weight: 600;
+    font-weight: 680;
     line-height: 1.25;
     letter-spacing: -0.035em;
   }
@@ -90,7 +90,7 @@
     color: var(--bar-muted);
     font-size: 0.75rem;
     letter-spacing: 0.015em;
-    font-weight: 450;
+    font-weight: 575;
     margin-top: 1px;
   }
   .site-bar nav {
@@ -129,7 +129,7 @@
     display: flex;
     align-items: center;
     justify-self: end;
-    gap: 16px;
+    gap: 10px;
   }
   .bar-actions :is(a, button) {
     display: flex;
@@ -147,7 +147,7 @@
     border: 1px solid color-mix(in srgb, var(--bar-accent) 65%, transparent);
     padding: 0 16px;
     font-size: 0.875rem;
-    font-weight: 550;
+    font-weight: 640;
     gap: 10px;
     white-space: nowrap;
   }
@@ -205,3 +205,6 @@
     padding-inline: clamp(6px, 1vw, 10px);
   }
 }
+
+.site-bar .bar-actions .theme-switch { color: var(--bar-accent); background:var(--bar-rail); }
+@media (48rem <= width < 54rem){ .bar-actions { gap:6px; } .bar-actions a { padding-inline:10px; } }

@@ -1,3 +1,4 @@
+import { Metrics } from "./Metrics";
 import { PortraitWave } from "@/components/animations/PortraitWave";
 import { RotatingTagline } from "./RotatingTagline";
 import { previewImage } from "@/lib/preview-image";
@@ -5,7 +6,7 @@ import { usePortfolio } from "@/data/content";
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 
 export function Hero() {
-  const { profile, stats } = usePortfolio();
+  const { profile } = usePortfolio();
   return (
     <section id="hero" className="editorial-hero" aria-labelledby="hero-heading">
       <div className="hero-topline">
@@ -69,7 +70,7 @@ export function Hero() {
           </div>
         </div>
         <figure className="portrait">
-          <PortraitWave />
+          <PortraitWave settings={profile.wave} />
           <img
             src={previewImage(profile.avatar)}
             alt={profile.name}
@@ -88,14 +89,7 @@ export function Hero() {
           SCROLL TO EXPLORE <ArrowDownRight size={15} />
         </a>
       </div>
-      <div className="proof-strip">
-        {stats.map(({ value, label }) => (
-          <div key={label}>
-            <strong>{value}</strong>
-            <span>{label}</span>
-          </div>
-        ))}
-      </div>
+      <Metrics />
     </section>
   );
 }

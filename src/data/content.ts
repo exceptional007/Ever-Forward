@@ -1,3 +1,4 @@
+import { visual } from "./project-visual";
 import { createContext, useContext } from "react";
 import { z } from "zod";
 import * as initial from "./portfolio";
@@ -27,6 +28,45 @@ const rotation = z.object({
   seconds: z.number().min(0.5).max(30),
 });
 
+export const themeEffects = ["reveal", "diagonal", "curtains", "tide", "diamond", "zoom"] as const;
+const transitionSchema = z.object({
+  effects: z
+    .array(z.enum(themeEffects))
+    .min(1)
+    .transform((values) => Array.from(new Set(values))),
+  random: z.boolean(),
+  seconds: z.number().min(0.3).max(3),
+});
+export type TransitionSettings = z.infer<typeof transitionSchema>;
+export const transitionDefaults: TransitionSettings = {
+  effects: [...themeEffects],
+  random: true,
+  seconds: 1.4,
+};
+
+export const navEffects = ["fade", "curtains", "left", "right", "iris"] as const;
+export type NavEffect = (typeof navEffects)[number];
+const navbarSchema = transitionSchema.extend({
+  effects: z
+    .array(z.enum(navEffects))
+    .min(1)
+    .transform((values) => [...new Set(values)]),
+  seconds: z.number().min(0.2).max(2),
+});
+export const navbarDefaults: z.infer<typeof navbarSchema> = {
+  effects: ["fade"],
+  random: false,
+  seconds: 0.54,
+};
+
+export const waveDefaults = { speed: 1, rotation: 1, intensity: 1 };
+const waveSettings = z.object({
+  speed: z.number().min(0).max(3),
+  rotation: z.number().min(0).max(2),
+  intensity: z.number().min(0).max(2),
+});
+export type WaveSettings = z.infer<typeof waveSettings>;
+
 const text = z.string().max(10000);
 const required = text.trim().min(1);
 const url = z
@@ -43,6 +83,9 @@ export const schema = z.object({
       name: required,
       initials: required,
       avatar: image,
+      wave: waveSettings.default(waveDefaults),
+      transitions: transitionSchema.default(transitionDefaults),
+      navbar: navbarSchema.default(navbarDefaults),
       role: required,
       tagline: required,
       rotation: rotation.optional(),
@@ -67,6 +110,7 @@ export const schema = z.object({
     .array(
       z.object({
         slug: required,
+        visual: visual.optional(),
         title: required,
         period: text,
         tagline: text,

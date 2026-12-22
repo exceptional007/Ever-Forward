@@ -1,3 +1,10 @@
+import { NavbarPreview } from "./NavbarPreview";
+import { StudioArt } from "./StudioArt";
+import { icons } from "./studio-icons";
+import { PanelsTopLeft, ArrowUpRight, CloudUpload } from "lucide-react";
+import { SymbolEditor } from "./SymbolEditor";
+import { artwork } from "@/data/project-visual";
+import { PortraitWave } from "@/components/animations/PortraitWave";
 import { ChoiceMenu } from "@/components/ui/ChoiceMenu";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Trash2, Plus, Eye, LogOut, Sparkles } from "lucide-react";
@@ -6,6 +13,11 @@ import {
   PortfolioContext,
   resumeUrl,
   rotationDefaults,
+  waveDefaults,
+  themeEffects,
+  navEffects,
+  navbarDefaults,
+  transitionDefaults,
   schema,
   type Content,
 } from "@/data/content";
@@ -85,9 +97,150 @@ function Fields({
   return (
     <div className="fields">
       {Object.entries(row).map(([key, value]) => {
-        if (value === undefined || key === "slug" || key === "icon" || key === "resume")
+        if (
+          value === undefined ||
+          key === "visual" ||
+          key === "slug" ||
+          key === "icon" ||
+          key === "resume"
+        )
           return null;
         const update = (v: unknown) => change({ ...row, [key]: v });
+        if (key === "transitions" || key === "navbar") {
+          const nav = key === "navbar";
+          const options: readonly string[] = nav ? navEffects : themeEffects;
+          const settings = value as Content["profile"]["transitions" | "navbar"];
+          const { effects, random, seconds } = settings as {
+            effects: string[];
+            random: boolean;
+            seconds: number;
+          };
+          const names: Record<string, string> = {
+            fade: "Fade",
+            left: "Wipe from left",
+            right: "Wipe from right",
+            iris: "Iris",
+            reveal: "Circle",
+            diagonal: "Diagonal wipe",
+            curtains: "Curtains",
+            tide: "Rising tide",
+            diamond: "Diamond",
+            zoom: "Zoom fade",
+          };
+          return (
+            <section
+              key={key}
+              aria-label={nav ? "Navbar transitions" : "Theme switching"}
+              className="wide wave-settings theme-settings"
+            >
+              <strong>{nav ? "Navbar transitions" : "Theme switching"}</strong>
+              <p>
+                Select one animation to use every time, or choose several to cycle through in the
+                order shown.
+              </p>
+              <div className="fields">
+                {options.map((effect) => (
+                  <label className="check" key={effect}>
+                    <input
+                      type="checkbox"
+                      checked={effects.includes(effect)}
+                      disabled={effects.length === 1 && effects.includes(effect)}
+                      onChange={(event) =>
+                        update({
+                          ...settings,
+                          effects: options.filter((item) =>
+                            item === effect ? event.target.checked : effects.includes(item),
+                          ),
+                        })
+                      }
+                    />
+                    {names[effect]}
+                  </label>
+                ))}
+              </div>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  disabled={effects.length === 1}
+                  checked={random && effects.length > 1}
+                  onChange={(event) => update({ ...settings, random: event.target.checked })}
+                />
+                {nav ? "Shuffle navbar transitions" : "Shuffle selected animations"}
+              </label>
+              {nav && (
+                <NavbarPreview settings={settings as Content["profile"]["navbar"]} names={names} />
+              )}
+              <label>
+                <span>
+                  {nav ? "Navbar duration" : "Transition duration"}{" "}
+                  <output>{seconds.toFixed(nav ? 2 : 1)} s</output>
+                </span>
+                <input
+                  type="range"
+                  aria-label={nav ? "Navbar duration" : "Transition duration"}
+                  min={nav ? 0.2 : 0.3}
+                  max={nav ? 2 : 3}
+                  step={nav ? 0.02 : 0.1}
+                  value={seconds}
+                  aria-valuetext={seconds + " seconds"}
+                  onChange={(event) => update({ ...settings, seconds: event.target.valueAsNumber })}
+                />
+              </label>
+              <p>
+                Shorter is faster.{" "}
+                {nav
+                  ? "Changing the duration replays the last effect. Publish to save your settings."
+                  : "Use Preview to try switching themes before publishing."}
+              </p>
+              <button
+                type="button"
+                onClick={() => update(nav ? navbarDefaults : transitionDefaults)}
+              >
+                {nav ? "Reset navbar transitions" : "Reset transitions"}
+              </button>
+            </section>
+          );
+        }
+        if (key === "wave") {
+          const wave = value as Content["profile"]["wave"];
+          return (
+            <section key={key} className="wide wave-settings">
+              <strong>3D portrait waves</strong>
+              <p>
+                Adjust the wave behind your photo. Set speed to zero to freeze it or intensity to
+                zero to hide it.
+              </p>
+              <div className="fields">
+                <div className="wave-preview">
+                  <PortraitWave settings={wave} />
+                </div>
+                <div>
+                  {(["speed", "rotation", "intensity"] as const).map((field) => (
+                    <label key={field}>
+                      <span>
+                        {field[0]!.toUpperCase() + field.slice(1)}{" "}
+                        <output>{Math.round(wave[field] * 100)}%</output>
+                      </span>
+                      <input
+                        type="range"
+                        aria-label={field}
+                        min={0}
+                        max={field === "speed" ? 3 : 2}
+                        step={0.05}
+                        value={wave[field]}
+                        aria-valuetext={Math.round(wave[field] * 100) + "%"}
+                        onChange={(e) => update({ ...wave, [field]: e.target.valueAsNumber })}
+                      />
+                    </label>
+                  ))}
+                </div>
+              </div>
+              <button type="button" onClick={() => update(waveDefaults)}>
+                Reset waves
+              </button>
+            </section>
+          );
+        }
         if (key === "rotation") {
           const settings = value as Content["profile"]["rotation"];
           return (
@@ -304,10 +457,59 @@ export default function Studio({
     report(issue.path.join(" / ") + " — " + issue.message);
     return undefined;
   }
+  type Project = Content["projects"][number];
+  async function createArt(entry: Project) {
+    if (!client) throw Error("Sign in to generate a model.");
+    const { data } = await client.auth.getSession();
+    const response = await fetch("/.netlify/functions/analyze", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + data.session?.access_token,
+      },
+      body: JSON.stringify({
+        visualOnly: {
+          title: entry.title.trim().slice(0, 180),
+          tagline: entry.tagline.slice(0, 500),
+          description: entry.description.slice(0, 1800),
+          tags: entry.tags
+            .filter((t) => t.trim())
+            .slice(0, 12)
+            .map((t) => t.slice(0, 180)),
+        },
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw Error(result.error || "Could not generate model.");
+    return artwork.parse(result.artwork);
+  }
+  function generateArt() {
+    if (!project) return;
+    run(async () => {
+      report("Designing a 3D model…");
+      const generated = await createArt(project);
+      update({ ...project, visual: { ...project.visual, generated, model: undefined } });
+      report("3D model ready. Review it before publishing.");
+    });
+  }
   function publish() {
     const content = validate();
     if (!content || !client) return;
     run(async () => {
+      const existing = new Set(saved.content.projects.map((p) => p.slug));
+      const pending = content.projects.filter(
+        (p) => !existing.has(p.slug) && !p.visual?.model && !p.visual?.generated,
+      );
+      const fallback: string[] = [];
+      for (const entry of pending) {
+        report("Designing a 3D model for " + entry.title + "…");
+        try {
+          entry.visual = { ...entry.visual, generated: await createArt(entry) };
+        } catch {
+          fallback.push(entry.title);
+        }
+      }
+      if (pending.length) setDraft(content);
       const revision = saved.revision + 1;
       const { error, data } = await client
         .from("portfolio")
@@ -323,7 +525,13 @@ export default function Studio({
         );
       setSaved({ content, revision });
       setDraft(content);
-      report("Published. Open the site to see your changes.");
+      report(
+        fallback.length
+          ? "Published with automatic presets for " +
+              fallback.join(", ") +
+              ". AI was unavailable. You can retry Generate 3D model."
+          : "Published. Open the site to see your changes.",
+      );
     });
   }
   function generate(coverOnly = false) {
@@ -351,7 +559,15 @@ export default function Studio({
         throw Error("Project analysis requires the Vite dev server or Netlify Functions.");
       const result = await res.json();
       if (!res.ok) throw Error(result.error);
-      const fields = coverOnly ? {} : generatedProject.parse(result.draft);
+      const generated = artwork.safeParse(result.draft?.artwork);
+      const fields = coverOnly
+        ? {}
+        : {
+            ...generatedProject.parse(result.draft),
+            ...(generated.success
+              ? { visual: { ...project.visual, generated: generated.data } }
+              : {}),
+          };
       report("Capturing and saving the landing page…");
       try {
         const image = await storeImage(await captureCover(result.cover));
@@ -370,6 +586,13 @@ export default function Studio({
       }
     });
   }
+  const keys = Object.keys(sections) as Section[];
+  function changeSection(key: Section) {
+    select(key);
+    pick(0);
+    report("");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
   if (preview)
     return (
       <>
@@ -385,9 +608,9 @@ export default function Studio({
     <div className="studio">
       <header>
         <a href="/" target="_blank" rel="noreferrer">
-          Portfolio ↗
+          <PanelsTopLeft /> Studio <ArrowUpRight />
         </a>
-        <span>
+        <span className={dirty ? "status pending" : "status"}>
           {client
             ? dirty
               ? "Unpublished changes"
@@ -399,7 +622,7 @@ export default function Studio({
           Preview
         </button>
         <button className="primary" disabled={!dirty || busy || !client} onClick={publish}>
-          Publish
+          <CloudUpload /> Publish
         </button>
         <button
           aria-label="Sign out"
@@ -416,44 +639,59 @@ export default function Studio({
       </header>
       <fieldset disabled={busy} className="workspace">
         <aside>
-          <strong>Studio</strong>
-          {(Object.keys(sections) as Section[]).map((k) => (
-            <button
-              key={k}
-              aria-current={k === section}
-              onClick={() => {
-                select(k);
-                pick(0);
-                report("");
-              }}
-            >
-              {sections[k]}
-              <span>{k !== "profile" && draft[k].length}</span>
-            </button>
-          ))}
+          <div className="studio-kicker">Workspace</div>
+          {keys.map((k) => {
+            const Icon = icons[k];
+            return (
+              <button key={k} aria-current={section === k} onClick={() => changeSection(k)}>
+                <Icon />
+                {sections[k]}
+                {k !== "profile" && <span>{draft[k].length}</span>}
+              </button>
+            );
+          })}
+          <a href="/" target="_blank" rel="noreferrer">
+            View portfolio <ArrowUpRight />
+          </a>
         </aside>
+        <div className="section-picker">
+          <ChoiceMenu
+            disabled={busy}
+            variant="entry"
+            label="Switch section"
+            value={section}
+            onChange={(k) => changeSection(k as Section)}
+            options={keys.map((k) => ({ value: k, label: sections[k] }))}
+          />
+        </div>
         <main>
-          <div className="strip">
+          <div className="masthead">
+            <StudioArt kind={section} />
+            <div className="studio-kicker">
+              Content editor &nbsp; / &nbsp; 0{keys.indexOf(section) + 1}
+            </div>
             <h1>{sections[section]}</h1>
-            {dirty && (
-              <button
-                onClick={() => {
-                  if (confirm("Discard all unpublished changes?")) {
-                    setDraft(saved.content);
-                    pick(0);
-                    report("");
-                  }
-                }}
-              >
-                Discard all
-              </button>
-            )}
-            {section !== "profile" && (
-              <button onClick={add}>
-                <Plus />
-                Add
-              </button>
-            )}
+            <div className="mast-actions">
+              {dirty && (
+                <button
+                  onClick={() => {
+                    if (confirm("Discard all unpublished changes?")) {
+                      setDraft(saved.content);
+                      pick(0);
+                      report("");
+                    }
+                  }}
+                >
+                  Discard all
+                </button>
+              )}
+              {section !== "profile" && (
+                <button onClick={add}>
+                  <Plus />
+                  Add
+                </button>
+              )}
+            </div>
           </div>
           {section === "profile" && (
             <section aria-label="CV document">
@@ -528,8 +766,8 @@ export default function Studio({
               <strong>Project generator</strong>
               <p>
                 Groq uses public GitHub and site text to write your portfolio entry. Thum.io
-                captures the live page for the cover. Generate replaces the copy and image, keeping
-                Period and Role unchanged.
+                captures the landing page. Generate updates the copy, cover and AI model, keeping
+                manual model choices, Period and Role unchanged.
               </p>
               <Fields
                 row={{ github: "", live: "", demo: "", ...project.links }}
@@ -547,6 +785,14 @@ export default function Studio({
                 Capture cover
               </button>
             </section>
+          )}
+          {project && (
+            <SymbolEditor
+              project={project}
+              connected={!!client}
+              onChange={(visual) => update({ ...project, visual })}
+              generate={generateArt}
+            />
           )}
           {item ? (
             <Fields
