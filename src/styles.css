@@ -336,14 +336,14 @@
     height: 75%;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .portrait-wave g {
-    transform-box: view-box;
-    animation: portrait-flow 12s linear infinite;
-  }
-  @keyframes portrait-flow {
-    to { transform: translateX(100%); }
-  }
+.portrait-wave > :is(canvas, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portrait-wave canvas[data-ready] + svg {
+  display: none;
 }
 .portrait figcaption {
   display: flex;
