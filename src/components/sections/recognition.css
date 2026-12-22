@@ -1,0 +1,219 @@
+#achievements {
+  --honor-edge: #ffffff1c;
+  --honor-text: #f6fcfa;
+  --honor-muted: #b8c7c1;
+  --honor-accent: #37efae;
+  --honor-card: #0a0e0d;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+.light #achievements {
+  --honor-edge: #d6e5df;
+  --honor-text: #10251f;
+  --honor-muted: #435950;
+  --honor-accent: #007452;
+  --honor-card: white;
+}
+.recognition-collection {
+  border: 1px solid var(--honor-edge);
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--honor-card);
+  --inset: clamp(20px, 2.1vw, 32px);
+}
+.recognition-collection:only-child {
+  grid-column: 1/-1;
+}
+.recognition-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 14px var(--inset);
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse 53% 110% at 85% 52%, #12db9230, transparent);
+}
+.recognition-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    circle at calc(100% - 87px) 50%,
+    transparent 0 14px,
+    #15b98230 15px,
+    transparent 16px 24px
+  );
+  mask-image: linear-gradient(to left, #000, transparent 58%);
+}
+.recognition-banner .eyebrow {
+  font: 560 0.77rem var(--font-mono);
+  letter-spacing: 0.065em;
+  color: var(--honor-accent);
+}
+.recognition-banner h2 {
+  font: 660 clamp(1.65rem, 2.8vw, 2.45rem)/1.15 var(--font-display);
+  letter-spacing: -0.055em;
+  margin-top: 8px;
+  color: var(--honor-text);
+}
+.recognition-art {
+  display: grid;
+  place-items: center;
+  width: clamp(95px, 10vw, 136px);
+  aspect-ratio: 1;
+  flex: none;
+  color: var(--honor-accent);
+}
+.recognition-art > * {
+  grid-area: 1/1;
+}
+.recognition-art canvas {
+  width: 100%;
+  min-width: 0;
+  filter: drop-shadow(0 9px 8px #003e3045);
+}
+.recognition-art canvas[data-ready] + svg {
+  display: none;
+}
+.award-row {
+  border-top: 1px solid var(--honor-edge);
+  transition: background 0.3s;
+}
+.award-row button,
+.award-row > .recognition-label {
+  padding: 23px var(--inset);
+}
+.award-row button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  color: var(--honor-text);
+}
+#achievements .award-row button:focus-visible {
+  outline-offset: -4px;
+}
+.award-row button svg {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  color: var(--honor-muted);
+  border-radius: 50%;
+  border: 1px solid var(--honor-edge);
+  transition:
+    transform 0.36s,
+    background 0.3s,
+    color 0.3s;
+}
+.award-row:has([aria-expanded="true"]) {
+  background: #13cb8709;
+}
+.award-row button[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+  color: var(--honor-card);
+  background: var(--honor-accent);
+}
+.recognition-label {
+  display: grid;
+  min-width: 0;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.recognition-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font: 550 0.79rem/1.45 var(--font-mono);
+  color: var(--honor-muted);
+}
+.recognition-meta span:first-child {
+  color: var(--honor-accent);
+}
+.recognition-name {
+  font: 630 clamp(1.1rem, 1.5vw, 1.32rem)/1.3 var(--font-display);
+  letter-spacing: -0.025em;
+  color: var(--honor-text);
+  text-wrap: pretty;
+}
+.recognition-detail {
+  height: 0;
+  overflow: hidden;
+}
+.recognition-detail p {
+  color: var(--honor-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  padding: 0 var(--inset) 24px;
+}
+@media (hover: hover) {
+  .award-row:has(button):hover {
+    background: #14de9310;
+  }
+  .award-row button[aria-expanded="false"]:hover svg {
+    color: var(--honor-accent);
+    border-color: currentColor;
+  }
+}
+@media (width<57rem) {
+  #achievements {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recognition-banner h2 {
+    font-size: clamp(1.5rem, 6.4vw, 2.25rem);
+  }
+  .recognition-art {
+    width: clamp(76px, 23vw, 128px);
+  }
+}
+@media (width<48rem) {
+  .recognition-collection {
+    --inset: clamp(14px, 4.5vw, 22px);
+    border-radius: 21px;
+  }
+  .recognition-banner {
+    padding-block: 16px;
+  }
+  .recognition-banner .eyebrow {
+    font-size: 0.67rem;
+  }
+  .recognition-banner::before {
+    background-position: 32px center;
+  }
+  .award-row button,
+  .award-row > .recognition-label {
+    padding-block: 18px;
+    gap: 10px;
+  }
+  .recognition-meta {
+    font-size: 0.725rem;
+    gap: 4px 10px;
+  }
+  .recognition-label {
+    gap: 7px;
+  }
+  .recognition-detail p {
+    font-size: 0.94rem;
+    padding-bottom: 18px;
+  }
+  .award-row button svg {
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .award-row,
+  .award-row button svg {
+    transition: none;
+  }
+}

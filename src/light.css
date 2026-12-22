@@ -77,8 +77,6 @@
     .hero-caption,
     .hero-baseline,
     .proof-strip span,
-    .award-rank small,
-    .cert-line,
     .about-copy,
     .about-note,
     .education-list p,
@@ -122,9 +120,6 @@
 .light .minimal-footer,
 .light .contact-email {
   border-color: var(--rule);
-}
-.light .cert-line strong {
-  color: var(--forest);
 }
 .light .work-item {
   box-shadow:
