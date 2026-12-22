@@ -2,6 +2,31 @@ import { createContext, useContext } from "react";
 import { z } from "zod";
 import * as initial from "./portfolio";
 
+const words = [
+  "Innovative",
+  "Smarter",
+  "Advanced",
+  "Adaptive",
+  "Autonomous",
+  "Next-Gen",
+  "Cognitive",
+  "Scalable",
+  "Future-Ready",
+  "Transformative",
+  "Ingenious",
+  "Purpose-Driven",
+];
+
+export const rotationDefaults = { words, seconds: 2 };
+const rotation = z.object({
+  enabled: z.boolean(),
+  words: z
+    .array(z.string().trim().min(1).max(40))
+    .min(1, "Enter at least one word.")
+    .transform((values) => [...new Set(values)]),
+  seconds: z.number().min(0.5).max(30),
+});
+
 const text = z.string().max(10000);
 const required = text.trim().min(1);
 const url = z
@@ -12,22 +37,31 @@ const image = z.union([url, z.string().regex(/^\/[\w./-]+$/), z.literal("")]);
 const list = z.array(required);
 const optionalLink = url.or(z.literal("")).optional();
 export const schema = z.object({
-  profile: z.object({
-    name: required,
-    initials: required,
-    avatar: image,
-    role: required,
-    tagline: required,
-    summary: required,
-    longSummary: text,
-    focus: text,
-    availability: text,
-    location: text,
-    email: z.string().email(),
-    phone: text,
-    resume: url,
-    socials: z.object({ github: url, linkedin: url, leetcode: url }),
-  }),
+  profile: z
+    .object({
+      name: required,
+      initials: required,
+      avatar: image,
+      role: required,
+      tagline: required,
+      rotation: rotation.optional(),
+      summary: required,
+      longSummary: text,
+      focus: text,
+      availability: text,
+      location: text,
+      email: z.string().email(),
+      phone: text,
+      resume: url,
+      socials: z.object({ github: url, linkedin: url, leetcode: url }),
+    })
+    .transform((profile) => ({
+      ...profile,
+      rotation: profile.rotation ?? {
+        ...rotationDefaults,
+        enabled: /^building intelligent systems\.?$/i.test(profile.tagline),
+      },
+    })),
   projects: z
     .array(
       z.object({

@@ -1,30 +1,37 @@
 import { useEffect, useState } from "react";
-import { navSections } from "@/data/portfolio";
 
-/** Observes section elements and returns the id currently in view. */
-export function useActiveSection() {
-  const [active, setActive] = useState<string>(navSections[0].id);
-
+export function useActiveSection(currentView: "home" | "cv") {
+  const [active, setActive] = useState("hero");
   useEffect(() => {
-    const elements = navSections
-      .map((s) => document.getElementById(s.id))
-      .filter((el): el is HTMLElement => Boolean(el));
-
-    if (!elements.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.25, 0.6, 1] },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (currentView === "cv") {
+        setActive("cv");
+        return;
+      }
+      const line = Math.min(window.innerHeight * 0.35, 210);
+      const atBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = Array.from(document.querySelectorAll("main section[id]"))
+        .reverse()
+        .find((section) => atBottom || section.getBoundingClientRect().top <= line);
+      setActive(current?.id ?? "hero");
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [currentView]);
   return active;
 }

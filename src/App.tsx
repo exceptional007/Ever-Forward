@@ -1,3 +1,4 @@
+import { useActiveSection } from "@/hooks/use-active-section";
 import { usePortfolioNavigation } from "@/hooks/use-portfolio-navigation";
 import { MotionCanvas } from "@/components/animations/MotionCanvas";
 import { lazy, Suspense, useState } from "react";
@@ -42,6 +43,7 @@ function App({ fallback = false }: { fallback?: boolean }) {
   const { open, setOpen } = useCommandPalette();
   const { view, main, navigate: handleNavigate } = usePortfolioNavigation();
 
+  const active = useActiveSection(view);
   return (
     <ThemeProvider>
       <TooltipProvider delayDuration={150}>
@@ -67,14 +69,14 @@ function App({ fallback = false }: { fallback?: boolean }) {
               {/* Desktop Navigation Header */}
               <Navbar
                 onOpenPalette={() => setOpen(true)}
-                currentView={view}
+                active={active}
                 onNavigate={handleNavigate}
               />
 
               {/* Mobile navigation */}
               <MobileNav
                 onChat={() => setChatOpen(true)}
-                currentView={view}
+                active={active}
                 onNavigate={handleNavigate}
                 onOpenPalette={() => setOpen(true)}
               />

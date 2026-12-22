@@ -354,7 +354,7 @@ export const Resume = memo(function Resume() {
               </div>
 
               <div className="hidden md:block relative size-16 sm:size-20 shrink-0 rounded-xl border border-white/15 bg-[#101012] overflow-hidden shadow-md">
-                <div className="absolute inset-0 flex items-center justify-center font-mono text-sm font-bold text-[#fcfdff]">
+                <div className="absolute inset-0 hidden items-center justify-center font-mono text-sm font-bold text-[#fcfdff]">
                   {profile.initials}
                 </div>
                 <img
@@ -362,7 +362,9 @@ export const Resume = memo(function Resume() {
                   alt={profile.name}
                   className="relative z-10 size-full object-cover"
                   onError={(e) => {
-                    (e.target as HTMLElement).style.display = "none";
+                    e.currentTarget.style.display = "none";
+                    const fallback = e.currentTarget.previousElementSibling;
+                    if (fallback instanceof HTMLElement) fallback.style.display = "flex";
                   }}
                 />
               </div>

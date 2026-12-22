@@ -10,9 +10,11 @@ Images upload immediately to public storage, even before publishing. Discarding 
 
 ## Project generator
 
-In **Projects → Add**, enter a public GitHub repository URL and a public HTTPS deployment without query parameters. The generator reads repository metadata, languages, README and server-rendered page content. It does not run site scripts. Review the draft, especially on JavaScript-only sites where only page metadata may be visible. Supply the project screenshot, dates and personal role yourself.
+In **Projects → Add**, enter a public GitHub repository and a public HTTPS landing page without query parameters. **Generate draft and cover** uses GitHub metadata, languages, README and server-rendered page text to draft the title, headline, description, features, challenge, stack and tags. Period and Role stay manual. Check the facts before publishing, especially for JavaScript-only sites.
 
-The Vite development server and Netlify Function handle generation. A static build alone cannot run it. Set `GROQ_API_KEY` in .env.local for development and in the Netlify Functions environment for production. Optionally set `GROQ_MODEL`. With a key, public project excerpts are sent to Groq. If the model is unavailable, the generator extracts text directly. Keep server keys out of VITE variables.
+The browser sends the public deployment URL to Thum.io for a rendered screenshot and saves the cover in public Supabase storage. Review the preview for loading screens, sign-in prompts or cookie banners. **Capture cover** retries without changing the text. You can also upload a replacement.
+
+Use the Vite development server or Netlify Functions. Set GROQ_API_KEY in .env.local and the Netlify Functions environment, optionally GROQ_MODEL. Public excerpts go to Groq. A failed AI request leaves the draft untouched. Keep keys out of VITE variables.
 
 ## Supabase
 

@@ -31,10 +31,8 @@
   color: #083b2c;
 }
 .light .portfolio-shell header {
-  background: rgb(250 253 251 / 94%);
   color: var(--forest);
   border-color: var(--rule);
-  backdrop-filter: blur(16px);
 }
 .light header button {
   color: var(--forest);
@@ -46,23 +44,6 @@
 .light header .theme-switch:hover {
   background: var(--mint-wash);
 }
-.light header .nav-search,
-.light header .nav-resume {
-  border: 1px solid var(--rule);
-  background: white;
-  border-radius: 9px;
-  color: var(--forest);
-}
-.light header .nav-resume {
-  color: var(--pine);
-  background: var(--mint-wash);
-  border-color: #a8d9c4;
-}
-.light header .nav-resume:hover,
-.light header .nav-search:hover {
-  border-color: var(--emerald);
-}
-.light header .brand-dot,
 .light .availability-dot {
   background: #009568;
   box-shadow: 0 0 0 4px #079f6819;
@@ -144,15 +125,7 @@
   color: #008963;
   opacity: 0.58;
 }
-.light .portrait img {
-  position: relative;
-  outline: 3px solid white;
-  outline-offset: -2px;
-  box-shadow:
-    0 0 0 1px #abdbc5,
-    0 12px 32px #10433019;
-  filter: none;
-}
+
 .light .stack-row span {
   color: var(--forest) !important;
 }
@@ -193,26 +166,9 @@
   background: white;
 }
 @media (min-width: 48rem) {
-  .light .portrait {
-    align-items: center;
-  }
-  .light .portrait img {
-    width: 90%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-  }
-  .light .portrait-wave {
-    display: block;
-    position: absolute;
-    width: 150%;
-    height: 75%;
-    opacity: 0.36;
-    mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
-  }
   .light .editorial-actions > a {
     border-radius: 12px;
     padding: 14px 20px;
-    font-size: 14px;
   }
   .light .editorial-actions .text-action {
     border: 1px solid #c4d9cf;
@@ -229,18 +185,10 @@
     padding: 10px;
   }
   .light .hero-caption {
-    font-size: 16px;
     margin-top: 20px;
   }
   .light .hero-role {
-    font-size: 15px;
     margin-bottom: 16px;
-  }
-  .light .hero-baseline {
-    font-size: 13px;
-  }
-  .light .proof-strip span {
-    font-size: 13px;
   }
   .light .proof-strip > div:not(:first-child) {
     padding-left: 12px;

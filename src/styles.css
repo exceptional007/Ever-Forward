@@ -310,13 +310,38 @@
   justify-content: center;
 }
 .portrait img {
-  width: 100%;
-  aspect-ratio: 4/5;
+  position: relative;
+  width: 90%;
+  aspect-ratio: 1;
   height: auto;
   object-fit: cover;
-  filter: grayscale(1);
-  border-radius: 2px;
-  background: #101012;
+  border-radius: 50%;
+}
+.portrait-wave {
+  position: absolute;
+  pointer-events: none;
+  color: #11ff99;
+  opacity: 0.55;
+  mask-image: linear-gradient(90deg, transparent, #000 26%, #000 74%, transparent);
+}
+@media (min-width: 48rem) {
+  .portrait {
+    align-items: center;
+    background: radial-gradient(ellipse closest-side, #11ff991a, transparent);
+  }
+  .portrait-wave {
+    width: 150%;
+    height: 75%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-wave g {
+    transform-box: view-box;
+    animation: portrait-flow 12s linear infinite;
+  }
+  @keyframes portrait-flow {
+    to { transform: translateX(100%); }
+  }
 }
 .portrait figcaption {
   display: flex;
@@ -685,9 +710,33 @@ html.lenis body {
   }
 }
 
-.editorial-section summary {
+.editorial-section summary,
+.studio .password summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 44px;
   cursor: pointer;
-  display: list-item;
+  list-style: none;
+}
+:is(.editorial-section, .studio .password) summary::-webkit-details-marker {
+  display: none;
+}
+:is(.editorial-section, .studio .password) summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 7px 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  color: var(--emerald, #70e9ba);
+  transition: transform 180ms ease;
+}
+:is(.editorial-section details, .studio .password)[open] > summary::after {
+  transform: translateY(4px) rotate(225deg);
 }
 .editorial-section,
 .editorial-hero {
@@ -796,4 +845,102 @@ html.theme-revealing * {
 }
 .light .section-skeleton [class*="bg-"] {
   background: #dae8e1;
+}
+
+/* Desktop reading sizes. Keep the phone layout and display headings independent. */
+@media screen and (min-width: 48rem) {
+  body {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .eyebrow,
+  .section-note,
+  .hero-baseline a,
+  .work-stack,
+  .education-list small,
+  .minimal-footer,
+  #cv .text-2xs {
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+  }
+  .experience-date,
+  .hero-baseline,
+  .proof-strip span,
+  .stack-row .text-xs,
+  .about-note {
+    font-size: 0.9375rem;
+  }
+  .hero-role,
+  .editorial-actions a,
+  .company-line,
+  .stack-row h3,
+  .cert-line,
+  .contact-bottom,
+  .education-list p,
+  #cv :is(.text-xs, .text-sm),
+  [cmdk-item],
+  [cmdk-input] {
+    font-size: 1rem;
+  }
+  .hero-caption,
+  .work-description,
+  .about-copy,
+  .award-row summary,
+  .cert-line summary,
+  #cv article h3 {
+    font-size: clamp(1.0625rem, 1.3vw, 1.125rem);
+    line-height: 1.65;
+  }
+  .about-copy {
+    max-width: 46ch;
+  }
+  .award-row {
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+  }
+  .education-list h3 {
+    font-size: 1.25rem;
+  }
+  .experience-row h3 {
+    font-size: 1.75rem;
+  }
+  #cv > .max-w-3xl {
+    max-width: 58rem;
+  }
+  #cv article {
+    overflow-wrap: anywhere;
+  }
+  #cv article h3 {
+    white-space: normal;
+  }
+  #cv .cv-project p {
+    -webkit-line-clamp: unset;
+  }
+  #cv article .text-xs {
+    line-height: 1.6;
+  }
+  .chat-window {
+    width: 23rem;
+    height: min(30rem, 85dvh);
+  }
+  .chat-window :is(.chat-prompt, p, .chat-latest, .chat-own, .chat-reply),
+  .chat-hint {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .chat-window :is(.chat-title, input) {
+    font-size: 1rem;
+  }
+  .chat-window input {
+    min-height: 2.375rem;
+  }
+}
+
+.editorial-hero h1 .hero-word {
+  display: block;
+  color: #11ff99;
+  overflow-wrap: anywhere;
+  line-height: 1.12;
+}
+.light .editorial-hero h1 .hero-word {
+  color: var(--emerald);
 }

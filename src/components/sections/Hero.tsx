@@ -1,3 +1,4 @@
+import { RotatingTagline } from "./RotatingTagline";
 import { previewImage } from "@/lib/preview-image";
 import { usePortfolio } from "@/data/content";
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
@@ -15,7 +16,9 @@ export function Hero() {
           <p className="hero-role">{profile.role}</p>
           <h1 id="hero-heading">
             <span className="hero-line hero-line-primary">
-              {profile.tagline.endsWith(".") ? (
+              {profile.rotation.enabled ? (
+                <RotatingTagline />
+              ) : profile.tagline.endsWith(".") ? (
                 <>
                   {profile.tagline.slice(0, -1)}
                   <span className="hero-period">.</span>
@@ -54,27 +57,34 @@ export function Hero() {
         <figure className="portrait">
           <svg
             aria-hidden
-            className="portrait-wave md:hidden"
+            className="portrait-wave"
             viewBox="0 0 420 180"
             preserveAspectRatio="none"
             fill="none"
           >
-            {Array.from({ length: 24 }, (_, i) => (
-              <path
-                key={i}
-                d={`M -10 ${52 + i * 4} C 65 ${188 - i * 6}, 98 ${8 + i * 3}, 205 89 S 340 ${191 - i * 6}, 430 ${35 + i * 4}`}
-                stroke="currentColor"
-                strokeDasharray="0.4 4"
-                strokeLinecap="round"
-                strokeWidth="1.35"
-              />
-            ))}
+            <g>
+              {Array.from({ length: 24 }, (_, i) => {
+                const amplitude = 60 - i * 5.2;
+                const segment = `c 70 ${-amplitude}, 140 ${-amplitude}, 210 0 s 140 ${amplitude}, 210 0`;
+                return (
+                  <path
+                    key={i}
+                    d={`M -420 ${58 + i * 2.8} ${segment} ${segment}`}
+                    stroke="currentColor"
+                    pathLength={880}
+                    strokeDasharray="0.4 4"
+                    strokeLinecap="round"
+                    strokeWidth="1.35"
+                  />
+                );
+              })}
+            </g>
           </svg>
           <img
             src={previewImage(profile.avatar)}
             alt={profile.name}
             width="420"
-            height="520"
+            height="420"
             fetchPriority="high"
           />
         </figure>

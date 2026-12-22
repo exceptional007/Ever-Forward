@@ -1,7 +1,9 @@
+import { ChoiceMenu } from "@/components/ui/ChoiceMenu";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Trash2, Plus, Eye, LogOut, Sparkles } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { PortfolioContext, schema, type Content } from "@/data/content";
+import { PortfolioContext, rotationDefaults, schema, type Content } from "@/data/content";
+import { captureCover, generatedProject } from "./project-generator";
 import App from "@/App";
 
 const sections = {
@@ -79,8 +81,58 @@ function Fields({
     <div className="fields">
       {Object.entries(row).map(([key, value]) => {
         if (value === undefined || key === "slug" || key === "icon") return null;
-        const title = labels[key] ?? key[0]!.toUpperCase() + key.slice(1);
         const update = (v: unknown) => change({ ...row, [key]: v });
+        if (key === "rotation") {
+          const settings = value as Content["profile"]["rotation"];
+          return (
+            <section className="wide" key={key}>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={settings.enabled}
+                  onChange={(e) => update({ ...settings, enabled: e.target.checked })}
+                />
+                <strong>Rotating tagline</strong>
+              </label>
+              <p>
+                {settings.enabled
+                  ? "The hero shows “Building … Systems.” in place of your headline. The list starts at the top, then shuffles."
+                  : "Your headline is shown as written. Turn on rotation to use the words below."}
+              </p>
+              <div className="fields">
+                <label>
+                  Rotating words · one per line
+                  <textarea
+                    rows={6}
+                    value={settings.words.join("\n")}
+                    onChange={(e) => update({ ...settings, words: e.target.value.split("\n") })}
+                  />
+                </label>
+                <div>
+                  <label>
+                    Seconds per word
+                    <input
+                      type="number"
+                      min={0.5}
+                      max={30}
+                      step="0.1"
+                      value={Number.isFinite(settings.seconds) ? settings.seconds : ""}
+                      onChange={(e) => update({ ...settings, seconds: e.target.valueAsNumber })}
+                    />
+                  </label>
+                  <p>0.5–30 seconds before each transition. Use Preview to check the pace.</p>
+                  <button
+                    type="button"
+                    onClick={() => update({ ...settings, ...rotationDefaults })}
+                  >
+                    Restore default words and speed
+                  </button>
+                </div>
+              </div>
+            </section>
+          );
+        }
+        const title = labels[key] ?? key[0]!.toUpperCase() + key.slice(1);
         const media = ["logo", "image", "avatar"].includes(key);
         const long = [
           "description",
@@ -124,7 +176,7 @@ function Fields({
           <label key={key} className={media || long ? "wide" : ""}>
             {title}
             {media && (
-              <span className="upload">
+              <span className={key === "image" ? "upload cover" : "upload"}>
                 {value && <img alt="" src={String(value)} />}
                 <input
                   type="file"
@@ -213,17 +265,18 @@ export default function Studio({
       setBusy(false);
     }
   }
+  async function storeImage(file: File) {
+    if (!client) throw Error("Connect Supabase for uploads.");
+    if (file.size > 5242880 || !["image/jpeg", "image/webp", "image/png"].includes(file.type))
+      throw Error("Choose a PNG, JPEG or WebP up to 5 MB.");
+    const bucket = client.storage.from("portfolio-images");
+    const path = crypto.randomUUID() + "." + file.type.split("/")[1];
+    const { error } = await bucket.upload(path, file);
+    if (error) throw Error(error.message);
+    return bucket.getPublicUrl(path).data.publicUrl;
+  }
   function upload(file: File) {
-    return run(async () => {
-      if (!client) throw Error("Connect Supabase for uploads.");
-      if (file.size > 5242880 || !["image/jpeg", "image/webp", "image/png"].includes(file.type))
-        throw Error("Choose a PNG, JPEG or WebP up to 5 MB.");
-      const bucket = client.storage.from("portfolio-images");
-      const path = crypto.randomUUID() + "." + file.type.split("/")[1];
-      const { error } = await bucket.upload(path, file);
-      if (error) throw Error(error.message);
-      return bucket.getPublicUrl(path).data.publicUrl;
-    });
+    return run(() => storeImage(file));
   }
   function validate() {
     const parsed = schema.safeParse(
@@ -266,9 +319,14 @@ export default function Studio({
       report("Published. Open the site to see your changes.");
     });
   }
-  function generate() {
+  function generate(coverOnly = false) {
     if (!project || !client) return;
     run(async () => {
+      report(
+        coverOnly
+          ? "Checking the landing page…"
+          : "Writing your project from GitHub and the live page…",
+      );
       const { data } = await client.auth.getSession();
       const res = await fetch("/.netlify/functions/analyze", {
         method: "POST",
@@ -276,14 +334,33 @@ export default function Studio({
           "Content-Type": "application/json",
           Authorization: "Bearer " + data.session?.access_token,
         },
-        body: JSON.stringify(project.links),
+        body: JSON.stringify({
+          github: project.links.github?.trim(),
+          live: project.links.live?.trim(),
+          coverOnly,
+        }),
       });
       if (!res.headers.get("content-type")?.includes("application/json"))
         throw Error("Project analysis requires the Vite dev server or Netlify Functions.");
       const result = await res.json();
       if (!res.ok) throw Error(result.error);
-      update({ ...project, ...result.draft });
-      report(result.note + " Review before publishing.");
+      const fields = coverOnly ? {} : generatedProject.parse(result.draft);
+      report("Capturing and saving the landing page…");
+      try {
+        const image = await storeImage(await captureCover(result.cover));
+        update({ ...project, ...fields, image });
+        report(
+          coverOnly
+            ? "Cover updated. Review before publishing."
+            : result.note + " Cover saved. Review before publishing.",
+        );
+      } catch {
+        if (!coverOnly) update({ ...project, ...fields });
+        report(
+          (coverOnly ? "" : "AI text ready. ") +
+            "Couldn’t save the cover. Try Capture cover or upload an image.",
+        );
+      }
     });
   }
   if (preview)
@@ -373,23 +450,23 @@ export default function Studio({
           </div>
           {section !== "profile" && rows.length > 0 && (
             <div className="strip">
-              <select
-                aria-label="Choose entry"
-                value={index}
-                onChange={(e) => {
-                  pick(Number(e.target.value));
+              <ChoiceMenu
+                variant="entry"
+                label="Choose entry"
+                disabled={busy}
+                value={String(index)}
+                onChange={(value) => {
+                  pick(Number(value));
                   report("");
                 }}
-              >
-                {rows.map((r, i) => (
-                  <option key={i} value={i}>
-                    {i + 1}.{" "}
-                    {(["title", "category", "role", "school", "label"]
+                options={rows.map((r, i) => ({
+                  value: String(i),
+                  label:
+                    (["title", "category", "role", "school", "label"]
                       .map((k) => (r as Row)[k])
-                      .find(Boolean) as string) || "Untitled"}
-                  </option>
-                ))}
-              </select>
+                      .find(Boolean) as string) || "Untitled",
+                }))}
+              />
               <button aria-label="Move up" disabled={!index} onClick={() => move(index - 1)}>
                 <ArrowUp />
               </button>
@@ -417,8 +494,9 @@ export default function Studio({
             <section>
               <strong>Project generator</strong>
               <p>
-                Enter a public GitHub repository and deployed site. Public source text may be sent
-                to Groq. Generate replaces the written fields in this draft.
+                Groq uses public GitHub and site text to write your portfolio entry. Thum.io
+                captures the live page for the cover. Generate replaces the copy and image, keeping
+                Period and Role unchanged.
               </p>
               <Fields
                 row={{ github: "", live: "", demo: "", ...project.links }}
@@ -427,10 +505,13 @@ export default function Studio({
               />
               <button
                 disabled={!client || !project.links.github || !project.links.live}
-                onClick={generate}
+                onClick={() => generate()}
               >
                 <Sparkles />
-                Generate draft
+                Generate draft and cover
+              </button>
+              <button disabled={!client || !project.links.live} onClick={() => generate(true)}>
+                Capture cover
               </button>
             </section>
           )}
@@ -493,7 +574,7 @@ export default function Studio({
       </fieldset>
       {(message || busy) && (
         <div className="notice" role="status">
-          {busy ? "Working…" : message}
+          {message || "Working…"}
         </div>
       )}
     </div>
