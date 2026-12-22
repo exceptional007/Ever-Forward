@@ -369,11 +369,9 @@
     font-weight: 680;
     margin-top: 6px;
   }
-  .stack-row,
   .about-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-  .stack-row,
   .mobile-cert-title,
   .about-layout,
   .contact-editorial,
@@ -381,7 +379,6 @@
     text-align: center;
     text-wrap: balance;
   }
-  .stack-row > div,
   .contact-bottom > div,
   .minimal-footer {
     justify-content: center;
@@ -397,22 +394,6 @@
   .education-list p,
   .about-note {
     font-size: 0.875rem;
-  }
-  .stack-row {
-    gap: 12px;
-    padding: 18px 0;
-  }
-  .stack-row h3 {
-    font-size: 0.875rem;
-    padding: 0;
-  }
-  .stack-row > div > div {
-    border-radius: 9px !important;
-    max-width: 100%;
-  }
-  .stack-row span {
-    font-size: 0.75rem;
-    white-space: normal;
   }
   .award-row {
     grid-template-columns: 1fr auto;

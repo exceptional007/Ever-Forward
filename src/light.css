@@ -77,7 +77,6 @@
     .hero-caption,
     .hero-baseline,
     .proof-strip span,
-    .stack-row h3,
     .award-rank small,
     .cert-line,
     .about-copy,
@@ -120,13 +119,6 @@
   opacity: 0.58;
 }
 
-.light .stack-row span {
-  color: var(--forest) !important;
-}
-.light .stack-row > div > div {
-  border-color: var(--rule) !important;
-  background: white !important;
-}
 .light .minimal-footer,
 .light .contact-email {
   border-color: var(--rule);
