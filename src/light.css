@@ -21,10 +21,12 @@
   background: var(--paper);
   color: var(--forest);
 }
+.light .portfolio-shell {
+  display: flow-root;
+}
 .light .portfolio-shell > .pointer-events-none {
-  background:
-    radial-gradient(ellipse 60% 500px at 78% 270px, #dff6eb, transparent 80%),
-    linear-gradient(#f1faf6, var(--paper) 780px) !important;
+  background: #fff radial-gradient(circle at 1px 1px, rgb(0 0 0 / 35%) 1px, transparent 0)
+    0 0 / 20px 20px !important;
 }
 .light ::selection {
   background: #b5ecd6;
@@ -195,10 +197,6 @@
   }
 }
 @media (width < 48rem) {
-  .light .portfolio-shell > .pointer-events-none {
-    background:
-      radial-gradient(ellipse 85% 235px at 50% 140px, #d8f6e8, transparent 95%), var(--paper) !important;
-  }
   .light .editorial-actions .text-action {
     background: white;
     border-color: #bdd5ca;

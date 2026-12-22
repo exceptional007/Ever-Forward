@@ -952,19 +952,24 @@ html.theme-revealing * {
   gap: 12px 18px;
 }
 .satniv-badge,
+.bar-actions a,
 .site-brand,
 .mobile-identity {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
+.bar-actions a,
 .site-brand,
 .mobile-identity {
   --shine-edge: #11ff991c;
   --shine-center: #94ffcf52;
+}
+.site-brand,
+.mobile-identity {
   border-radius: 8px;
 }
-.light :is(.site-brand, .mobile-identity) {
+.light :is(.site-brand, .mobile-identity, .bar-actions a) {
   --shine-edge: #00a97114;
   --shine-center: #00bf803d;
 }
@@ -981,7 +986,7 @@ html.theme-revealing * {
   transition: border-color 180ms, box-shadow 180ms;
 }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.satniv-badge, .site-brand, .mobile-identity)::before {
+  :is(.satniv-badge, .site-brand, .mobile-identity, .bar-actions a)::before {
     content: "";
     position: absolute;
     inset: 0;
