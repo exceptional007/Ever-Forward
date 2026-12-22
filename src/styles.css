@@ -479,79 +479,6 @@
   text-align: right;
   font-size: 9px;
 }
-.work-description {
-  font-size: 13px;
-  color: #a1a4a5;
-  line-height: 1.7;
-  margin: 10px 0;
-}
-.work-result {
-  font-size: 11px;
-  color: #11ff99;
-  margin: 12px 0;
-}
-.work-stack {
-  display: flex;
-  gap: 8px 14px;
-  flex-wrap: wrap;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: #a1a4a5;
-  margin-top: 14px;
-}
-.work-stack li,
-.work-stack > span {
-  border-bottom: 1px solid var(--ef-line);
-  padding-bottom: 4px;
-}
-.experience-row {
-  display: grid;
-  grid-template-columns: 1fr 2.2fr;
-  gap: 30px;
-  padding: 30px 0;
-  border-top: 1px solid var(--ef-line);
-}
-.experience-date {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: #a1a4a5;
-}
-.company-line {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: #a1a4a5;
-}
-.company-line img {
-  object-fit: contain;
-  border-radius: 4px;
-}
-.experience-row h3 {
-  font-size: 24px;
-  letter-spacing: -0.03em;
-  margin-top: 12px;
-}
-.outcome-list {
-  display: grid;
-  gap: 10px;
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 18px 0;
-}
-.outcome-list li {
-  padding-left: 15px;
-  position: relative;
-}
-.outcome-list li:before {
-  content: "↗";
-  position: absolute;
-  left: 0;
-  color: #11ff99;
-}
 .stack-row {
   display: grid;
   grid-template-columns: 170px 1fr;
@@ -921,14 +848,12 @@ html.theme-revealing * {
   .eyebrow,
   .section-note,
   .hero-baseline a,
-  .work-stack,
   .education-list small,
   .minimal-footer,
   #cv .text-2xs {
     font-size: 0.875rem;
     letter-spacing: 0.04em;
   }
-  .experience-date,
   .hero-baseline,
   .proof-strip span,
   .stack-row .text-xs,
@@ -937,7 +862,6 @@ html.theme-revealing * {
   }
   .hero-role,
   .editorial-actions a,
-  .company-line,
   .stack-row h3,
   .cert-line,
   .contact-bottom,
@@ -948,7 +872,6 @@ html.theme-revealing * {
     font-size: 1rem;
   }
   .hero-caption,
-  .work-description,
   .about-copy,
   .award-row summary,
   .cert-line summary,
@@ -965,9 +888,7 @@ html.theme-revealing * {
   .education-list h3 {
     font-size: 1.25rem;
   }
-  .experience-row h3 {
-    font-size: 1.75rem;
-  }
+
   #cv > .max-w-3xl {
     max-width: 58rem;
   }

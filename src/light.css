@@ -57,8 +57,6 @@
 .light .editorial-heading .eyebrow,
 .light .about-layout > div > .eyebrow,
 .light .contact-editorial > .eyebrow,
-.light .outcome-list li:before,
-.light .work-result,
 .light .hero-role,
 .light .proof-strip strong {
   color: var(--emerald);
@@ -79,10 +77,6 @@
     .hero-caption,
     .hero-baseline,
     .proof-strip span,
-    .work-description,
-    .experience-date,
-    .company-line,
-    .work-stack,
     .stack-row h3,
     .award-rank small,
     .cert-line,
