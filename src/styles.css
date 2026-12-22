@@ -952,6 +952,9 @@ html.theme-revealing * {
   gap: 12px 18px;
 }
 .satniv-badge {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -962,6 +965,32 @@ html.theme-revealing * {
   border-radius: 9px;
   font: 500 14px/1.25 var(--font-sans);
   transition: border-color 180ms, box-shadow 180ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .satniv-badge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 32%,
+      #ff85451a 43%,
+      #ffe3c947 50%,
+      #ff85451a 57%,
+      transparent 68%
+    );
+    animation: satniv-shine 5s ease-in-out infinite;
+  }
+  @keyframes satniv-shine {
+    0%, 18% {
+      transform: translateX(-100%);
+    }
+    48%, 100% {
+      transform: translateX(100%);
+    }
+  }
 }
 .satniv-badge span {
   border-left: 1px solid #ffffff38;

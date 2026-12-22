@@ -410,11 +410,6 @@
     font-size: 0.875rem;
     line-height: 1.6;
   }
-  .about-copy {
-    max-width: 44ch;
-    margin-inline: auto;
-    text-align: start;
-  }
   .experience-row h3 {
     font-size: 1.1875rem;
     line-height: 1.22;
@@ -526,8 +521,13 @@
   .about-layout {
     gap: 24px;
   }
-  .about-copy {
-    margin-top: 14px;
+  .about-note:empty {
+    display: none;
+  }
+  .about-copy,
+  .about-note {
+    max-width: 44ch;
+    margin: 14px auto 0;
     font-size: 0.875rem;
     line-height: 1.65;
   }
