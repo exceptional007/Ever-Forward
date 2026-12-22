@@ -622,6 +622,7 @@ export const navSections = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Work" },
   { id: "skills", label: "Stack" },
+  { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
   { id: "cv", label: "Resume" },
 ] as const;

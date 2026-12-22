@@ -27,48 +27,14 @@ const sections = [
 ] as const;
 
 type MobileNavProps = {
-  currentView: "home" | "cv";
+  active: string;
   onNavigate: (id: string) => void;
   onOpenPalette: () => void;
   onChat: () => void;
 };
 
-export function MobileNav({ currentView, onNavigate, onOpenPalette, onChat }: MobileNavProps) {
+export function MobileNav({ active, onNavigate, onOpenPalette, onChat }: MobileNavProps) {
   const { profile } = usePortfolio();
-  const [active, setActive] = useState("hero");
-  useEffect(() => {
-    const phone = window.matchMedia("(width < 48rem)");
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (!phone.matches) return;
-      if (currentView === "cv") {
-        setActive("cv");
-        return;
-      }
-      const line = Math.min(window.innerHeight * 0.35, 210);
-      const atBottom =
-        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      const current = Array.from(document.querySelectorAll("main section[id]"))
-        .reverse()
-        .find((section) => atBottom || section.getBoundingClientRect().top <= line);
-      setActive(current?.id ?? "hero");
-    };
-    const schedule = () => {
-      if (!frame && phone.matches) frame = requestAnimationFrame(update);
-    };
-    const resize = new ResizeObserver(schedule);
-    resize.observe(document.body);
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    schedule();
-    return () => {
-      cancelAnimationFrame(frame);
-      resize.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, [currentView]);
   const secondary = sections.find(([id]) => id === active);
   const [open, setOpen] = useState(false);
   // Wait for the sheet to release the page scroll lock before measuring a destination.

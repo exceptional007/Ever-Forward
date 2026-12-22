@@ -46,23 +46,6 @@
 .light header .theme-switch:hover {
   background: var(--mint-wash);
 }
-.light header .nav-search,
-.light header .nav-resume {
-  border: 1px solid var(--rule);
-  background: white;
-  border-radius: 9px;
-  color: var(--forest);
-}
-.light header .nav-resume {
-  color: var(--pine);
-  background: var(--mint-wash);
-  border-color: #a8d9c4;
-}
-.light header .nav-resume:hover,
-.light header .nav-search:hover {
-  border-color: var(--emerald);
-}
-.light header .brand-dot,
 .light .availability-dot {
   background: #009568;
   box-shadow: 0 0 0 4px #079f6819;

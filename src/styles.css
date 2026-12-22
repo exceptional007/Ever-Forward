@@ -834,8 +834,7 @@ html.theme-revealing * {
   .work-stack,
   .education-list small,
   .minimal-footer,
-  #cv .text-2xs,
-  header .nav-search span {
+  #cv .text-2xs {
     font-size: 0.875rem;
     letter-spacing: 0.04em;
   }
@@ -854,7 +853,6 @@ html.theme-revealing * {
   .contact-bottom,
   .education-list p,
   #cv :is(.text-xs, .text-sm),
-  header .nav-resume,
   [cmdk-item],
   [cmdk-input] {
     font-size: 1rem;
@@ -907,22 +905,7 @@ html.theme-revealing * {
   .chat-window :is(.chat-title, input) {
     font-size: 1rem;
   }
-  .chat-window input,
-  header .nav-resume,
-  header .nav-search {
+  .chat-window input {
     min-height: 2.375rem;
-  }
-}
-@media screen and (min-width: 60rem) {
-  .portfolio-shell header .text-sm {
-    font-size: 1rem;
-  }
-}
-@media screen and (48rem <= width < 60rem) {
-  .portfolio-shell header nav {
-    gap: 0.875rem;
-  }
-  .portfolio-shell header .nav-search {
-    padding-inline: 0.5rem;
   }
 }
