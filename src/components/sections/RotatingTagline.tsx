@@ -1,25 +1,17 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap-motion";
-
-const words = [
-  "Innovative",
-  "Smarter",
-  "Advanced",
-  "Adaptive",
-  "Autonomous",
-  "Next-Gen",
-  "Cognitive",
-  "Scalable",
-  "Future-Ready",
-  "Transformative",
-  "Ingenious",
-  "Purpose-Driven",
-];
+import { usePortfolio } from "@/data/content";
 
 export function RotatingTagline() {
+  const {
+    profile: {
+      rotation: { words, seconds },
+    },
+  } = usePortfolio();
   const word = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
+    if (words.length < 2) return;
     const element = word.current!;
     const text = element.firstChild as Text;
     const media = gsap.matchMedia();
@@ -35,7 +27,7 @@ export function RotatingTagline() {
       };
       const cycle = gsap
         .timeline({ repeat: -1, paused: true })
-        .to(element, { yPercent: -28, opacity: 0, duration: 0.2, ease: "power2.in" }, 2)
+        .to(element, { yPercent: -28, opacity: 0, duration: 0.2, ease: "power2.in" }, seconds)
         .call(advance)
         .fromTo(
           element,
@@ -52,7 +44,7 @@ export function RotatingTagline() {
       };
     });
     return () => media.revert();
-  }, []);
+  }, [words, seconds]);
 
   return (
     <>

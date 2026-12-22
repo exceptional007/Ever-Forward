@@ -2,7 +2,7 @@ import { ChoiceMenu } from "@/components/ui/ChoiceMenu";
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Trash2, Plus, Eye, LogOut, Sparkles } from "lucide-react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { PortfolioContext, schema, type Content } from "@/data/content";
+import { PortfolioContext, rotationDefaults, schema, type Content } from "@/data/content";
 import { captureCover, generatedProject } from "./project-generator";
 import App from "@/App";
 
@@ -81,8 +81,58 @@ function Fields({
     <div className="fields">
       {Object.entries(row).map(([key, value]) => {
         if (value === undefined || key === "slug" || key === "icon") return null;
-        const title = labels[key] ?? key[0]!.toUpperCase() + key.slice(1);
         const update = (v: unknown) => change({ ...row, [key]: v });
+        if (key === "rotation") {
+          const settings = value as Content["profile"]["rotation"];
+          return (
+            <section className="wide" key={key}>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={settings.enabled}
+                  onChange={(e) => update({ ...settings, enabled: e.target.checked })}
+                />
+                <strong>Rotating tagline</strong>
+              </label>
+              <p>
+                {settings.enabled
+                  ? "The hero shows “Building … Systems.” in place of your headline. The list starts at the top, then shuffles."
+                  : "Your headline is shown as written. Turn on rotation to use the words below."}
+              </p>
+              <div className="fields">
+                <label>
+                  Rotating words · one per line
+                  <textarea
+                    rows={6}
+                    value={settings.words.join("\n")}
+                    onChange={(e) => update({ ...settings, words: e.target.value.split("\n") })}
+                  />
+                </label>
+                <div>
+                  <label>
+                    Seconds per word
+                    <input
+                      type="number"
+                      min={0.5}
+                      max={30}
+                      step="0.1"
+                      value={Number.isFinite(settings.seconds) ? settings.seconds : ""}
+                      onChange={(e) => update({ ...settings, seconds: e.target.valueAsNumber })}
+                    />
+                  </label>
+                  <p>0.5–30 seconds before each transition. Use Preview to check the pace.</p>
+                  <button
+                    type="button"
+                    onClick={() => update({ ...settings, ...rotationDefaults })}
+                  >
+                    Restore default words and speed
+                  </button>
+                </div>
+              </div>
+            </section>
+          );
+        }
+        const title = labels[key] ?? key[0]!.toUpperCase() + key.slice(1);
         const media = ["logo", "image", "avatar"].includes(key);
         const long = [
           "description",

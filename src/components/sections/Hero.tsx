@@ -16,7 +16,7 @@ export function Hero() {
           <p className="hero-role">{profile.role}</p>
           <h1 id="hero-heading">
             <span className="hero-line hero-line-primary">
-              {/^building intelligent systems\.?$/i.test(profile.tagline.trim()) ? (
+              {profile.rotation.enabled ? (
                 <RotatingTagline />
               ) : profile.tagline.endsWith(".") ? (
                 <>

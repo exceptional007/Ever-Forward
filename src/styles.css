@@ -913,7 +913,7 @@ html.theme-revealing * {
 .editorial-hero h1 .hero-word {
   display: block;
   color: #11ff99;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   line-height: 1.12;
 }
 .light .editorial-hero h1 .hero-word {
