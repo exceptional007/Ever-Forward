@@ -67,6 +67,16 @@ export function mountStudioArt(root: HTMLElement, kind: ArtKind) {
           for (const [i, w] of [0.88, 0.67, 0.48].entries())
             box(w, 0.118, 0.1, deep, 0.12 + w / 2, 0.3 - i * 0.3, 0.2);
           break;
+        case "showcase":
+          for (const side of [-1, 1]) {
+            box(1.4, 1.56, 0.17, deep, 0.82 * side, 0, -0.27).rotation.y = -0.4 * side;
+          }
+          box(1.82, 2.08, 0.2, mint, 0, 0, 0.1);
+          box(1.48, 1.05, 0.1, ink, 0, 0.31, 0.22);
+          ball(0.27, mint, 0, 0.31, 0.27);
+          box(1.29, 0.1, 0.08, deep, -0.09, -0.48, 0.22);
+          box(0.82, 0.1, 0.08, deep, -0.32, -0.73, 0.22);
+          break;
         case "projects":
           box(2.56, 1.8, 0.23, deep, 0, 0, -0.31);
           box(1.14, 0.45, 0.22, deep, -0.71, 0.93, -0.31);

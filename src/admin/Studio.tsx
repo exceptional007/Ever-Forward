@@ -1,3 +1,4 @@
+import { ProjectShowcase } from "./ProjectShowcase";
 import { NavbarPreview } from "./NavbarPreview";
 import { StudioArt } from "./StudioArt";
 import { icons } from "./studio-icons";
@@ -27,6 +28,7 @@ import App from "@/App";
 const sections = {
   profile: "Profile",
   projects: "Projects",
+  showcase: "Project Showcase",
   skillGroups: "Tech stack",
   achievements: "Achievements",
   experiences: "Experience",
@@ -34,7 +36,7 @@ const sections = {
   certifications: "Certificates",
   stats: "Numbers",
 };
-type Section = keyof Content;
+type Section = keyof typeof sections;
 const empty = {
   projects: {
     slug: "",
@@ -389,7 +391,8 @@ export default function Studio({
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
-  const rows = section === "profile" ? [draft.profile] : draft[section];
+  const rows =
+    section === "showcase" ? [] : section === "profile" ? [draft.profile] : draft[section];
   const item = rows[index];
   const project = section === "projects" ? draft.projects[index] : undefined;
   function replace(next: unknown[]) {
@@ -407,7 +410,7 @@ export default function Studio({
     pick(to);
   }
   function add() {
-    if (section === "profile") return;
+    if (section === "profile" || section === "showcase") return;
     const row =
       section === "projects" ? { ...empty.projects, slug: crypto.randomUUID() } : empty[section];
     replace([row, ...rows]);
@@ -646,7 +649,13 @@ export default function Studio({
               <button key={k} aria-current={section === k} onClick={() => changeSection(k)}>
                 <Icon />
                 {sections[k]}
-                {k !== "profile" && <span>{draft[k].length}</span>}
+                {k !== "profile" && (
+                  <span>
+                    {k === "showcase"
+                      ? draft.projects.filter((p) => p.featured).length
+                      : draft[k].length}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -670,7 +679,9 @@ export default function Studio({
             <div className="studio-kicker">
               Content editor &nbsp; / &nbsp; 0{keys.indexOf(section) + 1}
             </div>
-            <h1>{sections[section]}</h1>
+            <h1 className={section === "showcase" ? "showcase-title" : undefined}>
+              {sections[section]}
+            </h1>
             <div className="mast-actions">
               {dirty && (
                 <button
@@ -685,7 +696,7 @@ export default function Studio({
                   Discard all
                 </button>
               )}
-              {section !== "profile" && (
+              {section !== "profile" && section !== "showcase" && (
                 <button onClick={add}>
                   <Plus />
                   Add
@@ -794,7 +805,19 @@ export default function Studio({
               generate={generateArt}
             />
           )}
-          {item ? (
+          {section === "showcase" ? (
+            <ProjectShowcase
+              projects={draft.projects}
+              onChange={(projects) => {
+                setDraft({ ...draft, projects });
+                report("");
+              }}
+              onEdit={(slug) => {
+                changeSection("projects");
+                pick(draft.projects.findIndex((p) => p.slug === slug));
+              }}
+            />
+          ) : item ? (
             <Fields
               key={section + index}
               row={project ? { ...empty.projects, ...project, links: undefined } : item}
